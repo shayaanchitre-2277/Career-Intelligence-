@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-surface": "#0b1c30",
+          "on-tertiary-container": "#d97705",
+          "inverse-surface": "#213145",
+          "text-primary": "#0f172a",
+          "surface-variant": "#d3e4fe",
+          "on-tertiary-fixed-variant": "#6e3900",
+          "outline-variant": "#c5c6cd",
+          "surface-container-low": "#eff4ff",
+          "surface": "#f8f9ff",
+          "on-primary-fixed-variant": "#3c475a",
+          "primary-fixed": "#d8e3fb",
+          "semantic-amber-light": "#fffbeb",
+          "border-subtle": "#e2e8f0",
+          "on-secondary-fixed": "#00201d",
+          "surface-container-lowest": "#ffffff",
+          "on-error": "#ffffff",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#86f2e4",
+          "tertiary-container": "#422000",
+          "on-primary": "#ffffff",
+          "surface-container-high": "#dce9ff",
+          "on-primary-container": "#8590a6",
+          "semantic-red-dark": "#b91c1c",
+          "surface-bright": "#f8f9ff",
+          "tertiary-fixed-dim": "#ffb77d",
+          "tertiary": "#240f00",
+          "on-primary-fixed": "#111c2d",
+          "error": "#ba1a1a",
+          "on-surface-variant": "#45474c",
+          "tertiary-fixed": "#ffdcc3",
+          "semantic-red-light": "#fef2f2",
+          "surface-tint": "#545f73",
+          "surface-container-highest": "#d3e4fe",
+          "on-secondary-container": "#006f66",
+          "inverse-on-surface": "#eaf1ff",
+          "secondary-fixed-dim": "#6bd8cb",
+          "on-tertiary": "#ffffff",
+          "semantic-amber-dark": "#b45309",
+          "inverse-primary": "#bcc7de",
+          "on-error-container": "#93000a",
+          "secondary-fixed": "#89f5e7",
+          "surface-dim": "#cbdbf5",
+          "surface-container": "#e5eeff",
+          "primary-container": "#1e293b",
+          "primary": "#091426",
+          "border-strong": "#cbd5e1",
+          "on-secondary-fixed-variant": "#005049",
+          "semantic-teal-light": "#f0fdf4",
+          "on-background": "#0b1c30",
+          "outline": "#75777d",
+          "surface-card": "#ffffff",
+          "semantic-teal-dark": "#0f766e",
+          "on-tertiary-fixed": "#2f1500",
+          "canvas-bg": "#f8f9fa",
+          "text-tertiary": "#94a3b8",
+          "secondary": "#006a61",
+          "text-secondary": "#64748b",
+          "error-container": "#ffdad6",
+          "semantic-red": "#dc2626",
+          "background": "#f8f9ff",
+          "primary-fixed-dim": "#bcc7de"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "margin-mobile": "1rem",
+          "gutter-mobile": "0.75rem",
+          "margin": "2rem",
+          "space-xl": "2rem",
+          "space-md": "1rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": [
+            "Geist"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "display-lg": [
+            "Geist"
+          ],
+          "headline-sm": [
+            "Geist"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Geist"
+          ],
+          "title-sm": [
+            "Inter"
+          ],
+          "title-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Geist"
+          ],
+          "code-metric": [
+            "Geist"
+          ]
+        },
+        "fontSize": {
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "display-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "title-sm": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0em",
+              "fontWeight": "600"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "code-metric": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col h-full overflow-hidden"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-surface text-[18px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight leading-none">Career Intelligence</span><span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-widest mt-0.5">SYSTEM</span></div></div><div class="flex-1 overflow-y-auto px-space-md py-space-sm"><div class="px-space-sm mb-space-xs font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider font-semibold">Main</div><nav class="space-y-0.5 mb-space-lg" data-active-classes="bg-primary-container text-on-primary font-title-sm font-semibold"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="my-profile" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>My Profile</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="resume-analysis" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span>Resume Analysis</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="github-intelligence" href="#"><span class="material-symbols-outlined text-[20px]">code_blocks</span><span>GitHub Intelligence</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl transition-colors bg-primary-container text-on-primary font-title-sm font-semibold" data-path="internships" href="#"><span class="material-symbols-outlined text-[20px]">work</span><span>Internships</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="recommendations" href="#"><span class="material-symbols-outlined text-[20px]">auto_awesome</span><span>Recommendations</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="skill-gaps" href="#"><span class="material-symbols-outlined text-[20px]">psychology</span><span>Skill Gaps</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="career-roadmap" href="#"><span class="material-symbols-outlined text-[20px]">route</span><span>Career Roadmap</span></a></nav><div class="px-space-sm mb-space-xs font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider font-semibold">Settings &amp; Support</div><nav class="space-y-0.5" data-active-classes="bg-primary-container text-on-primary font-title-sm font-semibold"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors font-body-md text-body-md" data-path="help" href="#"><span class="material-symbols-outlined text-[20px]">help</span><span>Help</span></a></nav></div><div class="p-space-md bg-surface-container-low/50"><div class="flex items-center gap-space-sm p-space-xs rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-title-sm text-title-sm text-text-primary truncate">Aditya Sharma</span><span class="font-label-sm text-label-sm text-text-secondary truncate">B.Tech CS · 2025</span></div></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-sm min-w-0"><span class="font-body-md text-body-md text-text-tertiary">Portal</span><span class="material-symbols-outlined text-text-tertiary text-[16px]">chevron_right</span><span class="font-title-sm text-title-sm text-text-primary">Find Internships</span></div><div class="flex items-center gap-space-md flex-1 max-w-xl mx-space-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary text-[18px]">search</span><input class="w-full h-[38px] pl-10 pr-4 bg-surface-container-lowest rounded-xl font-body-sm text-body-sm text-text-primary placeholder:text-text-tertiary shadow-[0_1px_2px_rgba(0,0,0,0.04)] focus:outline-none focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search internships, roles, companies, or skills..." type="text"></div></div><div class="flex items-center gap-space-md"><button class="relative w-9 h-9 flex items-center justify-center rounded-xl text-text-secondary hover:text-text-primary hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-semantic-red"></span></button><div class="flex items-center gap-space-xs cursor-pointer rounded-xl p-1 hover:bg-surface-container-low transition-colors"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-text-secondary text-[18px]">arrow_drop_down</span></div></div></header><main class="w-full pt-16 bg-surface px-space-lg min-h-screen"><div class="flex flex-col w-full pb-16">
+<!-- 1. BREADCRUMB & BACK ACTION -->
+<div class="py-space-md flex flex-wrap items-center justify-between gap-space-sm border-b border-border-subtle mb-space-lg">
+<div class="flex items-center gap-space-xs text-body-sm font-body-sm">
+<a class="text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Internships</span>
+</a>
+<span class="text-text-tertiary">/</span>
+<span class="text-text-secondary font-title-sm">Razorpay</span>
+<span class="text-text-tertiary">/</span>
+<span class="text-text-primary font-title-sm">Machine Learning Intern</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-teal-dark"></span>
+        Applications Active
+      </span>
+<span class="text-label-sm font-label-sm text-text-tertiary">ID: RZP-ML-2025-04</span>
+</div>
+</div>
+<!-- 2. HEADER / HERO SUMMARY CARD -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg md:p-space-xl mb-space-lg shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-space-lg">
+<div class="flex items-start gap-space-md max-w-3xl">
+<!-- Brand Visual Node -->
+<div class="w-16 h-16 rounded-xl bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm border border-border-subtle">
+<span class="material-symbols-outlined text-[32px]">payments</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-space-xs mb-1">
+<span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Machine Learning Intern</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-primary border border-border-subtle text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+              Verified Enterprise Partner
+            </span>
+</div>
+<p class="font-body-md text-body-md text-text-secondary mb-3">
+<span class="font-semibold text-text-primary">Razorpay</span> · Fintech Ecosystem · Payments &amp; Risk Engineering
+          </p>
+<div class="flex items-center gap-1.5 text-body-sm font-body-sm text-text-secondary">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary">location_on</span>
+<span>Bengaluru, India</span>
+<span class="text-text-tertiary">•</span>
+<span class="px-2 py-0.5 bg-surface-container-low rounded text-text-primary text-label-sm font-label-sm">Hybrid — 3 days office / 2 days remote</span>
+</div>
+</div>
+</div>
+<!-- Action Panel CTA -->
+<div class="flex flex-col sm:flex-row lg:flex-col items-stretch lg:items-end gap-space-xs flex-shrink-0 min-w-[240px]">
+<a class="inline-flex items-center justify-center gap-space-xs h-10 px-5 rounded-lg bg-primary-container text-on-primary font-title-sm text-title-sm hover:bg-primary transition-colors focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="https://razorpay.com/careers" rel="noopener noreferrer" target="_blank">
+<span>Apply on Company Website</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+<div class="flex items-center justify-between gap-space-xs w-full">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-surface-container-lowest border border-border-subtle text-text-primary font-title-sm text-title-sm hover:bg-canvas-bg hover:border-border-strong transition-colors" id="saveBtn" onclick="toggleSave()" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary" id="saveIcon">bookmark_border</span>
+<span id="saveText">Save</span>
+</button>
+<button class="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-surface-container-lowest border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-canvas-bg transition-colors" onclick="copyShareLink()" title="Copy share link" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+<span class="font-label-sm text-label-sm text-text-tertiary text-center lg:text-right mt-1">External redirect to official portal</span>
+</div>
+</div>
+<!-- Metadata Grid Band -->
+<div class="mt-space-lg pt-space-lg border-t border-border-subtle grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Duration</span>
+<span class="font-title-sm text-title-sm text-text-primary mt-0.5">6 Months</span>
+<span class="font-label-sm text-label-sm text-text-secondary">July 2025 – Dec 2025</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Stipend</span>
+<span class="font-title-sm text-title-sm text-text-primary mt-0.5">₹45,000 <span class="text-body-sm font-normal text-text-secondary">/ mo</span></span>
+<span class="font-label-sm text-label-sm text-text-secondary">Fixed + meal benefits</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Timeline</span>
+<span class="font-title-sm text-title-sm text-text-primary mt-0.5">April 25, 2025</span>
+<span class="font-label-sm text-label-sm text-semantic-amber-dark font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-amber-dark"></span>
+          15 days remaining
+        </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Cohort Capacity</span>
+<span class="font-title-sm text-title-sm text-text-primary mt-0.5">3 Openings</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Risk Platform Team</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Telemetry</span>
+<span class="font-title-sm text-title-sm text-text-primary mt-0.5">Posted April 10</span>
+<span class="font-label-sm text-label-sm text-text-secondary">114 applicants recorded</span>
+</div>
+</div>
+</section>
+<!-- 3. TWO-COLUMN MAIN CONTENT (65% / 35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Detailed Specification (65% -> 8 cols) -->
+<main class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Section 1: About the Role -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg md:p-space-xl">
+<div class="flex items-center gap-2 mb-space-md">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">About the Role</h2>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed mb-4">
+          Razorpay processes millions of financial transactions daily across Indian merchants, UPI rails, and cross-border gateways. As a Machine Learning Intern within the Payments &amp; Risk Intelligence Group, you will work directly on the real-time transaction scoring engine. The team focuses on anomaly detection, fraudulent merchant identification, card-not-present fraud, and low-latency microservice inference.
+        </p>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+          You will contribute to end-to-end telemetry pipelines: evaluating tabular feature drift, calibrating tree-based classifiers to mitigate false-decline rates, and packaging production-grade microservices designed to respond under 45ms at the 99th percentile.
+        </p>
+<!-- Technical Environment Chips -->
+<div class="mt-space-md pt-space-md border-t border-border-subtle flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider mr-2">Environment:</span>
+<span class="px-2 py-0.5 bg-canvas-bg border border-border-subtle rounded text-label-sm font-label-sm text-text-secondary">Sub-50ms SLA</span>
+<span class="px-2 py-0.5 bg-canvas-bg border border-border-subtle rounded text-label-sm font-label-sm text-text-secondary">High Class Imbalance</span>
+<span class="px-2 py-0.5 bg-canvas-bg border border-border-subtle rounded text-label-sm font-label-sm text-text-secondary">Streaming Ingestion</span>
+<span class="px-2 py-0.5 bg-canvas-bg border border-border-subtle rounded text-label-sm font-label-sm text-text-secondary">FastAPI Microservices</span>
+</div>
+</section>
+<!-- Section 2: Key Responsibilities -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg md:p-space-xl">
+<div class="flex items-center gap-2 mb-space-md">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Key Responsibilities</h2>
+</div>
+<ul class="space-y-space-sm font-body-md text-body-md text-text-secondary">
+<li class="flex items-start gap-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary mt-2 flex-shrink-0"></span>
+<span>Design, train, and validate gradient-boosted decision trees (XGBoost, LightGBM) and deep tabular representations for multi-class transaction risk classification.</span>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary mt-2 flex-shrink-0"></span>
+<span>Collaborate alongside backend platform engineers to deploy model artifacts as containerized FastAPI inference microservices with structured request/response schemas.</span>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary mt-2 flex-shrink-0"></span>
+<span>Construct reproducible feature extraction queries over PostgreSQL and historical ledger tables to uncover temporal behavioral signatures.</span>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary mt-2 flex-shrink-0"></span>
+<span>Monitor distribution drift, evaluate false-positive tradeoffs, and implement precision-recall tuning tailored for extreme class skew (e.g., &lt;0.1% fraud incidence).</span>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-text-primary mt-2 flex-shrink-0"></span>
+<span>Author automated unit and regression suites using <code class="font-code-metric text-code-metric px-1 py-0.5 bg-canvas-bg rounded border border-border-subtle">pytest</code> to preserve pipeline determinism in production CI/CD workflows.</span>
+</li>
+</ul>
+</section>
+<!-- Section 3 & 4: Skills Matrix (Required vs Preferred) -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg md:p-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Technical Prerequisites &amp; Stack</h2>
+</div>
+<span class="text-label-sm font-label-sm text-text-tertiary">Verified during screening</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Required Technical Skills -->
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="material-symbols-outlined text-semantic-teal-dark text-[18px]">check_circle</span>
+<h3 class="font-title-sm text-title-sm text-text-primary">Required Competencies</h3>
+</div>
+<div class="space-y-space-xs">
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">Python (3.9+)</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Core Syntax &amp; Profiling</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">Scikit-learn</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Pipelines &amp; Validation</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">XGBoost / LightGBM</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Tabular Optimization</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">SQL (PostgreSQL)</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Complex Aggregations &amp; CTEs</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">FastAPI or Flask</span>
+<span class="font-label-sm text-label-sm text-text-secondary">REST APIs &amp; Serialization</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">Git &amp; Version Control</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Branching &amp; Code Review</span>
+</div>
+</div>
+</div>
+<!-- Preferred & Beneficial Skills -->
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">add_circle</span>
+<h3 class="font-title-sm text-title-sm text-text-primary">Preferred &amp; Beneficial</h3>
+</div>
+<div class="space-y-space-xs">
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">Docker</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Containerization</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">AWS Foundation (S3, EC2)</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Artifact &amp; Compute Hosting</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">Imbalance Mitigation</span>
+<span class="font-label-sm text-label-sm text-text-secondary">SMOTE / Focal Loss</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">Streaming Concepts</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Kafka / Redis PubSub</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">PyTest Unit Testing</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Deterministic Testing</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Eligibility & Academic Requirements -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg md:p-space-xl">
+<div class="flex items-center gap-2 mb-space-md">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Academic Eligibility &amp; Criteria</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-lg border border-border-subtle bg-canvas-bg/50">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Target Graduating Cohort</span>
+<p class="font-title-sm text-title-sm text-text-primary mt-1">Class of 2025 or 2026</p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Currently enrolled in B.Tech, B.E., or Dual-Degree M.Tech programs in Computer Science, Data Engineering, or aligned STEM disciplines.</p>
+</div>
+<div class="p-space-md rounded-lg border border-border-subtle bg-canvas-bg/50">
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Core Foundations</span>
+<p class="font-title-sm text-title-sm text-text-primary mt-1">CS Fundamentals &amp; Math</p>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Demonstrated grasp of Data Structures, Algorithms, Probability, Linear Algebra, and Relational Database Schema Design.</p>
+</div>
+</div>
+</section>
+<!-- Section 6: About Razorpay -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg md:p-space-xl">
+<div class="flex items-center gap-2 mb-space-md">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">About Razorpay Engineering</h2>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed mb-4">
+          Razorpay is India's leading full-stack financial solutions platform, powering digital payments for over 8 million businesses including Swiggy, Zomato, BookMyShow, and Airtel. The platform processes an annualized Total Payment Volume (TPV) exceeding $150 Billion.
+        </p>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed mb-space-md">
+          Interns at Razorpay work directly with Senior and Principal Engineers. You will participate in architecture reviews, write code that ships to staging and production clusters, and receive dedicated 1-on-1 mentorship. Top-performing interns are evaluated for full-time Software Engineer (SDE-1 / Data &amp; ML) conversion upon graduation.
+        </p>
+<div class="grid grid-cols-3 gap-space-sm p-space-md rounded-lg bg-canvas-bg border border-border-subtle text-center">
+<div>
+<span class="font-headline-sm text-headline-sm text-text-primary block">$150B+</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Annualized TPV</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-text-primary block">8M+</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Merchants Powered</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-text-primary block">~82%</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Historical PPO Rate</span>
+</div>
+</div>
+</section>
+</main>
+<!-- RIGHT COLUMN: Career Intelligence Context (35% -> 4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- CARD 1: Objective Profile Mapping -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg shadow-sm">
+<div class="flex items-start justify-between gap-2 pb-space-sm border-b border-border-subtle">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary font-semibold block">Candidate Alignment</span>
+<h3 class="font-title-md text-title-md text-text-primary mt-0.5">Profile Telemetry</h3>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary">query_stats</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-space-sm mb-space-md">
+          Objective comparison against <span class="font-semibold text-text-primary">Aditya Sharma</span>'s verified academic and repository portfolio.
+        </p>
+<!-- Matched Skills Evidence -->
+<div class="mb-space-md">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-text-primary">Matched Prerequisite Skills</span>
+<span class="text-label-sm font-label-sm text-semantic-teal-dark font-medium">4 Verified</span>
+</div>
+<div class="space-y-1.5">
+<div class="p-2 rounded bg-semantic-teal-light border border-[#bbf7d0] text-body-sm font-body-sm text-text-primary flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-teal-dark text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-semantic-teal-dark">Python 3.x</span>
+<span class="text-label-sm font-label-sm text-text-secondary">3 Repositories</span>
+</div>
+<p class="text-label-sm font-label-sm text-text-secondary mt-0.5">90% benchmark rating in profile metrics.</p>
+</div>
+</div>
+<div class="p-2 rounded bg-semantic-teal-light border border-[#bbf7d0] text-body-sm font-body-sm text-text-primary flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-teal-dark text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-semantic-teal-dark">Scikit-learn</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Applied ML</span>
+</div>
+<p class="text-label-sm font-label-sm text-text-secondary mt-0.5">Verified in Financial Fraud Classifier pipeline.</p>
+</div>
+</div>
+<div class="p-2 rounded bg-semantic-teal-light border border-[#bbf7d0] text-body-sm font-body-sm text-text-primary flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-teal-dark text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-semantic-teal-dark">SQL / PostgreSQL</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Coursework</span>
+</div>
+<p class="text-label-sm font-label-sm text-text-secondary mt-0.5">Documented in Database Systems (Grade A).</p>
+</div>
+</div>
+<div class="p-2 rounded bg-semantic-teal-light border border-[#bbf7d0] text-body-sm font-body-sm text-text-primary flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-teal-dark text-[16px] mt-0.5 flex-shrink-0">check_circle</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-semantic-teal-dark">FastAPI</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Web Services</span>
+</div>
+<p class="text-label-sm font-label-sm text-text-secondary mt-0.5">Found in sentiment-nlp-service code base.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Aligned Student Projects -->
+<div class="mb-space-md pt-space-sm border-t border-border-subtle">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-text-primary block mb-2">Directly Aligned Projects</span>
+<div class="space-y-2">
+<div class="p-2.5 rounded-lg bg-canvas-bg border border-border-subtle">
+<span class="font-title-sm text-title-sm text-text-primary block">Financial Fraud Detection Classifier</span>
+<span class="font-label-sm text-label-sm text-text-secondary block mt-0.5">XGBoost &amp; SMOTE over 284k synthetic credit records. Directly aligns with Razorpay risk telemetry.</span>
+</div>
+<div class="p-2.5 rounded-lg bg-canvas-bg border border-border-subtle">
+<span class="font-title-sm text-title-sm text-text-primary block">Multilingual Sentiment Analysis Pipeline</span>
+<span class="font-label-sm text-label-sm text-text-secondary block mt-0.5">FastAPI microservice handling real-time payload inference.</span>
+</div>
+</div>
+</div>
+<!-- Coursework Evidence -->
+<div class="mb-space-md pt-space-sm border-t border-border-subtle">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-text-primary block mb-2">Academic Validation</span>
+<div class="p-2.5 rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<div>
+<span class="font-title-sm text-title-sm text-text-primary block">B.Tech Computer Science (2025)</span>
+<span class="font-label-sm text-label-sm text-text-secondary">IIIT Bangalore · 8.42 CGPA</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary">school</span>
+</div>
+</div>
+<!-- Skills to Address / Gaps -->
+<div class="mb-space-md pt-space-sm border-t border-border-subtle">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-semantic-amber-dark">Preferred Skills Not in Profile</span>
+<span class="text-label-sm font-label-sm text-text-tertiary">2 Optional</span>
+</div>
+<div class="space-y-1.5">
+<div class="p-2 rounded bg-semantic-amber-light border border-[#fde68a] text-body-sm font-body-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-amber-dark text-[16px] mt-0.5 flex-shrink-0">warning</span>
+<div class="flex-1 min-w-0">
+<span class="font-semibold text-semantic-amber-dark block text-label-sm font-label-sm">Docker</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Preferred for local containerized orchestration.</span>
+</div>
+</div>
+<div class="p-2 rounded bg-semantic-amber-light border border-[#fde68a] text-body-sm font-body-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-amber-dark text-[16px] mt-0.5 flex-shrink-0">warning</span>
+<div class="flex-1 min-w-0">
+<span class="font-semibold text-semantic-amber-dark block text-label-sm font-label-sm">AWS (S3 / EC2)</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Beneficial for cloud artifact storage workflows.</span>
+</div>
+</div>
+</div>
+</div>
+<a class="inline-flex items-center gap-1 text-label-sm font-label-sm text-primary font-semibold hover:underline pt-space-xs" data-path="my-profile" href="#">
+<span>Review or update your skills in Student Profile</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- CARD 2: Recruitment Timeline & Process -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-lg shadow-sm">
+<div class="flex items-start justify-between gap-2 pb-space-sm border-b border-border-subtle mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary font-semibold block">Hiring Protocol</span>
+<h3 class="font-title-md text-title-md text-text-primary mt-0.5">Recruitment Stages</h3>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary">timeline</span>
+</div>
+<!-- Chronological Step Axis -->
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[1px] before:bg-border-subtle">
+<!-- Stage 1 -->
+<div class="relative">
+<span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+</span>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">1. Resume &amp; Portfolio Screen</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Apr 26</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Automated ATS qualification and ML repo code audit.</p>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="relative">
+<span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container-lowest border border-border-strong flex items-center justify-center ring-4 ring-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-text-tertiary"></span>
+</span>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">2. ML Take-home Assessment</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">May 02</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">48-hour challenge: build an imbalance-resilient fraud classifier.</p>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="relative">
+<span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container-lowest border border-border-strong flex items-center justify-center ring-4 ring-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-text-tertiary"></span>
+</span>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">3. Technical Engineering Round</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">60 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Live architecture design, FastAPI debugging, and algorithms.</p>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="relative">
+<span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container-lowest border border-border-strong flex items-center justify-center ring-4 ring-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-text-tertiary"></span>
+</span>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-text-primary">4. Hiring Manager Discussion</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">30 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Team alignment, project scope discussion, and final offer rollout.</p>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center gap-space-xs text-text-secondary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Interview rounds conducted virtually via Google Meet.</span>
+</div>
+</div>
+</aside>
+</div>
+<!-- 4. SIMILAR OPPORTUNITIES (Bottom section) -->
+<section class="mt-space-xl pt-space-lg border-t border-border-subtle">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-space-lg gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Similar Opportunities</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Other openings in Machine Learning and Data Science with comparable skill requirements.</p>
+</div>
+<a class="inline-flex items-center gap-1 font-title-sm text-title-sm text-text-primary hover:text-secondary transition-colors" data-path="internships" href="#">
+<span>View all 24 internships</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1: Swiggy -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-md flex flex-col justify-between hover:border-border-strong transition-colors cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="w-9 h-9 rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-center font-bold text-text-primary text-title-sm">
+              SW
+            </div>
+<span class="px-2 py-0.5 bg-canvas-bg rounded border border-border-subtle text-label-sm font-label-sm text-text-secondary">Hyderabad · Hybrid</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-text-primary group-hover:text-primary transition-colors">Data Science &amp; ML Intern</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Swiggy Logistics · ETA Prediction Engine</p>
+<div class="flex flex-wrap gap-1 mt-3">
+<span class="px-1.5 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">Python</span>
+<span class="px-1.5 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">LightGBM</span>
+<span class="px-1.5 py-0.5 bg-canvas-bg text-text-secondary border border-border-subtle rounded text-label-sm font-label-sm">SQL</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-border-subtle flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-text-primary">₹40,000 <span class="font-normal text-text-secondary text-label-sm">/ mo</span></span>
+<span class="text-text-tertiary text-label-sm font-label-sm">3 mos · Closes in 9d</span>
+</div>
+</div>
+<!-- Card 2: Zepto Labs -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-md flex flex-col justify-between hover:border-border-strong transition-colors cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="w-9 h-9 rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-center font-bold text-text-primary text-title-sm">
+              ZP
+            </div>
+<span class="px-2 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">Mumbai · Remote</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-text-primary group-hover:text-primary transition-colors">Applied AI Engineering Intern</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Zepto Labs · Demand Forecasting</p>
+<div class="flex flex-wrap gap-1 mt-3">
+<span class="px-1.5 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">Python</span>
+<span class="px-1.5 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">FastAPI</span>
+<span class="px-1.5 py-0.5 bg-canvas-bg text-text-secondary border border-border-subtle rounded text-label-sm font-label-sm">Redis</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-border-subtle flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-text-primary">₹50,000 <span class="font-normal text-text-secondary text-label-sm">/ mo</span></span>
+<span class="text-text-tertiary text-label-sm font-label-sm">6 mos · Closes in 18d</span>
+</div>
+</div>
+<!-- Card 3: PhonePe -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-space-md flex flex-col justify-between hover:border-border-strong transition-colors cursor-pointer group">
+<div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<div class="w-9 h-9 rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-center font-bold text-text-primary text-title-sm">
+              PP
+            </div>
+<span class="px-2 py-0.5 bg-canvas-bg rounded border border-border-subtle text-label-sm font-label-sm text-text-secondary">Bengaluru · On-site</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-text-primary group-hover:text-primary transition-colors">ML Risk Modeling Intern</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">PhonePe Core · Merchant Analytics</p>
+<div class="flex flex-wrap gap-1 mt-3">
+<span class="px-1.5 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">Scikit-learn</span>
+<span class="px-1.5 py-0.5 bg-semantic-teal-light text-semantic-teal-dark border border-[#bbf7d0] rounded text-label-sm font-label-sm">PostgreSQL</span>
+<span class="px-1.5 py-0.5 bg-canvas-bg text-text-secondary border border-border-subtle rounded text-label-sm font-label-sm">XGBoost</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-border-subtle flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-text-primary">₹45,000 <span class="font-normal text-text-secondary text-label-sm">/ mo</span></span>
+<span class="text-text-tertiary text-label-sm font-label-sm">6 mos · Closes in 11d</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  let isSaved = false;
+  function toggleSave() {
+    isSaved = !isSaved;
+    const icon = document.getElementById('saveIcon');
+    const text = document.getElementById('saveText');
+    const btn = document.getElementById('saveBtn');
+    
+    if (isSaved) {
+      icon.innerText = 'bookmark';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.remove('text-text-secondary');
+      icon.classList.add('text-primary');
+      text.innerText = 'Saved';
+      btn.classList.add('bg-surface-container-low');
+    } else {
+      icon.innerText = 'bookmark_border';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.classList.remove('text-primary');
+      icon.classList.add('text-text-secondary');
+      text.innerText = 'Save';
+      btn.classList.remove('bg-surface-container-low');
+    }
+  }
+
+  function copyShareLink() {
+    navigator.clipboard.writeText(window.location.href);
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 right-6 bg-primary text-on-primary px-4 py-2 rounded-lg font-body-sm text-body-sm shadow-lg z-50 transition-opacity';
+    toast.innerText = 'Opportunity link copied to clipboard';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 300);
+    }, 2200);
+  }
+</script></main></div></body></html>

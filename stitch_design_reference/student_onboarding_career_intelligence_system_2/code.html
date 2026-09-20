@@ -1,0 +1,1075 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Student Onboarding — Career Intelligence System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Geist', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              500: '#334e68',
+              800: '#1e293b',
+              900: '#0f172a',
+            },
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              600: '#d97706',
+              700: '#b45309',
+            },
+            surface: {
+              base: '#f8f9fa',
+              card: '#ffffff',
+              border: '#e2e8f0',
+              muted: '#64748b',
+              dark: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: 'Geist', sans-serif; }
+    .step-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .step-complete {
+      background-color: #f0fdfa;
+      color: #0d9488;
+      border-color: #0d9488;
+    }
+    .step-pending {
+      background-color: #ffffff;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+    }
+    /* Hide inactive step panels */
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8f9fa] text-[#0f172a]">
+<!-- Top Navigation Header -->
+<header class="bg-white border-b border-[#e2e8f0] sticky top-0 z-40">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-[#0f172a] flex items-center justify-center text-white font-display font-semibold text-sm shadow-sm">
+          CI
+        </div>
+<div class="flex items-baseline space-x-2">
+<span class="font-display font-semibold text-[#0f172a] text-base tracking-tight">Career Intelligence</span>
+<span class="text-[10px] uppercase tracking-wider font-mono text-[#64748b] bg-[#f1f5f9] px-1.5 py-0.5 rounded border border-[#e2e8f0]">System</span>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-sm">
+<span class="text-[#64748b] hidden sm:inline-flex items-center text-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span> Setup in progress
+        </span>
+<div class="h-4 w-px bg-[#e2e8f0] hidden sm:block"></div>
+<button class="text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition px-2.5 py-1.5 rounded-md hover:bg-[#f1f5f9]" onclick="saveAndExit()">
+          Save &amp; Exit
+        </button>
+</div>
+</div>
+</header>
+<!-- Stepper Progress Bar Section -->
+<section class="bg-white border-b border-[#e2e8f0] py-4">
+<div class="max-w-4xl mx-auto px-4 sm:px-6">
+<!-- Desktop & Tablet Stepper -->
+<div class="hidden md:flex items-center justify-between relative">
+<!-- Connecting line behind steps -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[2px] bg-[#e2e8f0] -z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(1)">
+<div class="w-7 h-7 rounded-full step-complete flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-1">
+            ✓
+          </div>
+<span class="text-[11px] font-medium text-[#0f172a] mt-1.5" id="step-label-1">Basics</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(2)">
+<div class="w-7 h-7 rounded-full step-complete flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-2">
+            ✓
+          </div>
+<span class="text-[11px] font-medium text-[#0f172a] mt-1.5" id="step-label-2">Education</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(3)">
+<div class="w-7 h-7 rounded-full step-complete flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-3">
+            ✓
+          </div>
+<span class="text-[11px] font-medium text-[#0f172a] mt-1.5" id="step-label-3">Skills</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(4)">
+<div class="w-7 h-7 rounded-full step-complete flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-4">
+            ✓
+          </div>
+<span class="text-[11px] font-medium text-[#0f172a] mt-1.5" id="step-label-4">Projects</span>
+</div>
+<!-- Step 5 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(5)">
+<div class="w-7 h-7 rounded-full step-complete flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-5">
+            ✓
+          </div>
+<span class="text-[11px] font-medium text-[#0f172a] mt-1.5" id="step-label-5">Certs</span>
+</div>
+<!-- Step 6 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(6)">
+<div class="w-7 h-7 rounded-full step-complete flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-6">
+            ✓
+          </div>
+<span class="text-[11px] font-medium text-[#0f172a] mt-1.5" id="step-label-6">Goal</span>
+</div>
+<!-- Step 7 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(7)">
+<div class="w-7 h-7 rounded-full step-active flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-7">
+            7
+          </div>
+<span class="text-[11px] font-semibold text-[#0f172a] mt-1.5" id="step-label-7">Resume</span>
+</div>
+<!-- Step 8 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(8)">
+<div class="w-7 h-7 rounded-full step-pending flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-8">
+            8
+          </div>
+<span class="text-[11px] font-medium text-[#64748b] mt-1.5" id="step-label-8">GitHub</span>
+</div>
+<!-- Step 9 -->
+<div class="relative z-10 flex flex-col items-center cursor-pointer group" onclick="goToStep(9)">
+<div class="w-7 h-7 rounded-full step-pending flex items-center justify-center text-xs font-semibold border-2 transition-all" id="step-node-9">
+            9
+          </div>
+<span class="text-[11px] font-medium text-[#64748b] mt-1.5" id="step-label-9">Review</span>
+</div>
+</div>
+<!-- Mobile Stepper Indicator -->
+<div class="md:hidden flex items-center justify-between text-xs">
+<div class="flex items-center space-x-2">
+<span class="bg-[#0f172a] text-white px-2 py-0.5 rounded text-[11px] font-semibold" id="mobile-step-pill">Step 7 of 9</span>
+<span class="font-medium text-[#0f172a]" id="mobile-step-title">Resume Analysis</span>
+</div>
+<span class="text-[#64748b] font-mono text-[11px]" id="mobile-step-pct">67% Complete</span>
+</div>
+<div class="md:hidden w-full bg-[#e2e8f0] h-1.5 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-[#0f172a] h-full transition-all duration-300" id="mobile-progress-fill" style="width: 67%;"></div>
+</div>
+</div>
+</section>
+<!-- Main Multi-step Form Card Container -->
+<main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+<!-- STEP 1: Basic Information -->
+<div class="step-panel" id="step-panel-1">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Let's start with the basics</h1>
+<p class="text-sm text-[#64748b] mt-1">Tell us a little about yourself to set up your career profile.</p>
+</div>
+<div class="space-y-5">
+<!-- Profile Photo upload (Optional) -->
+<div class="flex items-center space-x-4 p-4 rounded-lg bg-[#f8f9fa] border border-[#e2e8f0]">
+<div class="w-14 h-14 rounded-full bg-[#e2e8f0] border-2 border-white flex items-center justify-center text-lg font-semibold text-[#64748b] font-display">
+              AS
+            </div>
+<div class="flex-1">
+<div class="flex items-center space-x-2">
+<span class="text-sm font-medium text-[#0f172a]">Profile Photo</span>
+<span class="text-xs text-[#64748b] bg-white px-2 py-0.5 rounded border border-[#e2e8f0]">Optional</span>
+</div>
+<p class="text-xs text-[#64748b] mt-0.5">JPG or PNG up to 2MB. Used for your profile header.</p>
+</div>
+<button class="text-xs font-medium bg-white border border-[#e2e8f0] text-[#0f172a] hover:bg-[#f1f5f9] px-3 py-1.5 rounded-lg transition shadow-xs" type="button">
+              Upload
+            </button>
+</div>
+<!-- Full Name -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Full Name *</label>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a] focus:border-transparent transition" placeholder="e.g. Aditya Sharma" type="text" value="Aditya Sharma">
+</div>
+<!-- Email -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">University / Academic Email *</label>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a] focus:border-transparent transition" placeholder="aditya@university.edu" type="email" value="aditya.sharma@college.edu.in">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- College / University -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">College / University *</label>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a] focus:border-transparent transition" placeholder="Institute name" type="text" value="Indian Institute of Information Technology">
+</div>
+<!-- Location -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Current Location *</label>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a] focus:border-transparent transition" placeholder="City, State" type="text" value="Bengaluru, Karnataka">
+</div>
+</div>
+</div>
+<!-- Navigation Footer -->
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-end">
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(2)">
+<span>Continue to Education</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 2: Education -->
+<div class="step-panel" id="step-panel-2">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Tell us about your education</h1>
+<p class="text-sm text-[#64748b] mt-1">Academic context helps us match internships targeted at your graduation year.</p>
+</div>
+<div class="space-y-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Degree -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Degree *</label>
+<select class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]">
+<option selected="">Bachelor of Technology (B.Tech)</option>
+<option>Bachelor of Engineering (B.E.)</option>
+<option>Master of Technology (M.Tech)</option>
+<option>Bachelor of Computer Applications (BCA)</option>
+<option>Master of Computer Applications (MCA)</option>
+<option>B.Sc Computer Science / IT</option>
+</select>
+</div>
+<!-- Branch / Specialization -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Branch / Specialization *</label>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]" placeholder="e.g. Information Technology" type="text" value="Computer Science &amp; Engineering">
+</div>
+</div>
+<!-- University Name -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">University / College Name *</label>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]" type="text" value="Indian Institute of Information Technology, Allahabad">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Current Year -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Current Year *</label>
+<select class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]">
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option selected="">4th Year (Final Year)</option>
+</select>
+</div>
+<!-- Expected Graduation Year -->
+<div>
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Graduation Year *</label>
+<select class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]">
+<option selected="">2025</option>
+<option>2026</option>
+<option>2027</option>
+<option>2028</option>
+</select>
+</div>
+<!-- CGPA (Optional) -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider">CGPA / Percentage</label>
+<span class="text-[11px] text-[#64748b]">Optional</span>
+</div>
+<input class="w-full px-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]" placeholder="e.g. 8.5" type="text" value="8.42 / 10.0">
+</div>
+</div>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(1)">
+            ← Back to Basics
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(3)">
+<span>Continue to Skills</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 3: Skills -->
+<div class="step-panel" id="step-panel-3">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">What are your skills?</h1>
+<p class="text-sm text-[#64748b] mt-1">Add the technical skills you currently use. You can adjust proficiency levels anytime.</p>
+</div>
+<!-- Add Skill Search Bar -->
+<div class="flex flex-col sm:flex-row gap-2 mb-6">
+<div class="relative flex-1">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94a3b8] text-sm">🔍</span>
+<input class="w-full pl-9 pr-3.5 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#0f172a]" placeholder="Type a skill (e.g. PyTorch, Docker, C++)..." type="text">
+</div>
+<select class="px-3 py-2.5 bg-white border border-[#cbd5e1] rounded-lg text-sm text-[#0f172a] focus:outline-none">
+<option>Advanced</option>
+<option selected="">Intermediate</option>
+<option>Beginner</option>
+</select>
+<button class="px-4 py-2.5 bg-[#0f172a] text-white text-xs font-semibold rounded-lg hover:bg-[#1e293b] transition" type="button">
+            + Add Skill
+          </button>
+</div>
+<!-- Currently Added Skills List -->
+<div class="border border-[#e2e8f0] rounded-lg overflow-hidden mb-5">
+<div class="bg-[#f8f9fa] px-4 py-2.5 border-b border-[#e2e8f0] flex items-center justify-between text-xs font-semibold text-[#64748b] uppercase tracking-wider">
+<span>Skill Name</span>
+<span>Proficiency Level</span>
+</div>
+<div class="divide-y divide-[#e2e8f0]">
+<!-- Skill 1 -->
+<div class="px-4 py-3 flex items-center justify-between hover:bg-[#fafafa] transition">
+<div class="flex items-center space-x-2.5">
+<span class="w-2 h-2 rounded-full bg-teal-600"></span>
+<span class="text-sm font-medium text-[#0f172a]">Python</span>
+<span class="text-[11px] text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded">Core Language</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded">Advanced</span>
+<button class="text-xs text-[#94a3b8] hover:text-red-600 transition" title="Remove">✕</button>
+</div>
+</div>
+<!-- Skill 2 -->
+<div class="px-4 py-3 flex items-center justify-between hover:bg-[#fafafa] transition">
+<div class="flex items-center space-x-2.5">
+<span class="w-2 h-2 rounded-full bg-teal-600"></span>
+<span class="text-sm font-medium text-[#0f172a]">SQL</span>
+<span class="text-[11px] text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded">Databases</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">Intermediate</span>
+<button class="text-xs text-[#94a3b8] hover:text-red-600 transition" title="Remove">✕</button>
+</div>
+</div>
+<!-- Skill 3 -->
+<div class="px-4 py-3 flex items-center justify-between hover:bg-[#fafafa] transition">
+<div class="flex items-center space-x-2.5">
+<span class="w-2 h-2 rounded-full bg-teal-600"></span>
+<span class="text-sm font-medium text-[#0f172a]">Pandas</span>
+<span class="text-[11px] text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded">Data Manipulation</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded">Advanced</span>
+<button class="text-xs text-[#94a3b8] hover:text-red-600 transition" title="Remove">✕</button>
+</div>
+</div>
+<!-- Skill 4 -->
+<div class="px-4 py-3 flex items-center justify-between hover:bg-[#fafafa] transition">
+<div class="flex items-center space-x-2.5">
+<span class="w-2 h-2 rounded-full bg-teal-600"></span>
+<span class="text-sm font-medium text-[#0f172a]">Scikit-learn</span>
+<span class="text-[11px] text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded">ML Framework</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">Intermediate</span>
+<button class="text-xs text-[#94a3b8] hover:text-red-600 transition" title="Remove">✕</button>
+</div>
+</div>
+<!-- Skill 5 -->
+<div class="px-4 py-3 flex items-center justify-between hover:bg-[#fafafa] transition">
+<div class="flex items-center space-x-2.5">
+<span class="w-2 h-2 rounded-full bg-teal-600"></span>
+<span class="text-sm font-medium text-[#0f172a]">Machine Learning Algorithms</span>
+<span class="text-[11px] text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded">Modeling</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">Intermediate</span>
+<button class="text-xs text-[#94a3b8] hover:text-red-600 transition" title="Remove">✕</button>
+</div>
+</div>
+</div>
+</div>
+<p class="text-xs text-[#64748b]">Tip: We will extract additional skills automatically from your resume and GitHub in steps 7 &amp; 8.</p>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(2)">
+            ← Back to Education
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(4)">
+<span>Continue to Projects</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 4: Projects -->
+<div class="step-panel" id="step-panel-4">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="flex items-start justify-between mb-6">
+<div>
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Tell us about your projects</h1>
+<p class="text-sm text-[#64748b] mt-1">Projects help us understand your practical engineering experience and problem solving.</p>
+</div>
+<button class="text-xs font-semibold px-3 py-1.5 bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] rounded-lg transition border border-[#cbd5e1]" type="button">
+            + Add Project
+          </button>
+</div>
+<div class="space-y-4">
+<!-- Project Card 1 -->
+<div class="border border-[#cbd5e1] rounded-xl p-5 bg-white relative">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="text-sm font-semibold text-[#0f172a]">Financial Fraud Detection Pipeline</h3>
+<span class="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-medium">Individual Project</span>
+</div>
+<p class="text-xs text-[#64748b] mt-1.5 leading-relaxed">
+                  End-to-end classification system analyzing skewed banking transaction data with Random Forest, XGBoost and SMOTE oversampling. Handled model metric evaluation with ROC-AUC.
+                </p>
+</div>
+<button class="text-xs text-[#64748b] hover:text-[#0f172a] ml-4">Edit</button>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#f1f5f9]">
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">Python</span>
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">Scikit-learn</span>
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">Pandas</span>
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">XGBoost</span>
+<span class="text-[11px] text-[#0d9488] font-mono ml-auto text-xs">github.com/aditya/fraud-detect</span>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="border border-[#cbd5e1] rounded-xl p-5 bg-white relative">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="text-sm font-semibold text-[#0f172a]">Multilingual Sentiment Classifier</h3>
+<span class="text-[11px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-medium">Academic Capstone</span>
+</div>
+<p class="text-xs text-[#64748b] mt-1.5 leading-relaxed">
+                  NLP pipeline fine-tuning transformer architectures on Hindi-English code-mixed social media datasets for brand sentiment analytics.
+                </p>
+</div>
+<button class="text-xs text-[#64748b] hover:text-[#0f172a] ml-4">Edit</button>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#f1f5f9]">
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">Python</span>
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">PyTorch</span>
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">HuggingFace</span>
+<span class="text-[11px] bg-[#f1f5f9] text-[#334e68] px-2 py-0.5 rounded border border-[#e2e8f0]">FastAPI</span>
+<span class="text-[11px] text-[#0d9488] font-mono ml-auto text-xs">demo-sentiment.vercel.app</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(3)">
+            ← Back to Skills
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(5)">
+<span>Continue to Certifications</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 5: Certifications -->
+<div class="step-panel" id="step-panel-5">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<div class="flex items-center justify-between">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Add your certifications</h1>
+<span class="text-xs text-[#64748b] bg-[#f1f5f9] px-2.5 py-1 rounded border border-[#e2e8f0]">Optional</span>
+</div>
+<p class="text-sm text-[#64748b] mt-1">Certifications provide additional information about your verified coursework.</p>
+</div>
+<div class="space-y-4">
+<!-- Cert Card 1 -->
+<div class="p-4 rounded-xl border border-[#e2e8f0] bg-[#fafafa] flex items-center justify-between">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-white border border-[#e2e8f0] flex items-center justify-center text-sm font-semibold text-[#1e293b]">
+                DL
+              </div>
+<div>
+<h4 class="text-sm font-medium text-[#0f172a]">Deep Learning Specialization</h4>
+<p class="text-xs text-[#64748b]">DeepLearning.AI / Coursera · Issued Aug 2024</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Verified</span>
+<button class="text-xs text-[#94a3b8] hover:text-red-600">✕</button>
+</div>
+</div>
+<!-- Add Certification Form Inputs -->
+<div class="p-4 rounded-xl border border-dashed border-[#cbd5e1] bg-white space-y-3">
+<span class="text-xs font-semibold text-[#0f172a] uppercase tracking-wider block">Add another certification</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input class="px-3 py-2 bg-white border border-[#cbd5e1] rounded-lg text-xs text-[#0f172a]" placeholder="Certification Name (e.g. AWS Certified Cloud Practitioner)" type="text">
+<input class="px-3 py-2 bg-white border border-[#cbd5e1] rounded-lg text-xs text-[#0f172a]" placeholder="Issuing Organization (e.g. Amazon Web Services)" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input class="px-3 py-2 bg-white border border-[#cbd5e1] rounded-lg text-xs text-[#64748b]" type="date">
+<input class="px-3 py-2 bg-white border border-[#cbd5e1] rounded-lg text-xs text-[#0f172a]" placeholder="Credential URL / ID (optional)" type="url">
+</div>
+<button class="text-xs font-medium text-[#0f172a] bg-[#f1f5f9] hover:bg-[#e2e8f0] px-3.5 py-1.5 rounded-lg border border-[#cbd5e1] transition" type="button">
+              + Save Certification
+            </button>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center">
+<label class="flex items-center space-x-2 text-xs text-[#64748b] cursor-pointer">
+<input class="rounded border-[#cbd5e1] text-[#0f172a] focus:ring-0" type="checkbox">
+<span>I don't have any formal certifications right now (skip this section)</span>
+</label>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(4)">
+            ← Back to Projects
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(6)">
+<span>Continue to Career Goal</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 6: Career Goal -->
+<div class="step-panel" id="step-panel-6">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">What career are you targeting?</h1>
+<p class="text-sm text-[#64748b] mt-1">Your career goal helps us personalize internship recommendations, skill gap analysis, and learning roadmaps.</p>
+</div>
+<!-- Career Options Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+<!-- Option 1 -->
+<div class="p-4 rounded-xl border-2 border-[#0f172a] bg-[#f8fafc] cursor-pointer transition relative" onclick="selectGoal('Machine Learning Engineer')">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-semibold text-[#0f172a]">Machine Learning Engineer</span>
+<span class="w-4 h-4 rounded-full bg-[#0f172a] text-white text-[10px] flex items-center justify-center">✓</span>
+</div>
+<p class="text-xs text-[#64748b]">Focus on predictive models, algorithm deployment, and ML pipelines.</p>
+</div>
+<!-- Option 2 -->
+<div class="p-4 rounded-xl border border-[#cbd5e1] hover:border-[#94a3b8] bg-white cursor-pointer transition" onclick="selectGoal('AI Engineer')">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-semibold text-[#0f172a]">AI Engineer</span>
+</div>
+<p class="text-xs text-[#64748b]">Focus on LLM applications, retrieval-augmented generation (RAG), and agent systems.</p>
+</div>
+<!-- Option 3 -->
+<div class="p-4 rounded-xl border border-[#cbd5e1] hover:border-[#94a3b8] bg-white cursor-pointer transition" onclick="selectGoal('Data Scientist')">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-semibold text-[#0f172a]">Data Scientist</span>
+</div>
+<p class="text-xs text-[#64748b]">Statistical inference, hypothesis testing, data storytelling and predictive insights.</p>
+</div>
+<!-- Option 4 -->
+<div class="p-4 rounded-xl border border-[#cbd5e1] hover:border-[#94a3b8] bg-white cursor-pointer transition" onclick="selectGoal('Data Analyst')">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-semibold text-[#0f172a]">Data Analyst</span>
+</div>
+<p class="text-xs text-[#64748b]">Business dashboards, SQL querying, metrics analysis, and business reporting.</p>
+</div>
+<!-- Option 5 -->
+<div class="p-4 rounded-xl border border-[#cbd5e1] hover:border-[#94a3b8] bg-white cursor-pointer transition" onclick="selectGoal('Backend Developer')">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-semibold text-[#0f172a]">Backend Developer</span>
+</div>
+<p class="text-xs text-[#64748b]">REST/GraphQL APIs, microservices, databases, and server scalability.</p>
+</div>
+<!-- Option 6 -->
+<div class="p-4 rounded-xl border border-[#cbd5e1] hover:border-[#94a3b8] bg-white cursor-pointer transition" onclick="selectGoal('Full Stack Developer')">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-semibold text-[#0f172a]">Full Stack Developer</span>
+</div>
+<p class="text-xs text-[#64748b]">End-to-end web applications combining modern frontend and server architectures.</p>
+</div>
+</div>
+<!-- Custom Career Goal Input -->
+<div class="p-4 rounded-lg bg-[#f8f9fa] border border-[#e2e8f0]">
+<label class="block text-xs font-semibold text-[#0f172a] uppercase tracking-wider mb-1.5">Or enter a custom career track</label>
+<div class="flex space-x-2">
+<input class="flex-1 px-3 py-2 bg-white border border-[#cbd5e1] rounded-lg text-xs text-[#0f172a]" placeholder="e.g. MLOps Engineer, Computer Vision Specialist..." type="text">
+<button class="px-3 py-2 bg-white border border-[#cbd5e1] text-xs font-medium rounded-lg text-[#0f172a] hover:bg-[#f1f5f9]" type="button">Set Goal</button>
+</div>
+</div>
+<div class="mt-4 p-3 rounded-lg bg-blue-50/60 border border-blue-200/70 flex items-center justify-between">
+<div class="flex items-center space-x-2 text-xs text-blue-900">
+<span class="font-semibold">Selected Career Goal:</span>
+<span class="bg-white px-2 py-0.5 rounded border border-blue-200 font-medium">Machine Learning Engineer</span>
+</div>
+<span class="text-[11px] text-blue-700">32 live internship matches</span>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(5)">
+            ← Back to Certifications
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(7)">
+<span>Continue to Resume</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 7: Resume (Active Demonstration Step) -->
+<div class="step-panel active" id="step-panel-7">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Add your resume</h1>
+<p class="text-sm text-[#64748b] mt-1">We'll analyze your resume to verify your skills, projects, coursework, and practical experience.</p>
+</div>
+<!-- Uploaded File Card & Analysis Progress State -->
+<div class="space-y-4">
+<!-- File info card -->
+<div class="p-4 rounded-xl border border-[#cbd5e1] bg-[#f8fafc] flex items-center justify-between">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-mono font-semibold text-xs border border-red-200">
+                PDF
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="text-sm font-medium text-[#0f172a]">Aditya_Sharma_ML_Resume.pdf</span>
+<span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded">Uploaded</span>
+</div>
+<p class="text-xs text-[#64748b] font-mono mt-0.5">342 KB · Parsed successfully at 09:42 AM</p>
+</div>
+</div>
+<button class="text-xs text-[#64748b] hover:text-[#0f172a] underline font-medium">
+              Replace file
+            </button>
+</div>
+<!-- Structured Analysis Pipeline Status Box -->
+<div class="border border-[#e2e8f0] rounded-xl p-5 bg-white">
+<div class="flex items-center justify-between mb-3 pb-3 border-b border-[#f1f5f9]">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-xs font-semibold text-[#0f172a] uppercase tracking-wider">Analysis Status</span>
+</div>
+<span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Resume Analyzed</span>
+</div>
+<!-- Analysis Pipeline Checklist -->
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>Document text and structure extracted</span>
+</span>
+<span class="font-mono text-[11px] text-[#64748b]">100%</span>
+</div>
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>Extracted education &amp; technical coursework</span>
+</span>
+<span class="font-mono text-[11px] text-[#64748b]">B.Tech CS</span>
+</div>
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>Identified verified competencies &amp; project entries</span>
+</span>
+<span class="font-mono text-[11px] text-[#64748b]">14 Skills / 2 Projects</span>
+</div>
+</div>
+<!-- Extracted Summary Box -->
+<div class="mt-4 pt-4 border-t border-[#f1f5f9] bg-[#f8f9fa] rounded-lg p-3.5">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748b] block mb-2">Verified Information Summary</span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+<div>
+<span class="text-[#64748b] block text-[11px]">Skills Found</span>
+<span class="font-medium text-[#0f172a]">Python, SQL, Pandas, ML</span>
+</div>
+<div>
+<span class="text-[#64748b] block text-[11px]">Projects Found</span>
+<span class="font-medium text-[#0f172a]">2 Major Projects</span>
+</div>
+<div>
+<span class="text-[#64748b] block text-[11px]">Education</span>
+<span class="font-medium text-[#0f172a]">B.Tech CS (2025)</span>
+</div>
+<div>
+<span class="text-[#64748b] block text-[11px]">Experience</span>
+<span class="font-medium text-[#0f172a]">1 Research Intern</span>
+</div>
+</div>
+<div class="mt-3 text-right">
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" type="button">
+                  Review &amp; correct extracted items →
+                </button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(6)">
+            ← Back to Career Goal
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(8)">
+<span>Continue to GitHub</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 8: GitHub -->
+<div class="step-panel" id="step-panel-8">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="mb-6">
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Connect your GitHub</h1>
+<p class="text-sm text-[#64748b] mt-1">GitHub helps us verify practical project architecture, codebase consistency, and language proficiency.</p>
+</div>
+<!-- Connected State Card -->
+<div class="border border-[#cbd5e1] rounded-xl p-5 bg-white">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-[#0f172a] text-white flex items-center justify-center font-semibold text-base">
+                ⌥
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="text-sm font-semibold text-[#0f172a]">github.com/aditya-sharma-ml</span>
+<span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded">Connected</span>
+</div>
+<p class="text-xs text-[#64748b]">Authenticated via GitHub OAuth · Synced</p>
+</div>
+</div>
+<button class="text-xs text-[#64748b] hover:text-red-600">Disconnect</button>
+</div>
+<!-- Discovered Insights Metrics -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#f8f9fa] rounded-lg p-3.5 border border-[#e2e8f0]">
+<div>
+<span class="text-[11px] text-[#64748b] block">Repositories</span>
+<span class="text-base font-semibold text-[#0f172a] font-display">12</span>
+<span class="text-[10px] text-[#64748b] block">Public Repos</span>
+</div>
+<div>
+<span class="text-[11px] text-[#64748b] block">Primary Languages</span>
+<span class="text-xs font-semibold text-[#0f172a] block mt-1">Python · JS · SQL</span>
+<span class="text-[10px] text-emerald-700 font-medium">64% Python</span>
+</div>
+<div>
+<span class="text-[11px] text-[#64748b] block">Recent Activity</span>
+<span class="text-base font-semibold text-[#0f172a] font-display">84 Commits</span>
+<span class="text-[10px] text-[#64748b] block">Last 90 Days</span>
+</div>
+<div>
+<span class="text-[11px] text-[#64748b] block">Architecture</span>
+<span class="text-xs font-semibold text-[#0f172a] block mt-1">Modular</span>
+<span class="text-[10px] text-[#64748b] block">4 Verified Readmes</span>
+</div>
+</div>
+<div class="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-[#64748b] leading-relaxed">
+<strong class="text-[#0f172a] font-medium">Note:</strong> Repository counts and stars are supporting evidence of practical implementation, not an absolute evaluation of programming ability.
+          </div>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex items-center justify-between">
+<button class="px-4 py-2 text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition" onclick="goToStep(7)">
+            ← Back to Resume
+          </button>
+<button class="px-5 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-medium rounded-lg transition flex items-center space-x-1.5 shadow-sm" onclick="goToNextStep(9)">
+<span>Continue to Review</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 9: Review & Generate Profile -->
+<div class="step-panel" id="step-panel-9">
+<div class="bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8">
+<div class="flex items-start justify-between mb-6">
+<div>
+<h1 class="text-xl sm:text-2xl font-display font-semibold text-[#0f172a]">Review your profile</h1>
+<p class="text-sm text-[#64748b] mt-1">Check your information before we generate your Career Intelligence Profile.</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full font-mono" id="review-profile-status">
+              Profile: 92% Complete
+            </span>
+</div>
+</div>
+<!-- Review Sections Breakdown -->
+<div class="space-y-4 text-xs">
+<!-- 1. Basics -->
+<div class="p-3.5 rounded-lg border border-[#e2e8f0] bg-[#fafafa] flex items-center justify-between">
+<div>
+<span class="font-semibold text-[#0f172a] block text-sm">Basic Information</span>
+<span class="text-[#64748b]">Aditya Sharma · aditya.sharma@college.edu.in · Bengaluru</span>
+</div>
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" onclick="goToStep(1)">Edit →</button>
+</div>
+<!-- 2. Education -->
+<div class="p-3.5 rounded-lg border border-[#e2e8f0] bg-[#fafafa] flex items-center justify-between">
+<div>
+<span class="font-semibold text-[#0f172a] block text-sm">Education</span>
+<span class="text-[#64748b]">B.Tech CS · IIIT Allahabad · Class of 2025 · CGPA 8.42</span>
+</div>
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" onclick="goToStep(2)">Edit →</button>
+</div>
+<!-- 3. Skills -->
+<div class="p-3.5 rounded-lg border border-[#e2e8f0] bg-[#fafafa] flex items-center justify-between">
+<div>
+<span class="font-semibold text-[#0f172a] block text-sm">Skills (14 Verified)</span>
+<span class="text-[#64748b]">Python (Adv), SQL (Int), Pandas (Adv), Scikit-learn (Int), ML (Int)</span>
+</div>
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" onclick="goToStep(3)">Edit →</button>
+</div>
+<!-- 4. Projects -->
+<div class="p-3.5 rounded-lg border border-[#e2e8f0] bg-[#fafafa] flex items-center justify-between">
+<div>
+<span class="font-semibold text-[#0f172a] block text-sm">Projects (2 Entries)</span>
+<span class="text-[#64748b]">Fraud Detection Pipeline, Sentiment Classifier</span>
+</div>
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" onclick="goToStep(4)">Edit →</button>
+</div>
+<!-- 5. Career Goal -->
+<div class="p-3.5 rounded-lg border border-[#cbd5e1] bg-blue-50/50 flex items-center justify-between">
+<div>
+<span class="font-semibold text-[#0f172a] block text-sm">Target Career Goal</span>
+<span class="text-blue-900 font-medium">Machine Learning Engineer</span>
+</div>
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" onclick="goToStep(6)">Edit →</button>
+</div>
+<!-- 6. Resume & GitHub -->
+<div class="p-3.5 rounded-lg border border-[#e2e8f0] bg-[#fafafa] flex items-center justify-between">
+<div>
+<span class="font-semibold text-[#0f172a] block text-sm">Evidence Sources</span>
+<span class="text-[#64748b]">Resume (Parsed PDF) · GitHub (12 repos connected)</span>
+</div>
+<button class="text-xs font-semibold text-[#0f172a] hover:underline" onclick="goToStep(7)">Edit →</button>
+</div>
+</div>
+<div class="mt-8 pt-5 border-t border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3">
+<button class="w-full sm:w-auto px-4 py-2.5 text-xs font-medium text-[#64748b] hover:text-[#0f172a] border border-[#e2e8f0] rounded-lg transition bg-white" onclick="saveAndExit()">
+            Save and Finish Later
+          </button>
+<button class="w-full sm:w-auto px-6 py-3 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-semibold rounded-lg transition flex items-center justify-center space-x-2 shadow-md" onclick="triggerProfileGeneration()">
+<span>Generate My Career Profile</span>
+<span>⚡</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PROFILE GENERATION IN-PROGRESS MODAL/OVERLAY -->
+<div class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" id="generation-modal">
+<div class="bg-white border border-[#cbd5e1] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+<div class="text-center mb-6">
+<div class="w-12 h-12 rounded-xl bg-[#0f172a] text-white flex items-center justify-center mx-auto mb-3 text-xl animate-bounce">
+            ⚙
+          </div>
+<h2 class="text-lg font-display font-semibold text-[#0f172a]">Building your Career Intelligence Profile</h2>
+<p class="text-xs text-[#64748b] mt-1">Combining your profile, skills, projects, resume, GitHub telemetry and career goal.</p>
+</div>
+<!-- Stepped progress list -->
+<div class="space-y-2.5 text-xs">
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>Profile Information &amp; Education</span>
+</span>
+<span class="text-emerald-700 font-mono text-[10px]">Verified</span>
+</div>
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>Extracted Coursework &amp; Skills</span>
+</span>
+<span class="text-emerald-700 font-mono text-[10px]">14 Skills</span>
+</div>
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>Resume Analysis &amp; Project Benchmarking</span>
+</span>
+<span class="text-emerald-700 font-mono text-[10px]">Verified</span>
+</div>
+<div class="flex items-center justify-between text-[#0f172a]">
+<span class="flex items-center space-x-2">
+<span class="text-emerald-600 font-bold">✓</span>
+<span>GitHub Code Architecture Audit</span>
+</span>
+<span class="text-emerald-700 font-mono text-[10px]">Synced</span>
+</div>
+<div class="flex items-center justify-between text-[#0f172a] bg-blue-50/70 p-2 rounded border border-blue-200">
+<span class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+<span class="font-medium text-blue-900">Matching with 32 live ML internships...</span>
+</span>
+<span class="text-blue-700 font-mono text-[10px]">Calculating</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-[#e2e8f0] text-center">
+<button class="text-xs text-[#0f172a] font-semibold hover:underline" onclick="showSuccessState()">
+            [Simulate Generation Complete →]
+          </button>
+</div>
+</div>
+</div>
+<!-- PROFILE GENERATION SUCCESS STATE -->
+<div class="hidden bg-white border border-[#e2e8f0] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] p-6 sm:p-8 text-center max-w-2xl mx-auto" id="success-screen">
+<div class="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-4 font-bold">
+        ✓
+      </div>
+<h2 class="text-2xl font-display font-semibold text-[#0f172a]">Your Career Intelligence Profile is ready</h2>
+<p class="text-sm text-[#64748b] mt-1.5 max-w-md mx-auto">
+        We've analyzed your coursework, resume, GitHub repositories and calibrated your eligibility for <strong class="text-[#0f172a]">Machine Learning Engineer</strong> roles.
+      </p>
+<!-- Key Readiness Metrics Preview -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 p-4 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] text-left">
+<div>
+<span class="text-[11px] text-[#64748b] block">Target Goal</span>
+<span class="text-xs font-semibold text-[#0f172a] block mt-0.5">ML Engineer</span>
+</div>
+<div>
+<span class="text-[11px] text-[#64748b] block">Career Readiness</span>
+<span class="text-base font-bold text-[#0f172a] font-display">78 / 100</span>
+</div>
+<div>
+<span class="text-[11px] text-[#64748b] block">Verified Skills</span>
+<span class="text-base font-bold text-[#0f172a] font-display">14 Analyzed</span>
+</div>
+<div>
+<span class="text-[11px] text-[#64748b] block">Live Internships</span>
+<span class="text-base font-bold text-emerald-700 font-display">32 Matching</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+<button class="w-full sm:w-auto px-5 py-2.5 text-xs font-medium text-[#64748b] hover:text-[#0f172a] border border-[#cbd5e1] rounded-lg bg-white" onclick="goToStep(9)">
+          Review My Profile
+        </button>
+<button class="w-full sm:w-auto px-6 py-2.5 bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-semibold rounded-lg shadow-sm flex items-center justify-center space-x-1.5" onclick="alert('Proceeding to Dashboard — Career Intelligence System')">
+<span>Go to Dashboard</span>
+<span>→</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Interactive JavaScript for Multi-step Navigation -->
+<script>
+    let currentStep = 7;
+    // Track genuinely completed steps using a Set
+    const completedSteps = new Set([1, 2, 3, 4, 5, 6]);
+
+    const stepTitles = [
+      "Basic Information",
+      "Education Details",
+      "Skills & Proficiencies",
+      "Practical Projects",
+      "Certifications",
+      "Target Career Goal",
+      "Resume Analysis",
+      "GitHub Connection",
+      "Review & Complete"
+    ];
+
+    // Called when clicking Continue / Next buttons, marking current step as completed before advancing
+    function goToNextStep(targetStep) {
+      completedSteps.add(currentStep);
+      goToStep(targetStep);
+    }
+
+    // Navigate to step directly or via back/stepper clicks
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      document.getElementById('generation-modal').classList.add('hidden');
+      document.getElementById('success-screen').classList.add('hidden');
+
+      // Hide all panels
+      for (let i = 1; i <= 9; i++) {
+        const panel = document.getElementById('step-panel-' + i);
+        if (panel) {
+          panel.classList.remove('active');
+        }
+      }
+
+      // Show current step panel
+      const targetPanel = document.getElementById('step-panel-' + stepNum);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      // Update stepper nodes based strictly on active state and completedSteps set
+      for (let i = 1; i <= 9; i++) {
+        const node = document.getElementById('step-node-' + i);
+        const label = document.getElementById('step-label-' + i);
+        if (!node) continue;
+
+        node.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold border-2 transition-all ';
+
+        if (i === stepNum) {
+          // Current active step always displays its step number with active dark styling
+          node.classList.add('step-active');
+          node.innerText = i;
+          if (label) label.className = 'text-[11px] font-semibold text-[#0f172a] mt-1.5';
+        } else if (completedSteps.has(i)) {
+          // Truly completed step
+          node.classList.add('step-complete');
+          node.innerText = '✓';
+          if (label) label.className = 'text-[11px] font-medium text-[#0f172a] mt-1.5';
+        } else {
+          // Uncompleted / skipped / pending step - retains gray neutral style and its number
+          node.classList.add('step-pending');
+          node.innerText = i;
+          if (label) label.className = 'text-[11px] font-medium text-[#64748b] mt-1.5';
+        }
+      }
+
+      // Update mobile progress bar & indicator based on completed steps count
+      const mobilePill = document.getElementById('mobile-step-pill');
+      const mobileTitle = document.getElementById('mobile-step-title');
+      const mobilePct = document.getElementById('mobile-step-pct');
+      const mobileFill = document.getElementById('mobile-progress-fill');
+      
+      // Calculate completion based on completed steps + active step credit
+      const completedCount = completedSteps.has(stepNum) ? completedSteps.size : completedSteps.size;
+      const pct = Math.min(100, Math.round((completedCount / 9) * 100));
+
+      if (mobilePill) mobilePill.innerText = `Step ${stepNum} of 9`;
+      if (mobileTitle) mobileTitle.innerText = stepTitles[stepNum - 1];
+      if (mobilePct) mobilePct.innerText = `${pct}% Complete`;
+      if (mobileFill) mobileFill.style.width = `${pct}%`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectGoal(goal) {
+      alert("Career goal selected: " + goal);
+    }
+
+    function triggerProfileGeneration() {
+      completedSteps.add(9);
+      document.getElementById('generation-modal').classList.remove('hidden');
+    }
+
+    function showSuccessState() {
+      document.getElementById('generation-modal').classList.add('hidden');
+      for (let i = 1; i <= 9; i++) {
+        const p = document.getElementById('step-panel-' + i);
+        if (p) p.classList.remove('active');
+      }
+      document.getElementById('success-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveAndExit() {
+      alert("Progress saved. You can resume anytime from step " + currentStep + ".");
+    }
+
+    // Initial render check
+    goToStep(currentStep);
+  </script>
+</body></html>

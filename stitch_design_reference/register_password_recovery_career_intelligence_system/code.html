@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-fixed-dim":"#ffb77d","tertiary":"#240f00","surface-container":"#e5eeff","error-container":"#ffdad6","text-primary":"#0f172a","semantic-teal-dark":"#0f766e","error":"#ba1a1a","text-tertiary":"#94a3b8","border-subtle":"#e2e8f0","secondary":"#006a61","on-background":"#0b1c30","secondary-container":"#86f2e4","semantic-amber-light":"#fffbeb","surface-bright":"#f8f9ff","semantic-red":"#dc2626","on-secondary":"#ffffff","surface-dim":"#cbdbf5","primary-container":"#1e293b","on-primary-container":"#8590a6","on-secondary-fixed":"#00201d","secondary-fixed":"#89f5e7","surface-container-low":"#eff4ff","surface-card":"#ffffff","secondary-fixed-dim":"#6bd8cb","on-tertiary-fixed-variant":"#6e3900","primary-fixed-dim":"#bcc7de","semantic-teal-light":"#f0fdf4","outline-variant":"#c5c6cd","border-strong":"#cbd5e1","on-surface":"#0b1c30","semantic-red-light":"#fef2f2","surface-container-lowest":"#ffffff","surface-tint":"#545f73","on-tertiary-fixed":"#2f1500","on-error-container":"#93000a","surface":"#f8f9ff","on-surface-variant":"#45474c","on-secondary-container":"#006f66","surface-container-high":"#dce9ff","surface-container-highest":"#d3e4fe","on-error":"#ffffff","semantic-amber-dark":"#b45309","inverse-primary":"#bcc7de","on-tertiary":"#ffffff","surface-variant":"#d3e4fe","on-secondary-fixed-variant":"#005049","tertiary-container":"#422000","outline":"#75777d","inverse-on-surface":"#eaf1ff","tertiary-fixed":"#ffdcc3","primary-fixed":"#d8e3fb","on-tertiary-container":"#d97705","on-primary":"#ffffff","on-primary-fixed":"#111c2d","text-secondary":"#64748b","inverse-surface":"#213145","primary":"#091426","canvas-bg":"#f8f9fa","semantic-red-dark":"#b91c1c","background":"#f8f9ff","on-primary-fixed-variant":"#3c475a"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter-mobile":"0.75rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem","margin-mobile":"1rem","space-md":"1rem","space-xl":"2rem","gutter":"1.5rem","margin":"2rem"},fontFamily:{"label-sm":["Inter"],"headline-lg-mobile":["Geist"],"body-md":["Inter"],"code-metric":["Geist"],"headline-md":["Geist"],"headline-sm":["Geist"],"title-sm":["Inter"],"display-lg":["Geist"],"body-sm":["Inter"],"title-md":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"headline-lg":["Geist"],"label-lg":["Inter"]},fontSize:{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"code-metric":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-sm":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-canvas-bg font-body-md text-body-md text-on-surface antialiased min-h-screen flex items-center justify-center p-space-md"><main class="w-full max-w-md mx-auto"><div class="flex flex-col w-full">
+<!-- Interactive View Switcher Nav for Reviewing All Requested States -->
+<div class="mb-space-md p-space-xs bg-surface-container rounded-lg shadow-sm flex flex-wrap gap-space-xs items-center justify-between">
+<div class="flex items-center gap-1.5 px-space-xs text-text-secondary">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">State Preview:</span>
+</div>
+<div class="flex flex-wrap gap-1" id="state-tabs">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-colors" id="btn-register" onclick="switchViewState('register')" type="button">
+        1. Register
+      </button>
+<button class="px-2.5 py-1 rounded bg-surface-card text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors" id="btn-forgot" onclick="switchViewState('forgot')" type="button">
+        2. Forgot Password
+      </button>
+<button class="px-2.5 py-1 rounded bg-surface-card text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors" id="btn-reset-sent" onclick="switchViewState('reset-sent')" type="button">
+        3. Reset Sent
+      </button>
+<button class="px-2.5 py-1 rounded bg-surface-card text-text-secondary hover:text-text-primary font-label-sm text-label-sm transition-colors" id="btn-validation" onclick="switchViewState('validation')" type="button">
+        4. Validation Errors
+      </button>
+</div>
+</div>
+<!-- Primary Analytic Panel / Registration Card -->
+<div class="bg-surface-card rounded-xl shadow-md overflow-hidden flex flex-col">
+<!-- Top Telemetry Brand Bar -->
+<div class="bg-surface-container-low px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-[14px]">analytics</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-text-primary">Career Intelligence Platform</span>
+</div>
+<div class="flex items-center gap-1.5 font-code-metric text-code-metric text-semantic-teal-dark bg-semantic-teal-light px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-teal-dark animate-pulse"></span>
+<span>AUTH_NODE::v2.4</span>
+</div>
+</div>
+<!-- VIEW 1: REGISTRATION (DEFAULT) -->
+<div class="p-space-lg flex flex-col gap-space-md" id="view-register">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-primary font-label-sm text-label-sm">ACCOUNT PROVISIONING</span>
+<span class="text-text-tertiary text-[12px] font-label-sm">ID: STU-ACAD</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-text-primary tracking-tight">Create your Career Intelligence account</h1>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+          Build your profile, discover opportunities, and create your career roadmap.
+        </p>
+</div>
+<!-- Quick Social Ingestion -->
+<div>
+<button class="w-full h-10 px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container text-text-primary font-label-lg text-label-lg transition-colors flex items-center justify-center gap-2.5" type="button">
+<svg class="w-4 h-4" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span>Continue with Google Institutional SSO</span>
+</button>
+<div class="relative my-space-sm flex items-center justify-center">
+<div class="w-full bg-surface-container h-[1px]"></div>
+<span class="absolute bg-surface-card px-2 font-label-sm text-label-sm text-text-tertiary uppercase">or register manually</span>
+</div>
+</div>
+<form class="flex flex-col gap-space-sm" id="form-register" onsubmit="event.preventDefault(); switchViewState('reset-sent');">
+<!-- Full Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary flex items-center justify-between" for="reg-name">
+<span>Full Name</span>
+<span class="text-text-tertiary font-label-sm text-[11px]">Passport / Degree spelling</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary text-[18px]">person</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-surface-container-lowest text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm shadow-sm focus:outline-none focus:bg-surface-container-low transition-colors" id="reg-name" placeholder="Aditya Sharma" required="" type="text"/>
+</div>
+</div>
+<!-- Institutional Email -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary flex items-center justify-between" for="reg-email">
+<span>University / Institutional Email</span>
+<span class="text-semantic-teal-dark font-label-sm text-[11px] bg-semantic-teal-light px-1.5 py-0.2 rounded">.edu / .ac.in / org</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary text-[18px]">school</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-surface-container-lowest text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm shadow-sm focus:outline-none focus:bg-surface-container-low transition-colors" id="reg-email" placeholder="aditya@iiitb.ac.in" required="" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary" for="reg-pass">Master Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary text-[18px]">lock</span>
+<input class="w-full h-[38px] pl-9 pr-10 rounded-lg bg-surface-container-lowest text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm shadow-sm focus:outline-none focus:bg-surface-container-low transition-colors" id="reg-pass" oninput="checkRegPassword(this.value)" placeholder="••••••••••••" required="" type="password"/>
+<button class="absolute right-3 top-2 text-text-tertiary hover:text-text-primary" onclick="togglePassVisibility('reg-pass', 'eye-icon-1')" type="button">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon-1">visibility</span>
+</button>
+</div>
+<!-- Real-time dynamic requirement checklist -->
+<div class="p-2 mt-1 rounded bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-text-secondary" id="req-length">
+<span class="material-symbols-outlined text-[15px] text-text-tertiary">radio_button_unchecked</span>
+<span>At least 8 characters</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-text-secondary" id="req-special">
+<span class="material-symbols-outlined text-[15px] text-text-tertiary">radio_button_unchecked</span>
+<span>At least 1 number or special character (@#$%&amp;*)</span>
+</div>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary" for="reg-pass-confirm">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary text-[18px]">shield</span>
+<input class="w-full h-[38px] pl-9 pr-10 rounded-lg bg-surface-container-lowest text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm shadow-sm focus:outline-none focus:bg-surface-container-low transition-colors" id="reg-pass-confirm" placeholder="••••••••••••" required="" type="password"/>
+<button class="absolute right-3 top-2 text-text-tertiary hover:text-text-primary" onclick="togglePassVisibility('reg-pass-confirm', 'eye-icon-2')" type="button">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon-2">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms Acknowledgment -->
+<div class="flex items-start gap-2.5 pt-1">
+<input class="mt-0.5 h-4 w-4 rounded bg-surface-container-lowest text-primary focus:ring-0 cursor-pointer" id="reg-terms" required="" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-text-secondary leading-snug cursor-pointer select-none" for="reg-terms">
+            I agree to the <a class="text-text-primary font-title-sm underline decoration-text-tertiary hover:decoration-text-primary" href="javascript:void(0)">Terms of Service</a> and <a class="text-text-primary font-title-sm underline decoration-text-tertiary hover:decoration-text-primary" href="javascript:void(0)">Privacy Policy</a>, including academic profile telemetry &amp; skill matching data processing.
+          </label>
+</div>
+<!-- CTA button -->
+<button class="mt-space-xs w-full h-10 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-sm text-title-sm shadow-sm transition-all flex items-center justify-center gap-2" type="submit">
+<span>Create Account</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Next Step Notification Helper Banner -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">flag</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Immediate Next Step</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Complete your 4-step Student Onboarding (Github linking, CV parsing, and skill gap benchmark).</span>
+</div>
+</div>
+<!-- Footer switch link -->
+<div class="pt-space-xs text-center">
+<span class="font-body-sm text-body-sm text-text-secondary">Already have an account?</span>
+<button class="ml-1 font-title-sm text-title-sm text-text-primary hover:underline" onclick="switchViewState('forgot')" type="button">
+          Sign in
+        </button>
+</div>
+</div>
+<!-- VIEW 2: FORGOT PASSWORD & RESET LINK FORM -->
+<div class="p-space-lg hidden flex-col gap-space-md" id="view-forgot">
+<div>
+<button class="inline-flex items-center gap-1 font-label-md text-label-md text-text-secondary hover:text-text-primary mb-space-sm group" onclick="switchViewState('register')" type="button">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span>Back to Sign In</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-text-primary tracking-tight">Reset your password</h1>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+          Enter your institutional email address and we'll transmit encrypted recovery instructions to re-establish your access key.
+        </p>
+</div>
+<div class="p-space-sm rounded-lg bg-semantic-amber-light flex items-start gap-2.5">
+<span class="material-symbols-outlined text-semantic-amber-dark text-[20px] shrink-0">info</span>
+<div class="font-body-sm text-body-sm text-semantic-amber-dark">
+          Verification links can only be dispatched to pre-verified campus domains (<span class="font-code-metric text-code-metric">.edu, .ac.in</span>) or federated student portals.
+        </div>
+</div>
+<form class="flex flex-col gap-space-sm" id="form-forgot" onsubmit="event.preventDefault(); switchViewState('reset-sent');">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary" for="forgot-email">Registered Institutional Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary text-[18px]">mail</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-surface-container-lowest text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm shadow-sm focus:outline-none focus:bg-surface-container-low transition-colors" id="forgot-email" required="" type="email" value="aditya@iiitb.ac.in"/>
+</div>
+</div>
+<button class="mt-space-xs w-full h-10 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-sm text-title-sm shadow-sm transition-all flex items-center justify-center gap-2" type="submit">
+<span>Send Reset Link</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</form>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-center">
+<span class="font-body-sm text-body-sm text-text-secondary">Security issue? Contact your university placement cell administrator.</span>
+</div>
+</div>
+<!-- VIEW 3: RESET LINK SENT (SUCCESS STATE) -->
+<div class="p-space-lg hidden flex-col gap-space-md items-center text-center" id="view-reset-sent">
+<!-- Success Icon Indicator -->
+<div class="w-14 h-14 rounded-full bg-semantic-teal-light flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-semantic-teal-dark text-[30px]">mark_email_read</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-semantic-teal-dark font-code-metric">TRANSMISSION CONFIRMED</span>
+<h2 class="font-headline-md text-headline-md text-text-primary tracking-tight">Check your inbox</h2>
+<p class="font-body-sm text-body-sm text-text-secondary max-w-xs mx-auto mt-1">
+          We sent a temporary recovery token to <span class="font-title-sm text-title-sm text-text-primary">aditya@iiitb.ac.in</span>.
+        </p>
+</div>
+<!-- Expiration Badge & Analytical Data Card -->
+<div class="w-full p-space-md rounded-lg bg-surface-container-low flex flex-col gap-2 text-left">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-tertiary">TOKEN VALIDITY</span>
+<span class="font-code-metric text-code-metric text-semantic-amber-dark bg-semantic-amber-light px-2 py-0.5 rounded">Expires in 14:59</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">
+          Click the link in the message to generate a new cryptographic password. If you do not see it within 2 minutes, verify your institutional spam quarantine.
+        </p>
+</div>
+<div class="w-full flex flex-col gap-2">
+<button class="w-full h-10 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary font-title-sm text-title-sm transition-colors flex items-center justify-center gap-2" id="btn-resend" onclick="triggerResendTimer(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Resend Email</span>
+</button>
+<button class="w-full h-9 px-space-md rounded-lg text-text-secondary hover:text-text-primary font-label-lg text-label-lg transition-colors" onclick="switchViewState('register')" type="button">
+          Return to Account Creation
+        </button>
+</div>
+</div>
+<!-- VIEW 4: FORM VALIDATION ERRORS (RIGOROUS ERROR MATRIX) -->
+<div class="p-space-lg hidden flex-col gap-space-md" id="view-validation">
+<div>
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-semantic-red-light text-semantic-red-dark font-label-sm text-label-sm mb-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>TELEMETRY ERROR: 3 INVALID INPUTS</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-text-primary tracking-tight">Registration Form Validation</h1>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+          The submission payload was rejected by identity verification rules. Correct marked fields below.
+        </p>
+</div>
+<form class="flex flex-col gap-space-sm" onsubmit="event.preventDefault(); switchViewState('register');">
+<!-- Full Name (Valid) -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-primary flex items-center justify-between">
+<span>Full Name</span>
+<span class="material-symbols-outlined text-semantic-teal-dark text-[16px]">check_circle</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary text-[18px]">person</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-surface-container text-text-primary font-body-sm text-body-sm shadow-sm focus:outline-none" readonly="" type="text" value="Aditya Sharma"/>
+</div>
+</div>
+<!-- Email (Error: Non-academic domain) -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-semantic-red-dark flex items-center justify-between">
+<span>University / Institutional Email</span>
+<span class="font-label-sm text-label-sm text-semantic-red-dark">Disallowed Domain</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-semantic-red-dark text-[18px]">mail</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-semantic-red-light text-semantic-red-dark font-body-sm text-body-sm shadow-sm focus:outline-none" type="email" value="aditya.personal@gmail.com"/>
+</div>
+<div class="flex items-center gap-1 text-semantic-red-dark font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>Personal addresses are disallowed. Please supply your campus-assigned email (.edu / .ac.in).</span>
+</div>
+</div>
+<!-- Password (Error: Deficient complexity) -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-semantic-red-dark flex items-center justify-between">
+<span>Master Password</span>
+<span class="font-label-sm text-label-sm text-semantic-red-dark">Inadequate Complexity</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-semantic-red-dark text-[18px]">lock</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-semantic-red-light text-semantic-red-dark font-body-sm text-body-sm shadow-sm focus:outline-none" type="text" value="simplepass"/>
+</div>
+<!-- Real-time requirements checklist in failed state -->
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-1 mt-0.5">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-semantic-teal-dark">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span>At least 8 characters (Passed: 10 chars)</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-semantic-red-dark font-title-sm">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>Missing at least 1 number or special character (@#$%&amp;*)</span>
+</div>
+</div>
+</div>
+<!-- Confirm Password (Error: Mismatch) -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-semantic-red-dark flex items-center justify-between">
+<span>Confirm Password</span>
+<span class="font-label-sm text-label-sm text-semantic-red-dark">Mismatch</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-semantic-red-dark text-[18px]">shield</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-lg bg-semantic-red-light text-semantic-red-dark font-body-sm text-body-sm shadow-sm focus:outline-none" type="text" value="simplepass123"/>
+</div>
+<span class="text-semantic-red-dark font-body-sm text-body-sm mt-0.5">Verification hash does not match Master Password field.</span>
+</div>
+<!-- Terms checkbox error -->
+<div class="p-2 rounded bg-semantic-red-light flex items-start gap-2">
+<span class="material-symbols-outlined text-semantic-red-dark text-[16px] mt-0.5">priority_high</span>
+<span class="font-body-sm text-body-sm text-semantic-red-dark">Consent acknowledgment is mandatory prior to candidate record initialization.</span>
+</div>
+<button class="mt-space-xs w-full h-10 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-sm text-title-sm shadow-sm transition-all flex items-center justify-center gap-2" type="submit">
+<span>Re-verify &amp; Resubmit</span>
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</form>
+</div>
+<!-- Security & Institutional Compliance Sub-Footer -->
+<div class="bg-surface-container-low px-space-lg py-space-sm flex items-center justify-between font-label-sm text-label-sm text-text-tertiary">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>256-Bit TLS End-to-End</span>
+</div>
+<div class="flex items-center gap-2">
+<span>FERPA / GDPR-Aligned</span>
+<span>•</span>
+<span>AICTE Telemetry</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchViewState(view) {
+    const views = ['register', 'forgot', 'reset-sent', 'validation'];
+    views.forEach(v => {
+      const container = document.getElementById('view-' + v);
+      const btn = document.getElementById('btn-' + v);
+      if (v === view) {
+        container.classList.remove('hidden');
+        container.classList.add('flex');
+        btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        btn.classList.remove('bg-surface-card', 'text-text-secondary');
+      } else {
+        container.classList.add('hidden');
+        container.classList.remove('flex');
+        btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        btn.classList.add('bg-surface-card', 'text-text-secondary');
+      }
+    });
+  }
+
+  function togglePassVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (!input) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.innerText = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.innerText = 'visibility';
+    }
+  }
+
+  function checkRegPassword(val) {
+    const lenNode = document.getElementById('req-length');
+    const specNode = document.getElementById('req-special');
+    if (!lenNode || !specNode) return;
+
+    // Length check (8+)
+    if (val.length >= 8) {
+      lenNode.className = 'flex items-center gap-1.5 font-label-sm text-label-sm text-semantic-teal-dark';
+      lenNode.innerHTML = '<span class="material-symbols-outlined text-[15px]">check_circle</span><span>At least 8 characters</span>';
+    } else {
+      lenNode.className = 'flex items-center gap-1.5 font-label-sm text-label-sm text-text-secondary';
+      lenNode.innerHTML = '<span class="material-symbols-outlined text-[15px] text-text-tertiary">radio_button_unchecked</span><span>At least 8 characters</span>';
+    }
+
+    // Number or special character check
+    const hasSpecialOrNum = /[0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(val);
+    if (hasSpecialOrNum) {
+      specNode.className = 'flex items-center gap-1.5 font-label-sm text-label-sm text-semantic-teal-dark';
+      specNode.innerHTML = '<span class="material-symbols-outlined text-[15px]">check_circle</span><span>At least 1 number or special character</span>';
+    } else {
+      specNode.className = 'flex items-center gap-1.5 font-label-sm text-label-sm text-text-secondary';
+      specNode.innerHTML = '<span class="material-symbols-outlined text-[15px] text-text-tertiary">radio_button_unchecked</span><span>At least 1 number or special character</span>';
+    }
+  }
+
+  function triggerResendTimer(btn) {
+    btn.disabled = true;
+    const origHTML = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Dispatched! Wait 30s...</span>';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerHTML = origHTML;
+    }, 3000);
+  }
+</script></main></body></html>

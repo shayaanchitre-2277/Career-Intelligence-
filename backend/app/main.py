@@ -1,0 +1,80 @@
+"""
+Career Intelligence System — FastAPI Backend
+============================================
+Entry point: app/main.py
+Start server: uvicorn app.main:app --reload
+"""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.database import engine, Base
+from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume
+
+# ---------------------------------------------------------------------------
+# Create all database tables (runs once at startup if tables don't exist)
+# ---------------------------------------------------------------------------
+Base.metadata.create_all(bind=engine)
+
+# ---------------------------------------------------------------------------
+# FastAPI application
+# ---------------------------------------------------------------------------
+app = FastAPI(
+    title="Career Intelligence System API",
+    description=(
+        "Backend API for the Career Intelligence System college mini project. "
+        "Provides student profiles, internship listings, and dashboard intelligence."
+    ),
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
+
+# ---------------------------------------------------------------------------
+# CORS — allow the React Vite dev server to communicate with this API
+# ---------------------------------------------------------------------------
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",   # Vite default dev port
+        "http://localhost:3000",   # create-react-app fallback
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ---------------------------------------------------------------------------
+# Routers
+# ---------------------------------------------------------------------------
+app.include_router(students.router)
+app.include_router(internships.router)
+app.include_router(dashboard.router)
+app.include_router(recommendations.router)
+app.include_router(skill_gaps.router)
+app.include_router(career_roadmap.router)
+app.include_router(resume.router)
+
+
+# ---------------------------------------------------------------------------
+# Health check
+# ---------------------------------------------------------------------------
+@app.get("/api/health", tags=["Health"])
+def health_check():
+    """Simple health check to confirm the API is running."""
+    return {
+        "status": "ok",
+        "message": "Career Intelligence API is running"
+    }
+
+
+# ---------------------------------------------------------------------------
+# Root redirect hint
+# ---------------------------------------------------------------------------
+@app.get("/", tags=["Root"])
+def root():
+    return {
+        "message": "Career Intelligence System API",
+        "docs": "/docs",
+        "health": "/api/health"
+    }

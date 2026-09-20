@@ -1,0 +1,123 @@
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+from typing import List, Optional
+
+from app.database import get_db
+from app import models
+
+router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
+
+# ---------------------------------------------------------------------------
+# Hardcoded mock values that represent a realistic student profile.
+# These will later be calculated dynamically from real data.
+# ---------------------------------------------------------------------------
+MOCK_SKILL_STRENGTHS = [
+    {"skill": "Python", "proficiency": 90, "level": "Advanced"},
+    {"skill": "SQL", "proficiency": 82, "level": "Proficient"},
+    {"skill": "Machine Learning", "proficiency": 74, "level": "Intermediate"},
+    {"skill": "Scikit-learn", "proficiency": 72, "level": "Intermediate"},
+    {"skill": "FastAPI", "proficiency": 68, "level": "Intermediate"},
+    {"skill": "PostgreSQL", "proficiency": 65, "level": "Intermediate"},
+]
+
+MOCK_SKILL_GAPS = [
+    {
+        "skill": "Docker",
+        "priority": "High",
+        "reason": "Required by 4 recommended internships",
+        "badge": "Missing from Resume"
+    },
+    {
+        "skill": "AWS (S3 / SageMaker / EC2)",
+        "priority": "High",
+        "reason": "Required by 3 recommended internships",
+        "badge": "Critical Cloud Gap"
+    },
+    {
+        "skill": "Redis",
+        "priority": "Medium",
+        "reason": "Preferred by 2 recommended internships",
+        "badge": "Desirable"
+    },
+]
+
+MOCK_RECENT_ACTIVITY = [
+    {
+        "event": "Resume re-analyzed with updated 7th semester GPA & projects",
+        "detail": "Parsed 2 new project entries: Fraud Detection System and NLP Sentiment Pipeline.",
+        "timestamp": "Today, 09:42 AM"
+    },
+    {
+        "event": "GitHub profile re-indexed (2 new repositories evaluated)",
+        "detail": "Analyzed 14 recent commits and updated language insights.",
+        "timestamp": "Yesterday, 04:15 PM"
+    },
+    {
+        "event": "3 new internship recommendations generated based on ML Engineer goal",
+        "detail": "Matches computed for Razorpay (91%), Swiggy (86%), and Zepto Labs (81%).",
+        "timestamp": "2 days ago"
+    },
+    {
+        "event": "Docker containerization module added to active roadmap",
+        "detail": "Recommended based on requirements from 4 matching internships.",
+        "timestamp": "3 days ago"
+    },
+    {
+        "event": "Career goal set to Machine Learning Engineer",
+        "detail": "Calibrated for Early Career and Graduate Intern roles.",
+        "timestamp": "4 days ago"
+    },
+]
+
+
+@router.get("/{student_id}")
+def get_dashboard(student_id: int, db: Session = Depends(get_db)):
+    """
+    Return structured dashboard data for a given student.
+
+    This endpoint is the primary data source for the React Dashboard page.
+    Current values are a mix of database fields and mock data.
+    ML-powered recommendations will be added in a later task.
+    """
+    student = db.query(models.Student).filter(models.Student.id == student_id).first()
+    if student is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Student with id={student_id} not found"
+        )
+
+    # Count internships available in the database
+    total_internships = db.query(models.Internship).count()
+
+    # Simple career_readiness calculation: average of profile_completion and a fixed factor.
+    # Replace this with a real algorithm in future tasks.
+    career_readiness = round(min(student.profile_completion * 0.95, 100))
+
+    return {
+        "student_id": student.id,
+        "name": student.name,
+        "email": student.email,
+        "college": student.college,
+        "degree": student.degree,
+        "year": student.year,
+        "career_goal": student.career_goal or "Not set",
+        "location": student.location,
+
+        # Metrics
+        "profile_completion": student.profile_completion,
+        "career_readiness": career_readiness,
+        "matching_internships": total_internships,  # Placeholder until ML matching is added
+
+        # Skills
+        "skill_strengths": MOCK_SKILL_STRENGTHS,
+        "skill_gaps": MOCK_SKILL_GAPS,
+
+        # Activity
+        "recent_activity": MOCK_RECENT_ACTIVITY,
+
+        # Note for API consumers
+        "_note": (
+            "skill_strengths and skill_gaps are currently mock data. "
+            "ML-powered analysis will be integrated in a future milestone."
+        )
+    }

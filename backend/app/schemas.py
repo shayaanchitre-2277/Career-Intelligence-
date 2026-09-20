@@ -1,0 +1,62 @@
+from typing import List, Optional
+from pydantic import BaseModel, EmailStr, Field
+
+
+# ---------------------------------------------------------------------------
+# Student schemas
+# ---------------------------------------------------------------------------
+
+class StudentBase(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100)
+    email: EmailStr
+    college: Optional[str] = None
+    degree: Optional[str] = None
+    year: Optional[int] = Field(default=None, ge=1, le=6)
+    career_goal: Optional[str] = None
+    location: Optional[str] = None
+    profile_completion: float = Field(default=0.0, ge=0.0, le=100.0)
+
+
+class StudentCreate(StudentBase):
+    """Schema used when creating a new student (POST /api/students)."""
+    pass
+
+
+class StudentSkillsUpdate(BaseModel):
+    skills: List[str]
+
+
+class Student(StudentBase):
+    """Schema returned to the client when reading a student."""
+    id: int
+
+    class Config:
+        from_attributes = True  # allows ORM model → Pydantic model conversion
+
+
+# ---------------------------------------------------------------------------
+# Internship schemas
+# ---------------------------------------------------------------------------
+
+class InternshipBase(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    company: str = Field(..., min_length=1, max_length=150)
+    location: Optional[str] = None
+    work_mode: Optional[str] = None
+    stipend: Optional[int] = Field(default=None, ge=0)
+    duration: Optional[str] = None
+    description: Optional[str] = None
+    required_skills: List[str] = Field(default_factory=list)
+
+
+class InternshipCreate(InternshipBase):
+    """Schema used when creating a new internship."""
+    pass
+
+
+class Internship(InternshipBase):
+    """Schema returned to the client when reading an internship."""
+    id: int
+
+    class Config:
+        from_attributes = True

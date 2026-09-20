@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Machine Learning Intern",
+    "company": "Razorpay",
+    "location": "Bengaluru",
+    "work_mode": "Hybrid",
+    "stipend": 45000,
+    "duration": "6 months",
+    "description": "Join Razorpay's Core ML team to build fraud detection models and optimize payment routing intelligence at scale. Work alongside senior engineers on real-time risk systems processing millions of transactions daily.",
+    "required_skills": ["Python", "Scikit-learn", "FastAPI", "PostgreSQL", "ML Algorithms"]
+  },
+  {
+    "title": "Data Science & ML Intern",
+    "company": "Swiggy",
+    "location": "Hyderabad",
+    "work_mode": "Hybrid",
+    "stipend": 40000,
+    "duration": "3 months",
+    "description": "Work on demand forecasting, ETA prediction, and delivery route optimization. Collaborate with the data engineering team to build end-to-end ML pipelines for the logistics network.",
+    "required_skills": ["Python", "SQL", "Pandas", "Scikit-learn", "Data Visualization"]
+  },
+  {
+    "title": "Applied AI Engineering Intern",
+    "company": "Zepto Labs",
+    "location": "Mumbai",
+    "work_mode": "Remote",
+    "stipend": 50000,
+    "duration": "6 months",
+    "description": "Build generative AI features for product discovery and scale predictive inventory models. Contribute to real-time ML inference pipelines serving millions of quick-commerce orders.",
+    "required_skills": ["Python", "PyTorch", "FastAPI", "Redis", "REST APIs"]
+  },
+  {
+    "title": "Backend & Systems Engineering Intern",
+    "company": "Postman",
+    "location": "Bengaluru",
+    "work_mode": "Remote",
+    "stipend": 55000,
+    "duration": "6 months",
+    "description": "Optimize API performance and build internal tooling for API intelligence and monitoring. Work with the platform team on high-throughput backend services.",
+    "required_skills": ["Python", "REST APIs", "SQLite", "Redis", "System Design"]
+  },
+  {
+    "title": "Data Analyst Intern",
+    "company": "CRED",
+    "location": "Bengaluru",
+    "work_mode": "On-site",
+    "stipend": 35000,
+    "duration": "3 months",
+    "description": "Analyze credit behavior and build dashboards for business intelligence. Work with product and growth teams to surface insights from large-scale financial datasets.",
+    "required_skills": ["SQL", "Python", "Data Analysis", "Tableau", "Statistics"]
+  },
+  {
+    "title": "ML Risk Modeling Intern",
+    "company": "PhonePe",
+    "location": "Bengaluru",
+    "work_mode": "On-site",
+    "stipend": 45000,
+    "duration": "6 months",
+    "description": "Build risk models for the lending and financial services business. Develop scoring models using large-scale transaction and behavioral data.",
+    "required_skills": ["Python", "XGBoost", "SQL", "Risk Modeling", "Statistics"]
+  },
+  {
+    "title": "NLP Research Intern",
+    "company": "Sarvam AI",
+    "location": "Bengaluru",
+    "work_mode": "Hybrid",
+    "stipend": 40000,
+    "duration": "6 months",
+    "description": "Work on Indic language NLP models and multilingual speech/text AI systems. Contribute to pretraining, fine-tuning, and evaluation pipelines for regional language understanding.",
+    "required_skills": ["Python", "Transformers", "PyTorch", "NLP", "Hugging Face"]
+  },
+  {
+    "title": "AI Product Engineering Intern",
+    "company": "Ola Krutrim",
+    "location": "Bengaluru",
+    "work_mode": "Hybrid",
+    "stipend": 50000,
+    "duration": "6 months",
+    "description": "Contribute to the development of large language model products and infrastructure. Collaborate with research and engineering teams to ship AI-native features.",
+    "required_skills": ["Python", "LLMs", "FastAPI", "Docker basics", "REST APIs"]
+  },
+  {
+    "title": "Data Engineering Intern",
+    "company": "Meesho",
+    "location": "Bengaluru",
+    "work_mode": "Hybrid",
+    "stipend": 38000,
+    "duration": "3 months",
+    "description": "Build and maintain scalable data pipelines that power product recommendations and seller analytics. Work with the data platform team on warehouse and ETL tooling.",
+    "required_skills": ["Python", "SQL", "Airflow basics", "Data Pipelines", "Pandas"]
+  },
+  {
+    "title": "Computer Vision Intern",
+    "company": "Ninjacart",
+    "location": "Bengaluru",
+    "work_mode": "Remote",
+    "stipend": 35000,
+    "duration": "3 months",
+    "description": "Develop image classification and object detection models for supply chain quality inspection. Contribute to building vision-based automation tools for agri-tech logistics.",
+    "required_skills": ["Python", "OpenCV", "PyTorch", "Computer Vision", "Scikit-learn"]
+  }
+]

@@ -1,0 +1,952 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "semantic-red-dark": "#b91c1c", "outline-variant": "#c5c6cd", "semantic-red": "#dc2626", "inverse-surface": "#213145", "tertiary-fixed": "#ffdcc3", "secondary": "#006a61", "inverse-on-surface": "#eaf1ff", "on-secondary-fixed-variant": "#005049", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#2f1500", "background": "#f8f9ff", "on-surface": "#0b1c30", "error-container": "#ffdad6", "surface-container-high": "#dce9ff", "semantic-teal-light": "#f0fdf4", "secondary-container": "#86f2e4", "secondary-fixed-dim": "#6bd8cb", "on-background": "#0b1c30", "on-tertiary-container": "#d97705", "surface-card": "#ffffff", "canvas-bg": "#f8f9fa", "semantic-amber-dark": "#b45309", "border-strong": "#cbd5e1", "text-secondary": "#64748b", "primary-fixed-dim": "#bcc7de", "surface": "#f8f9ff", "text-tertiary": "#94a3b8", "tertiary-container": "#422000", "surface-bright": "#f8f9ff", "on-primary-fixed": "#111c2d", "primary-container": "#1e293b", "inverse-primary": "#bcc7de", "surface-container-low": "#eff4ff", "secondary-fixed": "#89f5e7", "primary": "#091426", "tertiary": "#240f00", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#6e3900", "on-secondary-fixed": "#00201d", "semantic-teal-dark": "#0f766e", "surface-variant": "#d3e4fe", "tertiary-fixed-dim": "#ffb77d", "text-primary": "#0f172a", "semantic-amber-light": "#fffbeb", "on-error-container": "#93000a", "surface-container": "#e5eeff", "on-secondary-container": "#006f66", "primary-fixed": "#d8e3fb", "on-primary-fixed-variant": "#3c475a", "outline": "#75777d", "on-primary-container": "#8590a6", "on-tertiary": "#ffffff", "surface-container-highest": "#d3e4fe", "surface-tint": "#545f73", "on-secondary": "#ffffff", "on-surface-variant": "#45474c", "border-subtle": "#e2e8f0", "on-error": "#ffffff", "surface-dim": "#cbdbf5", "error": "#ba1a1a", "semantic-red-light": "#fef2f2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter": "1.5rem", "margin-mobile": "1rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "margin": "2rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-md": [ "Inter" ], "headline-md": [ "Geist" ], "title-md": [ "Inter" ], "headline-lg": [ "Geist" ], "label-lg": [ "Inter" ], "title-sm": [ "Inter" ], "code-metric": [ "Geist" ], "body-sm": [ "Inter" ], "body-md": [ "Inter" ], "display-lg": [ "Geist" ], "headline-sm": [ "Geist" ], "headline-lg-mobile": [ "Geist" ], "label-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "headline-md": [ "22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "title-md": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "headline-lg": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-lg": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "title-sm": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "600" } ], "code-metric": [ "13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-sm": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "display-lg": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" } ], "headline-sm": [ "18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased"><aside class="fixed left-0 top-0 h-full w-[250px] bg-surface-card border-r border-border-subtle z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 flex items-center px-space-md border-b border-border-subtle gap-space-sm"><div class="w-7 h-7 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm font-semibold"><span class="material-symbols-outlined text-[16px]">terminal</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-title-sm tracking-tight text-text-primary">Career Intelligence</span></div><div class="flex items-center"><span class="inline-block font-label-sm text-label-sm uppercase px-1 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold tracking-wider text-[10px]">SYSTEM</span></div></div></div><div class="px-space-md pt-space-md pb-space-xs"></div><nav class="px-space-sm flex flex-col gap-0.5" data-active-classes="bg-primary-container text-on-primary font-title-sm rounded-xl"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="my-profile" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span class="">My Profile</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="resume-analysis" href="#"><span class="material-symbols-outlined text-[18px]">document_scanner</span><span class="">Resume Analysis</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="github-intelligence" href="#"><span class="material-symbols-outlined text-[18px]">code_blocks</span><span class="">GitHub Intelligence</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="internships" href="#"><span class="material-symbols-outlined text-[18px]">work_outline</span><span class="">Internships</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="recommendations" href="#"><span class="material-symbols-outlined text-[18px]">psychology_alt</span><span class="">Recommendations</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="skill-gaps" href="#"><span class="material-symbols-outlined text-[18px]">rule</span><span class="">Skill Gaps</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="career-roadmap" href="#"><span class="material-symbols-outlined text-[18px]">conversion_path</span><span class="">Career Roadmap</span></a></nav></div><div class="flex flex-col border-t border-border-subtle bg-surface-card"><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Settings &amp; Support</span></div><nav class="px-space-sm flex flex-col gap-0.5" data-active-classes="bg-primary-container text-on-primary font-title-sm rounded-xl"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">tune</span><span class="">Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="help" href="#"><span class="material-symbols-outlined text-[18px]">help_outline</span><span class="">Help</span></a></nav><div class="p-space-sm"><div class="p-space-sm rounded-xl bg-canvas-bg border border-border-subtle flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-sm min-w-0"><div class="relative flex-shrink-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-semantic-teal-dark ring-2 ring-surface-card"></span></div><div class="flex flex-col min-w-0"><span class="font-title-sm text-title-sm text-text-primary truncate">Aditya Sharma</span><span class="font-label-sm text-label-sm text-text-secondary truncate">B.Tech CS · 2025</span></div></div><button aria-label="Profile Options" class="text-text-tertiary hover:text-text-primary p-1"><span class="material-symbols-outlined text-[18px]">unfold_more</span></button></div></div></div></aside><div class="pl-[250px]"><header class="fixed top-0 left-[250px] right-0 h-16 bg-surface-card/95 backdrop-blur border-b border-border-subtle z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs font-headline-sm text-headline-sm text-text-primary"><span class="font-semibold">Career Intelligence</span></div><span class="text-border-strong font-label-md text-label-md">/</span><div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span class="font-label-sm text-label-sm text-text-primary font-medium">Career Roadmap</span></div></div><div class="flex items-center gap-space-md"><div class="relative flex items-center w-72"><span class="material-symbols-outlined absolute left-3 text-text-tertiary text-[18px]">search</span><input class="w-full pl-9 pr-3 py-1.5 h-[36px] bg-canvas-bg border border-border-subtle rounded-xl text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm focus:outline-none focus:border-primary-container transition-colors" placeholder="Search internships, skills, roadmap..." type="text"></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-canvas-bg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-semantic-red border border-surface-card"></span></button><div class="h-5 w-px bg-border-subtle"></div><div class="flex items-center gap-space-xs cursor-pointer group p-1 rounded-xl hover:bg-canvas-bg transition-colors"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-text-tertiary text-[18px] group-hover:text-text-primary transition-colors">expand_more</span></div></div></header><main class="relative pt-16 bg-canvas-bg min-h-screen w-full px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Demo State Switcher Bar -->
+<div class="mb-space-lg flex flex-wrap items-center justify-between gap-space-sm bg-surface-card p-space-sm rounded-xl border border-border-subtle shadow-sm">
+<div class="flex items-center gap-space-xs text-text-secondary">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary">tune</span>
+<span class="font-label-md text-label-md uppercase tracking-wider font-semibold text-text-tertiary">Preview State:</span>
+</div>
+<div class="flex items-center gap-1 bg-canvas-bg p-1 rounded-lg border border-border-subtle" id="state-toggle-group">
+<button class="px-3 py-1 rounded text-body-sm font-title-sm transition-all bg-primary-container text-on-primary" id="btn-state-active" onclick="switchRoadmapState('active')">Active Roadmap</button>
+<button class="px-3 py-1 rounded text-body-sm text-text-secondary hover:text-text-primary transition-all" id="btn-state-skeleton" onclick="switchRoadmapState('skeleton')">Skeleton Loading</button>
+<button class="px-3 py-1 rounded text-body-sm text-text-secondary hover:text-text-primary transition-all" id="btn-state-empty" onclick="switchRoadmapState('empty')">Incomplete Profile</button>
+</div>
+<div class="hidden sm:flex items-center gap-2 text-text-tertiary font-code-metric text-code-metric">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span class="">Live Pipeline · Profile Data Status</span>
+</div>
+</div>
+<!-- SKELETON STATE CONTAINER (Hidden by default) -->
+<div class="hidden flex-col gap-space-lg w-full animate-pulse" id="state-skeleton">
+<div class="bg-surface-card rounded-xl p-space-lg border border-border-subtle space-y-4">
+<div class="h-6 w-48 bg-surface-container rounded"></div>
+<div class="h-4 w-96 bg-surface-container rounded"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md pt-4">
+<div class="h-20 bg-surface-container rounded"></div>
+<div class="h-20 bg-surface-container rounded"></div>
+<div class="h-20 bg-surface-container rounded"></div>
+<div class="h-20 bg-surface-container rounded"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-8 bg-surface-card rounded-xl p-space-lg border border-border-subtle h-96"></div>
+<div class="lg:col-span-4 bg-surface-card rounded-xl p-space-lg border border-border-subtle h-96"></div>
+</div>
+</div>
+<!-- EMPTY / INCOMPLETE STATE CONTAINER (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center p-12 bg-surface-card rounded-xl border border-border-subtle text-center" id="state-empty">
+<div class="w-14 h-14 rounded-full bg-semantic-amber-light text-semantic-amber-dark flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[32px]">rule_folder</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mb-space-xs">Career Roadmap Needs Profile Data</h3>
+<p class="font-body-md text-body-md text-text-secondary max-w-lg mb-space-lg">
+      We need your verified GitHub commits, resume data, or desired internship targets before generating an individualized engineering roadmap.
+    </p>
+<div class="flex items-center gap-space-sm">
+<a class="px-4 py-2 bg-primary text-on-primary font-title-sm text-title-sm rounded-lg hover:bg-primary-container transition-colors" href="#">Import GitHub Profile</a>
+<a class="px-4 py-2 bg-surface-card border border-border-subtle text-text-primary font-title-sm text-title-sm rounded-lg hover:bg-canvas-bg transition-colors" href="#">Upload Resume</a>
+</div>
+</div>
+<!-- ACTIVE ROADMAP MAIN CONTAINER -->
+<div class="flex flex-col gap-space-lg w-full" id="state-active">
+<!-- 1. ROADMAP HEADER & TELEMETRY STRIP -->
+<header class="flex flex-col gap-space-md bg-surface-card p-space-lg rounded-xl border border-border-subtle shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-text-tertiary font-label-md text-label-md mb-1">
+<span class="">Dashboard</span>
+<span class="text-border-strong">/</span>
+<span class="text-text-primary font-semibold">Career Roadmap</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Career Roadmap</h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-3xl mt-0.5">
+            A personalized, evidence-driven learning and project trajectory calibrated directly to your target role, GitHub telemetry, and market skill shortages.
+          </p>
+</div>
+<!-- Header Actions -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-3.5 py-2 bg-canvas-bg hover:bg-surface-container border border-border-subtle text-text-primary rounded-lg font-title-sm text-title-sm transition-colors group" id="btn-recalculate" onclick="recalculateRoadmap()">
+<span class="material-symbols-outlined text-[18px] text-text-secondary group-hover:rotate-180 transition-transform duration-500" id="sync-icon">sync</span>
+<span class="">Recalculate Roadmap</span>
+</button>
+<button class="flex items-center gap-space-xs px-3.5 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-title-sm text-title-sm transition-colors shadow-sm" onclick="exportPlan()">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="">Export Roadmap Plan</span>
+</button>
+</div>
+</div>
+<!-- Context Badges Strip -->
+<div class="pt-space-md border-t border-border-subtle grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md items-center">
+<!-- Target Goal -->
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Career Target</span>
+<div class="flex items-center gap-1.5">
+<span class="font-title-sm text-title-sm text-text-primary truncate">Machine Learning Engineer</span>
+
+</div>
+</div>
+</div>
+<!-- Status -->
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-semantic-teal-light text-semantic-teal-dark flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Roadmap Status</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark animate-pulse"></span>
+<span class="font-title-sm text-title-sm text-semantic-teal-dark font-medium">In Progress</span>
+<span class="text-text-tertiary text-label-sm">· 5 of 16 Done</span>
+</div>
+</div>
+</div>
+<!-- Progress Gauge -->
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center justify-between text-label-sm">
+<span class="font-label-sm uppercase tracking-wider text-text-tertiary">Completion</span>
+<span class="font-code-metric text-text-primary font-semibold">32% Completed</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-semantic-teal-dark transition-all duration-700" style="width: 32%;"></div>
+</div>
+</div>
+<!-- Last Updated -->
+<div class="flex items-center gap-space-sm text-text-tertiary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<div class="flex flex-col">
+<span class="text-text-secondary font-medium">Updated 2 hours ago</span>
+<span class="text-[11px] text-text-tertiary truncate">Via verified profile &amp; repos</span>
+</div>
+</div>
+</div>
+</header>
+<!-- 2. ROADMAP OVERVIEW STATS (Compact metric row) -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-space-md">
+<!-- Stat 1 -->
+<div class="bg-surface-card p-space-md rounded-xl border border-border-subtle flex flex-col justify-between shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Current Stage</span>
+<div class="mt-2">
+<span class="font-headline-sm text-title-md text-text-primary block font-semibold leading-tight">Stage 3</span>
+<span class="font-body-sm text-body-sm text-text-secondary line-clamp-1">Deep Learning Foundations</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-card p-space-md rounded-xl border border-border-subtle flex flex-col justify-between shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Immediate Milestone</span>
+<div class="mt-2">
+<span class="font-title-sm text-title-sm text-text-primary block font-semibold truncate">PyTorch Fundamentals</span>
+<span class="font-body-sm text-body-sm text-semantic-amber-dark font-medium">Sprint Priority (In Progress)</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-card p-space-md rounded-xl border border-border-subtle flex flex-col justify-between shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Active Skill Focus</span>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-semibold text-text-primary">3</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Skills Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-tertiary truncate block">PyTorch, Docker, Metrics</span>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="bg-surface-card p-space-md rounded-xl border border-border-subtle flex flex-col justify-between shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Completed Skills</span>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-semibold text-semantic-teal-dark">5</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-tertiary truncate block">Python, Pandas, SQL, Scikit</span>
+</div>
+</div>
+<!-- Stat 5 -->
+<div class="col-span-2 md:col-span-1 bg-surface-card p-space-md rounded-xl border border-border-subtle flex flex-col justify-between shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Portfolio Projects</span>
+<div class="mt-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-semibold text-primary">2</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Planned Specs</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary truncate block">Vision Classifier, API</span>
+</div>
+</div>
+</section>
+<!-- MAIN TWO-COLUMN SPLIT (Timeline on Left 8-cols, Detail + Feedbacks on Right 4-cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: 5-STAGE TIMELINE (Col 8) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- TIMELINE CONTAINER -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-text-primary">timeline</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Structural Milestones (5 Stages)</h2>
+</div>
+<span class="text-text-tertiary font-label-sm text-label-sm">Click any milestone for curriculum specs</span>
+</div>
+<!-- STAGE 1: COMPLETED -->
+<div class="relative pl-8 pb-space-xl border-l-2 border-semantic-teal-dark">
+<div class="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-semantic-teal-light border-2 border-semantic-teal-dark flex items-center justify-center text-semantic-teal-dark">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-semantic-teal-dark">Stage 1 · Completed</span>
+<h3 class="font-title-md text-title-md text-text-primary">Strengthen Computer Science &amp; Data Foundations</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-code-metric bg-semantic-teal-light text-semantic-teal-dark border border-secondary-container self-start sm:self-auto">
+                3 / 3 items verified
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm mt-space-sm">
+<!-- Item 1.1 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex flex-col justify-between">
+<div class="flex items-start justify-between gap-1 mb-2">
+<span class="font-title-sm text-body-sm text-text-primary font-medium">Python for ML</span>
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">verified</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary">Verified via GitHub &amp; Codebases</span>
+</div>
+<!-- Item 1.2 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex flex-col justify-between">
+<div class="flex items-start justify-between gap-1 mb-2">
+<span class="font-title-sm text-body-sm text-text-primary font-medium">NumPy &amp; Pandas Pipelines</span>
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">verified</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary">Coursework &amp; Research Repo</span>
+</div>
+<!-- Item 1.3 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex flex-col justify-between">
+<div class="flex items-start justify-between gap-1 mb-2">
+<span class="font-title-sm text-body-sm text-text-primary font-medium">SQL for Data Analysis</span>
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">verified</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary">IIIT-B Transcript Grade A</span>
+</div>
+</div>
+</div>
+<!-- STAGE 2: PARTIALLY COMPLETED -->
+<div class="relative pl-8 pb-space-xl border-l-2 border-semantic-teal-dark">
+<div class="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-surface-card border-2 border-semantic-teal-dark flex items-center justify-center text-semantic-teal-dark">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-semantic-teal-dark">Stage 2 · Completed</span>
+<h3 class="font-title-md text-title-md text-text-primary">Machine Learning Foundations</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-code-metric bg-semantic-teal-light text-semantic-teal-dark border border-secondary-container self-start sm:self-auto">
+                3 / 4 completed
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm mt-space-sm">
+<!-- Item 2.1 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Regression &amp; Classification</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary">Verified Repo</span>
+</div>
+<!-- Item 2.2 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Clustering &amp; PCA</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary">Lab Notebook</span>
+</div>
+<!-- Item 2.3 -->
+<div class="p-space-sm rounded-lg bg-semantic-amber-light/30 border border-semantic-amber-dark/20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-semantic-amber-dark">pending</span>
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Model Evaluation &amp; Metrics</span>
+</div>
+<span class="font-label-sm text-[11px] text-semantic-amber-dark font-medium">In Progress (80%)</span>
+</div>
+<!-- Item 2.4 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between opacity-80">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">radio_button_unchecked</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Feature Engineering Pipelines</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary">Upcoming</span>
+</div>
+</div>
+</div>
+<!-- STAGE 3: CURRENT IN-PROGRESS STAGE (FOCUSED) -->
+<div class="relative pl-8 pb-space-xl border-l-2 border-primary-container">
+<div class="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-primary-container border-2 border-on-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[12px]">keyboard_arrow_right</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-primary">Stage 3 · Current Active Sprint</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Deep Learning Architectures</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-code-metric bg-surface-container text-text-primary border border-outline-variant self-start sm:self-auto font-medium">
+                1 / 4 Completed · 1 In Progress
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mb-space-md">
+              Primary barrier for 58% of target Machine Learning positions. Focus is transitioning from Scikit-Learn to differentiable neural architectures.
+            </p>
+<!-- Expanded Active Task Card (PyTorch Fundamentals) -->
+<div class="p-space-md rounded-xl bg-canvas-bg border-2 border-primary-container mb-space-md transition-all shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-space-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-label-sm font-title-sm bg-semantic-amber-light text-semantic-amber-dark border border-amber-200">High Priority Gap</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-code-metric bg-semantic-teal-light text-semantic-teal-dark border border-emerald-200">Active</span>
+<h4 class="font-title-md text-title-md text-text-primary font-semibold">PyTorch Fundamentals</h4>
+</div>
+<div class="text-text-secondary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="">Est: 2–3 weeks (Moderate)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+<strong class="text-text-primary">Objective:</strong> Master tensors, automatic differentiation (autograd), custom datasets, training loops, backpropagation, and state dictionaries.
+              </p>
+<div class="mt-space-sm p-space-sm rounded bg-surface-card border border-border-subtle flex items-center justify-between gap-2 text-body-sm">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-semantic-amber-dark flex-shrink-0">corporate_fare</span>
+<span class="text-text-secondary text-body-sm truncate">
+                    Prerequisite for <strong class="text-text-primary font-medium">5 of 8 target postings</strong> (Razorpay Risk Team, Zepto Search).
+                  </span>
+</div>
+<button class="text-primary hover:text-primary-container font-title-sm text-body-sm whitespace-nowrap flex items-center gap-1" onclick="openTaskDrawer('pytorch')">
+<span class="">Inspector</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="mt-space-md flex flex-wrap items-center justify-between gap-space-sm pt-space-sm border-t border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-text-tertiary">Recommended after:</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-card text-text-secondary border border-border-subtle text-label-sm">ML Foundations (Verified)</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded font-title-sm text-body-sm hover:bg-primary-container transition-colors" onclick="openTaskDrawer('pytorch')">
+                    Resume Module
+                  </button>
+</div>
+</div>
+</div>
+<!-- Other items in Stage 3 -->
+<div class="space-y-2">
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">Neural Network Foundations (Multi-Layer Perceptrons)</span>
+</div>
+<span class="font-label-sm text-[11px] text-semantic-teal-dark font-medium">Completed via DeepLearning.AI</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-card border border-border-subtle flex items-center justify-between opacity-90">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">schedule</span>
+<span class="font-body-sm text-body-sm text-text-primary">Convolutional Neural Networks (CNNs)</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary">Upcoming · Est. 2 weeks</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-card border border-border-subtle flex items-center justify-between opacity-90">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">schedule</span>
+<span class="font-body-sm text-body-sm text-text-primary">Transformers &amp; Attention Basics</span>
+</div>
+<span class="font-label-sm text-[11px] text-semantic-amber-dark font-medium">High Priority · Est. 3 weeks</span>
+</div>
+</div>
+</div>
+<!-- STAGE 4: UPCOMING (ENGINEERING & DEPLOYMENT) -->
+<div class="relative pl-8 pb-space-xl border-l-2 border-border-subtle">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-canvas-bg border-2 border-border-strong"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-text-tertiary">Stage 4 · Engineering Pipeline</span>
+<h3 class="font-title-md text-title-md text-text-secondary">ML Engineering &amp; Production Deployment</h3>
+</div>
+<span class="text-label-sm text-text-tertiary font-code-metric">0 / 3 done</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm mt-space-sm">
+<!-- Item 4.1 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex flex-col justify-between">
+<div>
+<span class="font-body-sm text-body-sm text-text-primary font-medium block">FastAPI Serving</span>
+<p class="text-[11px] text-text-secondary mt-1">REST inference endpoints &amp; serialization</p>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary mt-2">Planned next</span>
+</div>
+<!-- Item 4.2 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Docker Containerization</span>
+<span class="text-[10px] px-1 bg-semantic-amber-light text-semantic-amber-dark rounded">Crucial</span>
+</div>
+<p class="text-[11px] text-text-secondary mt-1">Required by Swiggy, Razorpay</p>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary mt-2">After FastAPI</span>
+</div>
+<!-- Item 4.3 -->
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle flex flex-col justify-between">
+<div>
+<span class="font-body-sm text-body-sm text-text-primary font-medium block">Model Registry &amp; Tracking</span>
+<p class="text-[11px] text-text-secondary mt-1">MLflow &amp; Weights &amp; Biases instrumentation</p>
+</div>
+<span class="font-label-sm text-[11px] text-text-tertiary mt-2">After PyTorch</span>
+</div>
+</div>
+</div>
+<!-- STAGE 5: FINAL CAREER READINESS GATE -->
+<div class="relative pl-8">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-canvas-bg border-2 border-border-strong"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-text-tertiary">Stage 5 · Placement Gateway</span>
+<h3 class="font-title-md text-title-md text-text-secondary">Portfolio Hardening &amp; Institutional Application</h3>
+</div>
+<span class="text-label-sm text-text-tertiary font-code-metric">Gateway: 70%+ Readiness</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle space-y-2 mt-2">
+<div class="flex items-center gap-2 text-body-sm text-text-secondary">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">lock</span>
+<span class="">Publish 2 Verified End-to-End Production ML Repositories</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-text-secondary">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">lock</span>
+<span class="">Deploy Live Endpoint to AWS with Automated GitHub CI/CD Actions</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-text-secondary">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">lock</span>
+<span class="">Submit Applications to Curated 8 Internship Postings (Razorpay, Swiggy, Zepto Labs)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. "BUILD WHILE YOU LEARN" (PROJECT-BASED SECTION) -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md border-b border-border-subtle gap-2">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Build While You Learn (Portfolio Specs)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">
+                Concrete portfolio assets specifically designed to prove your roadmap skills to technical hiring managers.
+              </p>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-primary font-label-sm text-label-sm font-medium self-start sm:self-auto">
+              2 Targeted Projects
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-md">
+<!-- Project 1 -->
+<div class="p-space-md rounded-xl bg-canvas-bg border border-border-subtle flex flex-col justify-between hover:border-border-strong transition-colors">
+<div>
+<div class="flex items-center justify-between gap-1 mb-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-semantic-teal-light text-semantic-teal-dark border border-emerald-200">Active Stage Project</span>
+<span class="font-code-metric text-[11px] text-text-tertiary">Effort: ~1–2 Weeks</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-primary font-semibold">Image Classification &amp; Anomaly Detection Pipeline</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-2">
+                  Implement PyTorch tensor operations, a custom Dataset/DataLoader, transfer learning via ResNet, and comprehensive test metrics evaluation (Confusion Matrix, Precision/Recall).
+                </p>
+<div class="mt-space-sm">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-text-tertiary font-semibold block mb-1">Target Skill:</span>
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-surface-card border border-border-subtle text-text-primary">PyTorch</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-surface-card border border-border-subtle text-text-primary">Torchvision</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-surface-card border border-border-subtle text-text-primary">Model Metrics</span>
+</div>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-card border border-border-subtle text-[11px] text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">target</span>
+<span class="">Directly matches Razorpay Fraud Vision &amp; Zepto Catalog specs</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 mt-space-md pt-space-sm border-t border-border-subtle">
+<button class="px-3 py-1.5 bg-surface-card hover:bg-surface-container border border-border-subtle text-text-primary rounded font-title-sm text-body-sm transition-colors" onclick="openTaskDrawer('pytorch')">
+                  View Project Specs
+                </button>
+<button class="px-3 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded font-title-sm text-body-sm transition-colors" onclick="alert('Verification flow will examine linked repository commits.')">
+                  Submit Repo
+                </button>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="p-space-md rounded-xl bg-canvas-bg border border-border-subtle flex flex-col justify-between hover:border-border-strong transition-colors">
+<div>
+<div class="flex items-center justify-between gap-1 mb-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-surface-container text-text-secondary border border-outline-variant">Upcoming Deployment Project</span>
+<span class="font-code-metric text-[11px] text-text-tertiary">Effort: ~1 Week</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-primary font-semibold">Containerized High-Throughput Inference Service</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-2">
+                  Package trained Scikit-learn or PyTorch models into a lightweight multi-stage Docker container exposing sub-50ms async REST prediction endpoints with input validation.
+                </p>
+<div class="mt-space-sm">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-text-tertiary font-semibold block mb-1">Target Skill:</span>
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-surface-card border border-border-subtle text-text-primary">FastAPI</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-surface-card border border-border-subtle text-text-primary">Docker</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-surface-card border border-border-subtle text-text-primary">Pydantic</span>
+</div>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-card border border-border-subtle text-[11px] text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">target</span>
+<span class="">Solves container prerequisite across all 8 target listings</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 mt-space-md pt-space-sm border-t border-border-subtle">
+<button class="px-3 py-1.5 bg-surface-card hover:bg-surface-container border border-border-subtle text-text-primary rounded font-title-sm text-body-sm transition-colors" onclick="alert('Docker containerization blueprint and sample architecture spec.')">
+                  View Project Specs
+                </button>
+<button class="px-3 py-1.5 bg-surface-container text-text-tertiary cursor-not-allowed rounded font-title-sm text-body-sm" disabled="">
+                  Locked (Stage 4)
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- 6. RECOMMENDED CURATED LEARNING RESOURCES -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-sm border-b border-border-subtle gap-2">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">library_books</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Curated Technical Resources</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">
+                Verified high-density materials addressing current skill deficits.
+              </p>
+</div>
+<div class="text-[11px] text-text-tertiary italic max-w-xs text-right sm:block hidden">
+              Independent external references, not sponsored endorsements.
+            </div>
+</div>
+<div class="divide-y divide-border-subtle mt-space-sm">
+<!-- Resource 1 -->
+<div class="py-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-canvas-bg/50 px-2 rounded-lg transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-semantic-teal-light text-semantic-teal-dark flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+</div>
+<div>
+<a class="font-title-sm text-title-sm text-text-primary hover:text-primary transition-colors font-medium" href="#">PyTorch 60-Minute Blitz &amp; Official Tutorials</a>
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-label-sm text-text-secondary mt-0.5">
+<span class="font-medium text-text-primary">PyTorch Foundation</span>
+<span class="">·</span>
+<span class="">Official Documentation</span>
+<span class="">·</span>
+<span class="font-code-metric">~4 hours</span>
+<span class="">·</span>
+<span class="text-semantic-teal-dark font-medium">Tensors &amp; Autograd</span>
+</div>
+</div>
+</div>
+<a class="px-2.5 py-1 bg-surface-card hover:bg-canvas-bg border border-border-subtle text-text-primary rounded text-label-sm font-medium flex items-center gap-1 self-start sm:self-center flex-shrink-0" href="https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html" rel="noopener noreferrer" target="_blank">
+<span class="">Start</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<!-- Resource 2 -->
+<div class="py-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-canvas-bg/50 px-2 rounded-lg transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">school</span>
+</div>
+<div>
+<a class="font-title-sm text-title-sm text-text-primary hover:text-primary transition-colors font-medium" href="#">Deep Learning Specialization: Neural Networks &amp; Backpropagation</a>
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-label-sm text-text-secondary mt-0.5">
+<span class="font-medium text-text-primary">DeepLearning.AI</span>
+<span class="">·</span>
+<span class="">Interactive Course</span>
+<span class="">·</span>
+<span class="font-code-metric">~3 weeks</span>
+<span class="">·</span>
+<span class="text-text-primary font-medium">Mathematical Foundations</span>
+</div>
+</div>
+</div>
+<a class="px-2.5 py-1 bg-surface-card hover:bg-canvas-bg border border-border-subtle text-text-primary rounded text-label-sm font-medium flex items-center gap-1 self-start sm:self-center flex-shrink-0" href="#">
+<span class="">Course Info</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<!-- Resource 3 -->
+<div class="py-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-canvas-bg/50 px-2 rounded-lg transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div>
+<a class="font-title-sm text-title-sm text-text-primary hover:text-primary transition-colors font-medium" href="#">Docker for Machine Learning &amp; Data Science Best Practices</a>
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-label-sm text-text-secondary mt-0.5">
+<span class="font-medium text-text-primary">Docker Labs</span>
+<span class="">·</span>
+<span class="">Technical Architecture</span>
+<span class="">·</span>
+<span class="font-code-metric">~6 hours</span>
+<span class="">·</span>
+<span class="text-semantic-amber-dark font-medium">Multi-stage Builds</span>
+</div>
+</div>
+</div>
+<a class="px-2.5 py-1 bg-surface-card hover:bg-canvas-bg border border-border-subtle text-text-primary rounded text-label-sm font-medium flex items-center gap-1 self-start sm:self-center flex-shrink-0" href="#">
+<span class="">Read Guide</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<!-- Resource 4 -->
+<div class="py-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-canvas-bg/50 px-2 rounded-lg transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">code</span>
+</div>
+<div>
+<a class="font-title-sm text-title-sm text-text-primary hover:text-primary transition-colors font-medium" href="#">FastAPI Production Deployment Patterns for ML Inference</a>
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-label-sm text-text-secondary mt-0.5">
+<span class="font-medium text-text-primary">FastAPI Docs</span>
+<span class="">·</span>
+<span class="">Code Patterns</span>
+<span class="">·</span>
+<span class="font-code-metric">~3 hours</span>
+<span class="">·</span>
+<span class="text-text-primary">Uvicorn &amp; Async Workers</span>
+</div>
+</div>
+</div>
+<a class="px-2.5 py-1 bg-surface-card hover:bg-canvas-bg border border-border-subtle text-text-primary rounded text-label-sm font-medium flex items-center gap-1 self-start sm:self-center flex-shrink-0" href="#">
+<span class="">View Docs</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: ADAPTIVE FEEDBACK LOOP & CAREER MILESTONES (Col 4) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- 7. ADAPTIVE FEEDBACK LOOP (HOW ROADMAP RECALIBRATES) -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm">
+<div class="flex items-center gap-2 mb-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-semantic-teal-dark animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-text-primary tracking-wider">Roadmap updates</span>
+</div>
+<div class="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle mb-space-sm">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark flex-shrink-0 mt-0.5">commit</span>
+<div>
+<span class="font-title-sm text-title-sm text-text-primary block">Recent Trigger Detected</span>
+<p class="font-body-sm text-[12px] text-text-secondary mt-0.5">
+                  Git commit detected on <code class="font-code-metric text-text-primary bg-surface-card px-1 py-0.5 rounded border border-border-subtle">fraud-classifier</code> 4 hours ago. Scikit-learn proficiency benchmark confirmed.
+                </p>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mb-space-md leading-relaxed">
+            As you commit code, upload course credentials, or as target companies revise internship criteria, this engine recalibrates task priorities in real-time.
+          </p>
+<button class="w-full py-2 bg-canvas-bg hover:bg-surface-container border border-border-subtle text-text-primary rounded-lg font-title-sm text-title-sm flex items-center justify-center gap-2 transition-colors" onclick="recalculateRoadmap()">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span class="">Force Recalculation Now</span>
+</button>
+</div>
+<!-- 8. CAREER MILESTONES (EVIDENCE-BASED CHECKLIST) -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-sm border-b border-border-subtle mb-space-md">
+<div>
+<h3 class="font-title-md text-title-md text-text-primary font-semibold">Evidence Checklist</h3>
+<p class="font-label-sm text-label-sm text-text-secondary">Verifiable milestones to placement</p>
+</div>
+<span class="font-code-metric text-label-sm text-semantic-teal-dark font-semibold">3 / 7 Completed</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Item 1 -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-canvas-bg border border-border-subtle">
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark flex-shrink-0 mt-0.5">check_circle</span>
+<div class="min-w-0">
+<span class="font-title-sm text-body-sm text-text-primary font-medium block leading-tight">First Verified ML Repository</span>
+<span class="text-[11px] text-text-secondary">Financial Fraud Classifier (Python, SMOTE)</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-canvas-bg border border-border-subtle">
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark flex-shrink-0 mt-0.5">check_circle</span>
+<div class="min-w-0">
+<span class="font-title-sm text-body-sm text-text-primary font-medium block leading-tight">CS Core &amp; Database Fundamentals</span>
+<span class="text-[11px] text-text-secondary">IIIT-B Transcript Grade A in RDBMS</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-canvas-bg border border-border-subtle">
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark flex-shrink-0 mt-0.5">check_circle</span>
+<div class="min-w-0">
+<span class="font-title-sm text-body-sm text-text-primary font-medium block leading-tight">Classical ML Verification</span>
+<span class="text-[11px] text-text-secondary">Scikit-learn, Feature pipelines, ROC-AUC</span>
+</div>
+</div>
+<!-- Item 4 (In progress) -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-semantic-amber-light/30 border border-semantic-amber-dark/20">
+<span class="material-symbols-outlined text-[18px] text-semantic-amber-dark flex-shrink-0 mt-0.5">change_circle</span>
+<div class="min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-body-sm text-text-primary font-medium block leading-tight">PyTorch Neural Models</span>
+<span class="text-[10px] font-code-metric text-semantic-amber-dark font-semibold">65% Done</span>
+</div>
+<span class="text-[11px] text-semantic-amber-dark font-medium">Training Loops &amp; Tensor Ops active</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-card border border-border-subtle opacity-75">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary flex-shrink-0 mt-0.5">radio_button_unchecked</span>
+<div class="min-w-0">
+<span class="font-title-sm text-body-sm text-text-secondary font-medium block leading-tight">Containerize ML API with Docker</span>
+<span class="text-[11px] text-text-tertiary">Upcoming in Stage 4</span>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-card border border-border-subtle opacity-75">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary flex-shrink-0 mt-0.5">radio_button_unchecked</span>
+<div class="min-w-0">
+<span class="font-title-sm text-body-sm text-text-secondary font-medium block leading-tight">Deploy Verified Pipeline to AWS</span>
+<span class="text-[11px] text-text-tertiary">Cloud endpoints + GitHub CI/CD</span>
+</div>
+</div>
+<!-- Item 7 -->
+<div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-card border border-border-subtle opacity-75">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary flex-shrink-0 mt-0.5">flag</span>
+<div class="min-w-0">
+<span class="font-title-sm text-body-sm text-text-secondary font-medium block leading-tight">Target Internship Offer</span>
+<span class="text-[11px] text-text-tertiary">Summer 2025 Placement Cycle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- TARGET INTERNSHIPS ALIGNMENT MINI-CARD -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-title-sm text-title-sm text-text-primary font-semibold">Matched Roles Readiness</span>
+<span class="text-[11px] text-text-secondary font-code-metric">8 Target Postings</span>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between text-body-sm p-1.5 hover:bg-canvas-bg rounded transition-colors">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center text-[11px] font-bold">R</div>
+<span class="font-medium text-text-primary">Razorpay</span>
+</div>
+<span class="font-code-metric text-label-sm font-semibold text-semantic-amber-dark">68% Match</span>
+</div>
+<div class="flex items-center justify-between text-body-sm p-1.5 hover:bg-canvas-bg rounded transition-colors">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center text-[11px] font-bold">Z</div>
+<span class="font-medium text-text-primary">Zepto Labs</span>
+</div>
+<span class="font-code-metric text-label-sm font-semibold text-semantic-amber-dark">62% Match</span>
+</div>
+<div class="flex items-center justify-between text-body-sm p-1.5 hover:bg-canvas-bg rounded transition-colors">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center text-[11px] font-bold">S</div>
+<span class="font-medium text-text-primary">Swiggy ML</span>
+</div>
+<span class="font-code-metric text-label-sm font-semibold text-semantic-teal-dark">74% Match</span>
+</div>
+</div>
+<a class="mt-space-sm block text-center py-1.5 text-text-secondary hover:text-text-primary font-title-sm text-body-sm border border-border-subtle rounded hover:bg-canvas-bg transition-colors" href="#">
+            View All Skill Gaps &amp; Matches →
+          </a>
+</div>
+</div>
+</div>
+</div>
+<!-- 9. INTERACTIVE DETAIL DRAWER (SLIDE-OVER INSPECTOR FOR A TASK) -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity" id="task-drawer-backdrop" onclick="closeTaskDrawer()"></div>
+<div class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-surface-card border-l border-border-subtle z-50 transform translate-x-full transition-transform duration-300 shadow-xl flex flex-col justify-between" id="task-drawer">
+<!-- Drawer Header -->
+<div class="p-space-lg border-b border-border-subtle flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-code-metric bg-surface-container text-text-primary font-semibold">STAGE 3</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code-metric bg-semantic-amber-light text-semantic-amber-dark font-medium border border-amber-200">High Priority</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary mt-1">PyTorch Fundamentals</h2>
+<span class="font-body-sm text-body-sm text-text-secondary">Core Machine Learning Competency</span>
+</div>
+<button class="p-1 rounded-lg text-text-tertiary hover:text-text-primary hover:bg-canvas-bg transition-colors" onclick="closeTaskDrawer()">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Drawer Content (Scrollable) -->
+<div class="p-space-lg overflow-y-auto flex-1 space-y-space-lg">
+<!-- Objective & Scope -->
+<div>
+<h3 class="font-title-sm text-title-sm uppercase tracking-wider text-text-tertiary font-semibold mb-2">Curriculum Scope</h3>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+          Master foundational tensor mechanics, computational graphs, and automatic differentiation. Move past scikit-learn fits by constructing custom neural architectures from scratch.
+        </p>
+<ul class="mt-2 space-y-1.5 font-body-sm text-body-sm text-text-primary">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">check</span>
+<span class="">Tensors &amp; Matrix Multiplication on CUDA</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-semantic-teal-dark">check</span>
+<span class="">Autograd &amp; Custom Backward Passes</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">radio_button_unchecked</span>
+<span class="">Subclassing <code class="font-code-metric bg-canvas-bg px-1 rounded">nn.Module</code> &amp; Parameter Groups</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">radio_button_unchecked</span>
+<span class="">Custom <code class="font-code-metric bg-canvas-bg px-1 rounded">Dataset</code> &amp; multi-worker <code class="font-code-metric bg-canvas-bg px-1 rounded">DataLoader</code></span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary">radio_button_unchecked</span>
+<span class="">State Dictionaries &amp; Model Checkpointing</span>
+</li>
+</ul>
+</div>
+<!-- Target Company Relevance -->
+<div class="p-space-md rounded-xl bg-canvas-bg border border-border-subtle">
+<h4 class="font-title-sm text-title-sm text-text-primary font-semibold mb-1">Target Company Relevance</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mb-2">
+          Required for technical assessments and take-home assignments at:
+        </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-text-primary font-title-sm text-label-sm">Razorpay Risk ML</span>
+<span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-text-primary font-title-sm text-label-sm">Zepto Search Engine</span>
+<span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-text-primary font-title-sm text-label-sm">Swiggy Recommendation</span>
+</div>
+</div>
+<!-- Prerequisites -->
+<div>
+<h3 class="font-title-sm text-title-sm uppercase tracking-wider text-text-tertiary font-semibold mb-2">Prerequisite Verification</h3>
+<div class="space-y-2 font-body-sm text-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-semantic-teal-light/40 border border-emerald-200">
+<span class="text-text-primary">Python Core &amp; OOP</span>
+<span class="font-code-metric text-semantic-teal-dark font-medium text-[12px]">Satisfied (GitHub Verified)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-semantic-teal-light/40 border border-emerald-200">
+<span class="text-text-primary">Multivariate Calculus &amp; Matrices</span>
+<span class="font-code-metric text-semantic-teal-dark font-medium text-[12px]">Satisfied (IIIT-B Transcript)</span>
+</div>
+</div>
+</div>
+<!-- Linked Practical Project -->
+<div class="p-space-md rounded-xl bg-surface-container border border-outline-variant">
+<span class="font-label-sm text-label-sm uppercase font-semibold text-text-secondary tracking-wider block">Hands-on Proof Asset</span>
+<h4 class="font-title-md text-title-md text-text-primary font-semibold mt-1">Image Classification &amp; Anomaly Detection</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+          Completing this project will automatically trigger automated verification for PyTorch.
+        </p>
+<button class="mt-space-sm text-primary font-title-sm text-body-sm hover:underline flex items-center gap-1" onclick="closeTaskDrawer()">
+<span class="">Jump to Project Blueprint</span>
+<span class="material-symbols-outlined text-[16px]">south</span>
+</button>
+</div>
+<!-- Task Status Toggles -->
+<div>
+<h3 class="font-title-sm text-title-sm uppercase tracking-wider text-text-tertiary font-semibold mb-2">Update Task Status</h3>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 px-2 rounded-lg border border-primary-container bg-primary-container text-on-primary font-title-sm text-label-sm text-center" onclick="updateTaskStatus('In Progress')">
+            In Progress
+          </button>
+<button class="py-2 px-2 rounded-lg border border-border-subtle bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-label-sm text-center transition-colors" onclick="updateTaskStatus('Completed')">
+            Mark Done
+          </button>
+<button class="py-2 px-2 rounded-lg border border-border-subtle bg-surface-card hover:bg-canvas-bg text-text-secondary font-title-sm text-label-sm text-center transition-colors" onclick="updateTaskStatus('Postponed')">
+            Postpone
+          </button>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="p-space-md border-t border-border-subtle bg-canvas-bg flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-tertiary">Stage 3 of 5</span>
+<button class="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary font-title-sm text-title-sm rounded-lg transition-colors" onclick="closeTaskDrawer()">
+        Done Inspecting
+      </button>
+</div>
+</div>
+<!-- Micro-interaction script -->
+<script>
+    function switchRoadmapState(state) {
+      const activeEl = document.getElementById('state-active');
+      const skeletonEl = document.getElementById('state-skeleton');
+      const emptyEl = document.getElementById('state-empty');
+
+      const btnActive = document.getElementById('btn-state-active');
+      const btnSkeleton = document.getElementById('btn-state-skeleton');
+      const btnEmpty = document.getElementById('btn-state-empty');
+
+      // Reset buttons
+      [btnActive, btnSkeleton, btnEmpty].forEach(btn => {
+        btn.className = 'px-3 py-1 rounded text-body-sm text-text-secondary hover:text-text-primary transition-all';
+      });
+
+      // Hide all panels
+      activeEl.classList.add('hidden');
+      skeletonEl.classList.add('hidden');
+      skeletonEl.classList.remove('flex');
+      emptyEl.classList.add('hidden');
+      emptyEl.classList.remove('flex');
+
+      if (state === 'active') {
+        activeEl.classList.remove('hidden');
+        btnActive.className = 'px-3 py-1 rounded text-body-sm font-title-sm transition-all bg-primary-container text-on-primary';
+      } else if (state === 'skeleton') {
+        skeletonEl.classList.remove('hidden');
+        skeletonEl.classList.add('flex');
+        btnSkeleton.className = 'px-3 py-1 rounded text-body-sm font-title-sm transition-all bg-primary-container text-on-primary';
+      } else if (state === 'empty') {
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        btnEmpty.className = 'px-3 py-1 rounded text-body-sm font-title-sm transition-all bg-primary-container text-on-primary';
+      }
+    }
+
+    function recalculateRoadmap() {
+      const icon = document.getElementById('sync-icon');
+      icon.classList.add('rotate-180');
+      setTimeout(() => {
+        icon.classList.remove('rotate-180');
+        alert('Career intelligence telemetry recalculated: Priorities re-indexed with latest market shortage weights.');
+      }, 600);
+    }
+
+    function exportPlan() {
+      alert('Generating Career Roadmap Plan PDF & Markdown manifest for Aditya Sharma...');
+    }
+
+    function openTaskDrawer(taskId) {
+      const backdrop = document.getElementById('task-drawer-backdrop');
+      const drawer = document.getElementById('task-drawer');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeTaskDrawer() {
+      const backdrop = document.getElementById('task-drawer-backdrop');
+      const drawer = document.getElementById('task-drawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function updateTaskStatus(status) {
+      alert('Task status updated to: ' + status + '. Roadmap progress updated.');
+      closeTaskDrawer();
+    }
+  </script>
+</div></main></div>
+
+
+</body></html>

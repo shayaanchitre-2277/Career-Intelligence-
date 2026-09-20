@@ -1,0 +1,1442 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "semantic-red-dark": "#b91c1c", "outline-variant": "#c5c6cd", "semantic-red": "#dc2626", "inverse-surface": "#213145", "tertiary-fixed": "#ffdcc3", "secondary": "#006a61", "inverse-on-surface": "#eaf1ff", "on-secondary-fixed-variant": "#005049", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#2f1500", "background": "#f8f9ff", "on-surface": "#0b1c30", "error-container": "#ffdad6", "surface-container-high": "#dce9ff", "semantic-teal-light": "#f0fdf4", "secondary-container": "#86f2e4", "secondary-fixed-dim": "#6bd8cb", "on-background": "#0b1c30", "on-tertiary-container": "#d97705", "surface-card": "#ffffff", "canvas-bg": "#f8f9fa", "semantic-amber-dark": "#b45309", "border-strong": "#cbd5e1", "text-secondary": "#64748b", "primary-fixed-dim": "#bcc7de", "surface": "#f8f9ff", "text-tertiary": "#94a3b8", "tertiary-container": "#422000", "surface-bright": "#f8f9ff", "on-primary-fixed": "#111c2d", "primary-container": "#1e293b", "inverse-primary": "#bcc7de", "surface-container-low": "#eff4ff", "secondary-fixed": "#89f5e7", "primary": "#091426", "tertiary": "#240f00", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#6e3900", "on-secondary-fixed": "#00201d", "semantic-teal-dark": "#0f766e", "surface-variant": "#d3e4fe", "tertiary-fixed-dim": "#ffb77d", "text-primary": "#0f172a", "semantic-amber-light": "#fffbeb", "on-error-container": "#93000a", "surface-container": "#e5eeff", "on-secondary-container": "#006f66", "primary-fixed": "#d8e3fb", "on-primary-fixed-variant": "#3c475a", "outline": "#75777d", "on-primary-container": "#8590a6", "on-tertiary": "#ffffff", "surface-container-highest": "#d3e4fe", "surface-tint": "#545f73", "on-secondary": "#ffffff", "on-surface-variant": "#45474c", "border-subtle": "#e2e8f0", "on-error": "#ffffff", "surface-dim": "#cbdbf5", "error": "#ba1a1a", "semantic-red-light": "#fef2f2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter": "1.5rem", "margin-mobile": "1rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "margin": "2rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-md": [ "Inter" ], "headline-md": [ "Geist" ], "title-md": [ "Inter" ], "headline-lg": [ "Geist" ], "label-lg": [ "Inter" ], "title-sm": [ "Inter" ], "code-metric": [ "Geist" ], "body-sm": [ "Inter" ], "body-md": [ "Inter" ], "display-lg": [ "Geist" ], "headline-sm": [ "Geist" ], "headline-lg-mobile": [ "Geist" ], "label-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "headline-md": [ "22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "title-md": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "headline-lg": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-lg": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "title-sm": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "600" } ], "code-metric": [ "13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-sm": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "display-lg": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" } ], "headline-sm": [ "18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased"><aside class="fixed left-0 top-0 h-full w-[250px] bg-surface-card border-r border-border-subtle z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 flex items-center px-space-md border-b border-border-subtle gap-space-sm"><div class="w-7 h-7 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm font-semibold"><span class="material-symbols-outlined text-[16px]">terminal</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-title-sm tracking-tight text-text-primary">Career Intelligence</span></div><div class="flex items-center"><span class="inline-block font-label-sm text-label-sm uppercase px-1 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold tracking-wider text-[10px]">SYSTEM</span></div></div></div><div class="px-space-md pt-space-md pb-space-xs"></div><nav class="px-space-sm flex flex-col gap-0.5" data-active-classes="bg-primary-container text-on-primary font-title-sm rounded-xl"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="my-profile" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span class="">My Profile</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="resume-analysis" href="#"><span class="material-symbols-outlined text-[18px]">document_scanner</span><span class="">Resume Analysis</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="github-intelligence" href="#"><span class="material-symbols-outlined text-[18px]">code_blocks</span><span class="">GitHub Intelligence</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="internships" href="#"><span class="material-symbols-outlined text-[18px]">work_outline</span><span class="">Internships</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="recommendations" href="#"><span class="material-symbols-outlined text-[18px]">psychology_alt</span><span class="">Recommendations</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl bg-primary-container text-on-primary font-title-sm transition-colors font-body-sm text-body-sm" data-path="skill-gaps" href="#"><span class="material-symbols-outlined text-[18px]">rule</span><span class="">Skill Gaps</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="career-roadmap" href="#"><span class="material-symbols-outlined text-[18px]">conversion_path</span><span class="">Career Roadmap</span></a></nav></div><div class="flex flex-col border-t border-border-subtle bg-surface-card"><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Settings &amp; Support</span></div><nav class="px-space-sm flex flex-col gap-0.5" data-active-classes="bg-primary-container text-on-primary font-title-sm rounded-xl"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">tune</span><span class="">Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-xl text-text-secondary hover:bg-canvas-bg hover:text-text-primary transition-colors font-body-sm text-body-sm" data-path="help" href="#"><span class="material-symbols-outlined text-[18px]">help_outline</span><span class="">Help</span></a></nav><div class="p-space-sm"><div class="p-space-sm rounded-xl bg-canvas-bg border border-border-subtle flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-sm min-w-0"><div class="relative flex-shrink-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-semantic-teal-dark ring-2 ring-surface-card"></span></div><div class="flex flex-col min-w-0"><span class="font-title-sm text-title-sm text-text-primary truncate">Aditya Sharma</span><span class="font-label-sm text-label-sm text-text-secondary truncate">B.Tech CS · 2025</span></div></div><button aria-label="Profile Options" class="text-text-tertiary hover:text-text-primary p-1"><span class="material-symbols-outlined text-[18px]">unfold_more</span></button></div></div></div></aside><div class="pl-[250px]"><header class="fixed top-0 left-[250px] right-0 h-16 bg-surface-card/95 backdrop-blur border-b border-border-subtle z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs font-headline-sm text-headline-sm text-text-primary"><span class="font-semibold">Dashboard</span></div><span class="text-border-strong font-label-md text-label-md">/</span><div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-semantic-amber-light border border-outline-variant"><span class="w-1.5 h-1.5 rounded-full bg-semantic-amber-dark"></span><span class="font-label-sm text-label-sm text-semantic-amber-dark font-medium">Skill Gaps</span></div></div><div class="flex items-center gap-space-md"><div class="relative flex items-center w-72"><span class="material-symbols-outlined absolute left-3 text-text-tertiary text-[18px]">search</span><input class="w-full pl-9 pr-3 py-1.5 h-[36px] bg-canvas-bg border border-border-subtle rounded-xl text-text-primary placeholder:text-text-tertiary font-body-sm text-body-sm focus:outline-none focus:border-primary-container transition-colors" placeholder="Search internships, skills, roadmap..." type="text"></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-canvas-bg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-semantic-red border border-surface-card"></span></button><div class="h-5 w-px bg-border-subtle"></div><div class="flex items-center gap-space-xs cursor-pointer group p-1 rounded-xl hover:bg-canvas-bg transition-colors"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-text-tertiary text-[18px] group-hover:text-text-primary transition-colors">expand_more</span></div></div></header><main class="relative pt-16 bg-canvas-bg min-h-screen w-full px-space-lg py-space-lg"><div class="flex flex-col w-full font-body-md text-text-primary">
+<!-- TOP CONTEXT BAR & VIEW CONTROLLER -->
+<div class="flex flex-col gap-space-md mb-space-xl">
+<!-- Breadcrumb & Status bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-card p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm flex-wrap">
+
+<span class="text-text-tertiary font-label-md">•</span>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">target</span>
+<span class="font-title-sm text-title-sm font-semibold">Machine Learning Engineer</span>
+</div>
+<span class="text-text-tertiary font-label-md">•</span>
+<span class="font-body-sm text-text-secondary">Calibrated against 8 target internships &amp; verified portfolio</span>
+</div>
+<!-- Prototype State Demonstrator Switcher -->
+<div class="flex items-center p-0.5 rounded-lg bg-canvas-bg shadow-inner" id="state-selector-group">
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md transition-colors bg-surface-card text-text-primary shadow-sm" id="btn-state-standard" onclick="switchPageState('standard')">
+          Active Analysis
+        </button>
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md transition-colors text-text-secondary hover:text-text-primary" id="btn-state-loading" onclick="switchPageState('loading')">
+          Loading Analysis
+        </button>
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md transition-colors text-text-secondary hover:text-text-primary" id="btn-state-incomplete" onclick="switchPageState('incomplete')">
+          Incomplete Profile
+        </button>
+</div>
+</div>
+<!-- Main Headline & Subtitle -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary font-semibold tracking-tight">Skill Gap Analysis</h1>
+<p class="font-body-md text-text-secondary mt-1 max-w-3xl">
+          Objective delta evaluation between your verified competencies (GitHub repositories, transcripts, parsed codebases) and baseline criteria established by matching ML engineering roles.
+        </p>
+</div>
+<div class="flex items-center gap-space-xs self-start md:self-auto">
+<button class="px-3.5 py-2 rounded-xl bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm flex items-center gap-1.5 transition-colors shadow-sm" onclick="showToast('Verification refresh queued across 3 GitHub repos and 1 transcript.')">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span class="">Re-evaluate Profile</span>
+</button>
+<a class="px-3.5 py-2 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm flex items-center gap-1.5 transition-colors shadow-sm" href="#roadmap-anchor" onclick="openRoadmapNotification()">
+<span class="">Proceed to Roadmap</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- CONTAINER 1: STANDARD ACTIVE STATE -->
+<div class="flex flex-col gap-space-xl" id="view-standard">
+<!-- METRIC TELEMETRY TILES -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Skills You Have</span>
+<span class="w-8 h-8 rounded-lg bg-semantic-teal-light flex items-center justify-center text-semantic-teal-dark">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg font-semibold text-text-primary">18</span>
+<span class="font-label-md text-semantic-teal-dark font-medium">Verified Valid</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Supported across profile, coursework &amp; repos</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Skills to Develop</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg font-semibold text-text-primary">6</span>
+<span class="font-label-md text-text-secondary font-medium">Target Deficits</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Identified from target role benchmarks</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">High Priority Gaps</span>
+<span class="w-8 h-8 rounded-lg bg-semantic-amber-light flex items-center justify-center text-semantic-amber-dark">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg font-semibold text-semantic-amber-dark">3</span>
+<span class="font-label-md text-semantic-amber-dark font-medium">Required Gateways</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Critical for target internship qualifications</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Skill Progress</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg font-semibold text-text-primary">2 <span class="font-headline-sm text-text-tertiary">/ 6</span></span>
+<span class="font-label-md text-semantic-teal-dark font-medium">+33% Completed</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Recently improved: <span class="font-medium text-text-primary">SQL</span>, <span class="font-medium text-text-primary">Pandas</span></p>
+</div>
+</div>
+</div>
+<!-- SECTION 1: CAREER GOAL SKILL COVERAGE MATRIX -->
+<div class="p-space-lg rounded-xl bg-surface-card shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md mb-space-md gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Career Goal Skill Coverage</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Current profile coverage across core Machine Learning Engineer competency domains.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-semantic-teal-dark">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark"></span> 75%+ Strong
+          </span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-semantic-amber-dark">
+<span class="w-2 h-2 rounded-full bg-semantic-amber-dark"></span> 40–74% Developing
+          </span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-semantic-red-dark">
+<span class="w-2 h-2 rounded-full bg-semantic-red-dark"></span> &lt;40% Needs Dev
+          </span>
+</div>
+</div>
+<!-- Domain Coverage Rows -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Domain 1 -->
+<div class="p-space-md rounded-xl bg-canvas-bg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-sm text-title-sm text-text-primary">1. Programming &amp; Fundamentals</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">92% · Strong</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-semantic-teal-dark" style="width: 92%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-3 text-text-secondary font-body-sm text-body-sm">
+<span class="">4 of 4 skills verified</span>
+<span class="text-text-tertiary">Python, C++, SQL, Algorithms</span>
+</div>
+</div>
+<!-- Domain 2 -->
+<div class="p-space-md rounded-xl bg-canvas-bg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-sm text-title-sm text-text-primary">2. Machine Learning Foundations</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">88% · Strong</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-semantic-teal-dark" style="width: 88%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-3 text-text-secondary font-body-sm text-body-sm">
+<span class="">5 of 6 skills verified</span>
+<span class="text-text-tertiary">Scikit-learn, Regression, SMOTE, Clustering</span>
+</div>
+</div>
+<!-- Domain 3 -->
+<div class="p-space-md rounded-xl bg-canvas-bg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-sm text-title-sm text-text-primary">3. Data Handling &amp; Pipelines</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">85% · Strong</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-semantic-teal-dark" style="width: 85%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-3 text-text-secondary font-body-sm text-body-sm">
+<span class="">4 of 5 skills verified</span>
+<span class="text-text-tertiary">Pandas, NumPy, PostgreSQL, Cleaning</span>
+</div>
+</div>
+<!-- Domain 4 -->
+<div class="p-space-md rounded-xl bg-canvas-bg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-sm text-title-sm text-text-primary">4. Deep Learning Architectures</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-amber-light text-semantic-amber-dark font-medium">45% · Developing</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-semantic-amber-dark" style="width: 45%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-3 text-text-secondary font-body-sm text-body-sm">
+<span class="">1 of 3 skills verified</span>
+<span class="text-text-tertiary">NN basics verified; PyTorch &amp; TF pending</span>
+</div>
+</div>
+<!-- Domain 5 -->
+<div class="p-space-md rounded-xl bg-canvas-bg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-sm text-title-sm text-text-primary">5. Model Deployment &amp; APIs</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-amber-light text-semantic-amber-dark font-medium">60% · Developing</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-semantic-amber-dark" style="width: 60%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-3 text-text-secondary font-body-sm text-body-sm">
+<span class="">2 of 3 skills verified</span>
+<span class="text-text-tertiary">FastAPI, REST verified; Docker containerization pending</span>
+</div>
+</div>
+<!-- Domain 6 -->
+<div class="p-space-md rounded-xl bg-canvas-bg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-sm text-title-sm text-text-primary">6. Cloud Infrastructure &amp; MLOps</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium">20% · Needs Dev</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-semantic-red-dark" style="width: 20%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-3 text-text-secondary font-body-sm text-body-sm">
+<span class="">0 of 3 skills verified</span>
+<span class="text-text-tertiary">AWS S3/EC2, Model Registry, CI/CD pending</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: PRIORITIZED GAP CARDS -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Skills to Develop</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Prioritized by direct impact on internship selection criteria.</p>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center p-1 rounded-xl bg-surface-container self-start sm:self-auto">
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md bg-surface-card text-text-primary shadow-sm transition-all" id="filter-all" onclick="filterGaps('all')">All Gaps (6)</button>
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all" id="filter-high" onclick="filterGaps('high')">High Priority (3)</button>
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all" id="filter-medium" onclick="filterGaps('medium')">Medium (2)</button>
+<button class="px-3 py-1 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all" id="filter-low" onclick="filterGaps('low')">Low (1)</button>
+</div>
+</div>
+<!-- Priority Methodology Banner -->
+<div class="p-space-sm px-space-md rounded-xl bg-canvas-bg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-text-secondary">
+<strong class="font-medium text-text-primary">Calibration Methodology:</strong> Priority rank is weighted against live postings from matched organizations (Razorpay, Swiggy, Zepto), domain difficulty, and your existing Python foundations.
+        </p>
+</div>
+<!-- Gap Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md" id="gap-cards-container">
+<!-- Card 1: PyTorch (High) -->
+<div class="gap-card high rounded-xl bg-surface-card shadow-sm p-space-md flex flex-col justify-between hover:bg-canvas-bg transition-colors cursor-pointer" onclick="openGapDrawer('pytorch')">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-red-dark"></span> High Priority
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Deep Learning</span>
+</div>
+<div class="mt-3">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">PyTorch</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">
+                Required by 5 of 8 matching ML internships for deep learning model training, tensor operations, and neural prototyping.
+              </p>
+</div>
+<!-- Metadata specs -->
+<div class="mt-4 flex flex-col gap-2 pt-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">apartment</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  5 target roles: <strong class="text-text-primary font-medium">Razorpay, Zepto Labs</strong>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">search_check</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Profile: No repos or coursework detected
+                </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Effort: ~2–4 weeks (Foundational project)
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm flex items-center gap-1 transition-colors" onclick="event.stopPropagation(); addSkillToRoadmap('PyTorch');">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Roadmap
+            </button>
+<button class="text-text-secondary hover:text-text-primary font-title-sm text-title-sm flex items-center gap-0.5 transition-colors" onclick="event.stopPropagation(); openGapDrawer('pytorch');">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Docker (High) -->
+<div class="gap-card high rounded-xl bg-surface-card shadow-sm p-space-md flex flex-col justify-between hover:bg-canvas-bg transition-colors cursor-pointer" onclick="openGapDrawer('docker')">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-red-dark"></span> High Priority
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Packaging &amp; Deployment</span>
+</div>
+<div class="mt-3">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Docker</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">
+                Crucial for containerizing inference pipelines and packaging FastAPI model artifacts for production deployments.
+              </p>
+</div>
+<div class="mt-4 flex flex-col gap-2 pt-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">apartment</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  4 target roles: <strong class="text-text-primary font-medium">Swiggy, Razorpay, Postman</strong>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">search_check</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Profile: Dockerfiles absent across all 12 repos
+                </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Effort: ~1–2 weeks (Containerize existing API)
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm flex items-center gap-1 transition-colors" onclick="event.stopPropagation(); addSkillToRoadmap('Docker');">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Roadmap
+            </button>
+<button class="text-text-secondary hover:text-text-primary font-title-sm text-title-sm flex items-center gap-0.5 transition-colors" onclick="event.stopPropagation(); openGapDrawer('docker');">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: AWS S3 & EC2 (High) -->
+<div class="gap-card high rounded-xl bg-surface-card shadow-sm p-space-md flex flex-col justify-between hover:bg-canvas-bg transition-colors cursor-pointer" onclick="openGapDrawer('aws')">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-red-dark"></span> High Priority
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Cloud Infrastructure</span>
+</div>
+<div class="mt-3">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">AWS (S3 &amp; EC2)</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">
+                Needed for training data storage, distributed model artifacts, and provisioning compute instances.
+              </p>
+</div>
+<div class="mt-4 flex flex-col gap-2 pt-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">apartment</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  3 target roles: <strong class="text-text-primary font-medium">Zepto Labs, Swiggy</strong>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">search_check</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Profile: No AWS SDK or boto3 scripts detected
+                </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Effort: ~2 weeks (Boto3 pipelines + EC2 deploy)
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm flex items-center gap-1 transition-colors" onclick="event.stopPropagation(); addSkillToRoadmap('AWS S3/EC2');">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Roadmap
+            </button>
+<button class="text-text-secondary hover:text-text-primary font-title-sm text-title-sm flex items-center gap-0.5 transition-colors" onclick="event.stopPropagation(); openGapDrawer('aws');">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: MLflow / Registry (Medium) -->
+<div class="gap-card medium rounded-xl bg-surface-card shadow-sm p-space-md flex flex-col justify-between hover:bg-canvas-bg transition-colors cursor-pointer" onclick="openGapDrawer('mlflow')">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-amber-light text-semantic-amber-dark font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-amber-dark"></span> Medium Priority
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">MLOps</span>
+</div>
+<div class="mt-3">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">MLflow / Model Registry</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">
+                Tracks hyperparameter experiments, model versioning, and lifecycle management across production runs.
+              </p>
+</div>
+<div class="mt-4 flex flex-col gap-2 pt-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">apartment</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  3 target roles: <strong class="text-text-primary font-medium">Swiggy ML Platform</strong>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">search_check</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Profile: Raw CSV metrics only; no tracking server
+                </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Effort: ~1 week (Track Scikit/PyTorch models)
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-xl bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm flex items-center gap-1 transition-colors shadow-sm" onclick="event.stopPropagation(); addSkillToRoadmap('MLflow');">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Roadmap
+            </button>
+<button class="text-text-secondary hover:text-text-primary font-title-sm text-title-sm flex items-center gap-0.5 transition-colors" onclick="event.stopPropagation(); openGapDrawer('mlflow');">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 5: TensorFlow / Keras (Medium) -->
+<div class="gap-card medium rounded-xl bg-surface-card shadow-sm p-space-md flex flex-col justify-between hover:bg-canvas-bg transition-colors cursor-pointer" onclick="openGapDrawer('tensorflow')">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-amber-light text-semantic-amber-dark font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-amber-dark"></span> Medium Priority
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Deep Learning</span>
+</div>
+<div class="mt-3">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">TensorFlow / Keras</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">
+                Alternative deep learning framework requested in enterprise computer vision and audio modeling pipelines.
+              </p>
+</div>
+<div class="mt-4 flex flex-col gap-2 pt-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">apartment</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  2 target roles: <strong class="text-text-primary font-medium">Enterprise Analytics Team</strong>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">search_check</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Profile: Foundational Coursera certificate logged
+                </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Effort: ~2 weeks (PyTorch translates easily)
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-xl bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm flex items-center gap-1 transition-colors shadow-sm" onclick="event.stopPropagation(); addSkillToRoadmap('TensorFlow');">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Roadmap
+            </button>
+<button class="text-text-secondary hover:text-text-primary font-title-sm text-title-sm flex items-center gap-0.5 transition-colors" onclick="event.stopPropagation(); openGapDrawer('tensorflow');">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 6: Kafka / Streaming (Low) -->
+<div class="gap-card low rounded-xl bg-surface-card shadow-sm p-space-md flex flex-col justify-between hover:bg-canvas-bg transition-colors cursor-pointer" onclick="openGapDrawer('kafka')">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-text-tertiary"></span> Low Priority
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Real-time ML</span>
+</div>
+<div class="mt-3">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Kafka / Streaming Data</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">
+                High-throughput message broker for streaming real-time predictions and event-driven inference.
+              </p>
+</div>
+<div class="mt-4 flex flex-col gap-2 pt-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">apartment</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  1 target role: <strong class="text-text-primary font-medium">Swiggy Realtime ML</strong>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">search_check</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Profile: No event streaming or consumer scripts
+                </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-tertiary mt-0.5 shrink-0">schedule</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Effort: ~2–3 weeks (Advanced distributed topic)
+                </span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-xl bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm flex items-center gap-1 transition-colors shadow-sm" onclick="event.stopPropagation(); addSkillToRoadmap('Kafka');">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to Roadmap
+            </button>
+<button class="text-text-secondary hover:text-text-primary font-title-sm text-title-sm flex items-center gap-0.5 transition-colors" onclick="event.stopPropagation(); openGapDrawer('kafka');">
+              Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 3: INTERNSHIP DEMAND LINKAGE (COMPARISON MATRIX) -->
+<div class="p-space-lg rounded-xl bg-surface-card shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md mb-space-md gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Skills Frequently Requested by Your Target Internships</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Frequency of technical skills across 8 active internships matching your Machine Learning Engineer target profile.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-text-tertiary">Analyzed: 8 Role Postings</span>
+</div>
+</div>
+<!-- Structured Comparison Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-canvas-bg text-text-secondary font-label-md text-label-md">
+<th class="py-3 px-4 rounded-l-lg font-medium">Skill &amp; Domain</th>
+<th class="py-3 px-4 font-medium">Internship Frequency</th>
+<th class="py-3 px-4 font-medium">Your Profile Status</th>
+<th class="py-3 px-4 font-medium">Matched Organizations Requiring</th>
+<th class="py-3 px-4 rounded-r-lg font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1: Python -->
+<tr class="hover:bg-canvas-bg/50 transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
+<span class="font-title-sm text-title-sm">Python</span>
+<span class="text-text-tertiary font-label-sm">· Programming</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-teal-dark" style="width: 100%"></div>
+</div>
+<span class="font-label-md font-medium text-text-primary">8 of 8 (100%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> In Profile · 3 Projects
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary">Razorpay, Swiggy, Zepto, Postman</td>
+<td class="py-3.5 px-4 text-right">
+<span class="font-label-sm text-text-tertiary">Satisfied</span>
+</td>
+</tr>
+<!-- Row 2: SQL -->
+<tr class="hover:bg-canvas-bg/50 transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
+<span class="font-title-sm text-title-sm">SQL &amp; Querying</span>
+<span class="text-text-tertiary font-label-sm">· Database</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-teal-dark" style="width: 75%"></div>
+</div>
+<span class="font-label-md font-medium text-text-primary">6 of 8 (75%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> In Profile · Coursework Grade A
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary">Swiggy, Razorpay, Zepto</td>
+<td class="py-3.5 px-4 text-right">
+<span class="font-label-sm text-text-tertiary">Satisfied</span>
+</td>
+</tr>
+<!-- Row 3: PyTorch (GAP) -->
+<tr class="hover:bg-canvas-bg/50 transition-colors bg-semantic-red-light/30">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-red-dark"></span>
+<span class="font-title-sm text-title-sm">PyTorch</span>
+<span class="text-text-tertiary font-label-sm">· Deep Learning</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-red-dark" style="width: 62%"></div>
+</div>
+<span class="font-label-md font-medium text-semantic-red-dark">5 of 8 (62%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">close</span> Missing · High Priority
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary font-medium">Razorpay, Zepto Labs, Postman</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors shadow-sm" onclick="openGapDrawer('pytorch')">
+                  View Gap
+                </button>
+</td>
+</tr>
+<!-- Row 4: Scikit-learn -->
+<tr class="hover:bg-canvas-bg/50 transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
+<span class="font-title-sm text-title-sm">Scikit-learn</span>
+<span class="text-text-tertiary font-label-sm">· Machine Learning</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-teal-dark" style="width: 62%"></div>
+</div>
+<span class="font-label-md font-medium text-text-primary">5 of 8 (62%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> In Profile · Fraud Repo
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary">Razorpay, Swiggy, InCred</td>
+<td class="py-3.5 px-4 text-right">
+<span class="font-label-sm text-text-tertiary">Satisfied</span>
+</td>
+</tr>
+<!-- Row 5: Docker (GAP) -->
+<tr class="hover:bg-canvas-bg/50 transition-colors bg-semantic-red-light/30">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-red-dark"></span>
+<span class="font-title-sm text-title-sm">Docker</span>
+<span class="text-text-tertiary font-label-sm">· Deployment</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-red-dark" style="width: 50%"></div>
+</div>
+<span class="font-label-md font-medium text-semantic-red-dark">4 of 8 (50%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">close</span> Missing · High Priority
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary font-medium">Razorpay, Postman, Swiggy</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors shadow-sm" onclick="openGapDrawer('docker')">
+                  View Gap
+                </button>
+</td>
+</tr>
+<!-- Row 6: FastAPI -->
+<tr class="hover:bg-canvas-bg/50 transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
+<span class="font-title-sm text-title-sm">FastAPI</span>
+<span class="text-text-tertiary font-label-sm">· API Serving</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-teal-dark" style="width: 50%"></div>
+</div>
+<span class="font-label-md font-medium text-text-primary">4 of 8 (50%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-teal-light text-semantic-teal-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span> In Profile · Sentiment Repo
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary">Zepto Labs, Swiggy</td>
+<td class="py-3.5 px-4 text-right">
+<span class="font-label-sm text-text-tertiary">Satisfied</span>
+</td>
+</tr>
+<!-- Row 7: AWS Cloud (GAP) -->
+<tr class="hover:bg-canvas-bg/50 transition-colors bg-semantic-red-light/30">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-semantic-red-dark"></span>
+<span class="font-title-sm text-title-sm">AWS Cloud (S3/EC2)</span>
+<span class="text-text-tertiary font-label-sm">· Infrastructure</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-semantic-red-dark" style="width: 37%"></div>
+</div>
+<span class="font-label-md font-medium text-semantic-red-dark">3 of 8 (37%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium">
+<span class="material-symbols-outlined text-[14px]">close</span> Missing · High Priority
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary font-medium">Zepto Labs, Swiggy</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors shadow-sm" onclick="openGapDrawer('aws')">
+                  View Gap
+                </button>
+</td>
+</tr>
+<!-- Row 8: Redis -->
+<tr class="hover:bg-canvas-bg/50 transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-text-tertiary"></span>
+<span class="font-title-sm text-title-sm">Redis</span>
+<span class="text-text-tertiary font-label-sm">· Caching</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-text-tertiary" style="width: 25%"></div>
+</div>
+<span class="font-label-md font-medium text-text-secondary">2 of 8 (25%)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-text-secondary font-medium">
+                  Optional / Secondary
+                </span>
+</td>
+<td class="py-3.5 px-4 text-text-secondary">Swiggy Realtime ML</td>
+<td class="py-3.5 px-4 text-right">
+<span class="font-label-sm text-text-tertiary">Monitor</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- SECTION 4: YOUR CURRENT SKILLS (EVIDENCE-BACKED INVENTORY) -->
+<div class="p-space-lg rounded-xl bg-surface-card shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md mb-space-md gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Your Current Skills</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">18 verified skills grouped by domain, substantiated by academic transcripts, parsed resume, and GitHub codebases.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-semantic-teal-light text-semantic-teal-dark font-label-md font-semibold">18 Verified Competencies</span>
+</div>
+</div>
+<!-- Domain Category Grids -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Domain A: Programming Languages -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm font-semibold text-text-primary">Programming Languages</span>
+<span class="font-label-sm text-text-tertiary">3 Verified</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Python -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">Python</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Advanced</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Parsed Resume + 3 GitHub Repos + B.Tech CS Coursework</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- C++ -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">C++</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Data Structures &amp; Algorithms Coursework Grade A (Verified)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- SQL -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">SQL</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Database Systems Coursework + Log Indexer repo queries</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+</div>
+</div>
+<!-- Domain B: Machine Learning & Algorithms -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm font-semibold text-text-primary">Machine Learning &amp; Algorithms</span>
+<span class="font-label-sm text-text-tertiary">4 Verified</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Scikit-learn -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">Scikit-learn</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Fraud Detection Classifier repository implementation</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- Regression & Classification -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">Regression &amp; Classification</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Advanced</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: ML Research Intern experience + DeepLearning.AI Specialization</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- SMOTE -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">SMOTE &amp; Imbalance Handling</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Fraud Classifier repository (imbalanced-learn imports)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- Clustering -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">Clustering &amp; Evaluation Metrics</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Research lab benchmark scripts &amp; ROC-AUC validation suite</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+</div>
+</div>
+<!-- Domain C: Data Handling & Pipelines -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm font-semibold text-text-primary">Data Handling &amp; Pipelines</span>
+<span class="font-label-sm text-text-tertiary">3 Verified</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Pandas -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">Pandas</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Advanced</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Multilingual NLP preprocessing repo + Fraud Classifier ETL</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- NumPy -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">NumPy</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Advanced</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Time-series anomaly research benchmarks &amp; vector calculations</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- PostgreSQL -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">PostgreSQL</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Academic Database lab + Sentiment API persistence layer</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+</div>
+</div>
+<!-- Domain D: Backend, APIs & Tooling -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm font-semibold text-text-primary">Backend, APIs &amp; Version Control</span>
+<span class="font-label-sm text-text-tertiary">3 Verified</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- FastAPI -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">FastAPI</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Sentiment Analysis API repo (async endpoints + Pydantic models)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- RESTful Architectures -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">RESTful Architectures</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Intermediate</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: Microservices coursework project with OpenAPI specifications</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+<!-- Git / GitHub -->
+<div class="p-3 rounded-xl bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-text-primary">Git &amp; GitHub Version Control</span>
+<span class="px-1.5 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary">Advanced</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary mt-0.5">Evidence: 84 verified commits across 12 public repositories</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-semantic-teal-dark">verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PROCEED ROADMAP CALLOUT -->
+<div class="p-space-lg rounded-xl bg-primary-container text-on-primary shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md" id="roadmap-anchor">
+<div class="flex flex-col">
+<span class="font-label-sm uppercase tracking-wider text-primary-fixed">Ready for Step 7</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold mt-1">Translate Identified Gaps into an Actionable Timeline</h3>
+<p class="font-body-sm text-body-sm text-surface-container-high mt-1 max-w-2xl">
+          The Career Roadmap engine automatically sequences PyTorch, Docker, and AWS into an achievable 8-week sprint before upcoming campus hiring cycles.
+        </p>
+</div>
+<a class="px-5 py-2.5 rounded-xl bg-surface-card text-text-primary hover:bg-canvas-bg font-title-sm text-title-sm font-semibold flex items-center gap-2 transition-colors shrink-0 shadow-sm" href="#" onclick="showToast('Navigating to Step 7: Career Roadmap...');">
+<span class="">Build Career Roadmap</span>
+<span class="material-symbols-outlined text-[18px]">conversion_path</span>
+</a>
+</div>
+</div>
+<!-- CONTAINER 2: LOADING ANALYSIS STATE -->
+<div class="hidden flex-col gap-space-xl animate-pulse" id="view-loading">
+<!-- Skeleton Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm h-32 flex flex-col justify-between">
+<div class="h-4 bg-surface-container rounded w-24"></div>
+<div class="h-8 bg-surface-container rounded w-16"></div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm h-32 flex flex-col justify-between">
+<div class="h-4 bg-surface-container rounded w-28"></div>
+<div class="h-8 bg-surface-container rounded w-12"></div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm h-32 flex flex-col justify-between">
+<div class="h-4 bg-surface-container rounded w-32"></div>
+<div class="h-8 bg-surface-container rounded w-14"></div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-card shadow-sm h-32 flex flex-col justify-between">
+<div class="h-4 bg-surface-container rounded w-20"></div>
+<div class="h-8 bg-surface-container rounded w-20"></div>
+</div>
+</div>
+<!-- Skeleton Matrix -->
+<div class="p-space-lg rounded-xl bg-surface-card shadow-sm flex flex-col gap-4">
+<div class="h-6 bg-surface-container rounded w-64"></div>
+<div class="h-4 bg-surface-container rounded w-96"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-4">
+<div class="h-24 bg-canvas-bg rounded-xl"></div>
+<div class="h-24 bg-canvas-bg rounded-xl"></div>
+<div class="h-24 bg-canvas-bg rounded-xl"></div>
+<div class="h-24 bg-canvas-bg rounded-xl"></div>
+</div>
+</div>
+<!-- Skeleton Gap Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="h-64 bg-surface-card rounded-xl shadow-sm"></div>
+<div class="h-64 bg-surface-card rounded-xl shadow-sm"></div>
+<div class="h-64 bg-surface-card rounded-xl shadow-sm"></div>
+</div>
+</div>
+<!-- CONTAINER 3: INCOMPLETE PROFILE STATE -->
+<div class="hidden flex-col gap-space-md" id="view-incomplete">
+<div class="p-space-xl rounded-xl bg-surface-card shadow-sm text-center flex flex-col items-center justify-center max-w-2xl mx-auto my-12">
+<div class="w-14 h-14 rounded-2xl bg-semantic-amber-light text-semantic-amber-dark flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[32px]">warning_amber</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-semibold text-text-primary">Incomplete Profile Evidence</h2>
+<p class="font-body-md text-text-secondary mt-2 max-w-md">
+        We detected fewer than 2 indexed repositories and no verified academic transcripts for Aditya Sharma. Objective gap analysis requires verified project codebases.
+      </p>
+<div class="mt-6 flex flex-col sm:flex-row items-center gap-3">
+<button class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm font-semibold flex items-center gap-2 transition-colors" onclick="showToast('Redirecting to Profile Sync module...');">
+<span class="material-symbols-outlined text-[18px]">link</span>
+<span class="">Connect GitHub Repositories</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm font-semibold flex items-center gap-2 transition-colors shadow-sm" onclick="switchPageState('standard')">
+<span class="">Load Mock Demo Data</span>
+</button>
+</div>
+<div class="mt-8 pt-6 w-full flex items-center justify-around text-text-secondary font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-semantic-amber-dark"></span> Resume: 1 Extracted</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-semantic-red-dark"></span> GitHub: 0 Connected</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-semantic-red-dark"></span> Coursework: Pending</span>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE DETAIL DRAWER (MODAL / SIDE-SHEET) -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity" id="gap-drawer-backdrop" onclick="closeGapDrawer()"></div>
+<aside class="fixed top-0 right-0 h-full w-full max-w-[480px] bg-surface-card z-50 shadow-xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out" id="gap-drawer-panel">
+<!-- Drawer Header -->
+<div class="p-space-lg flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-semantic-red-light text-semantic-red-dark font-medium flex items-center gap-1" id="drawer-priority-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-semantic-red-dark"></span> High Priority
+          </span>
+<span class="font-label-sm text-label-sm text-text-tertiary" id="drawer-domain">Deep Learning</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-text-primary mt-1.5" id="drawer-skill-title">PyTorch</h3>
+</div>
+<button aria-label="Close panel" class="p-1 rounded-lg text-text-tertiary hover:text-text-primary hover:bg-canvas-bg transition-colors" onclick="closeGapDrawer()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Content Scrollable Area -->
+<div class="p-space-lg flex-1 overflow-y-auto flex flex-col gap-space-lg">
+<!-- Section: Why this matters -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Why This Skill Matters</span>
+<p class="font-body-md text-body-md text-text-primary leading-relaxed" id="drawer-why">
+          PyTorch is the de-facto research and production deep learning library adopted by high-scale Indian tech organizations. Without verified dynamic tensor operations and autograd experience, applicants rarely pass technical screening rounds.
+        </p>
+</div>
+<!-- Section: Target Internships Requiring It -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Matched Target Internships</span>
+<div class="flex flex-col gap-2" id="drawer-internships">
+<div class="p-2.5 rounded-lg bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary">Razorpay</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Machine Learning Intern · Bangalore</span>
+</div>
+<span class="font-label-sm text-semantic-red-dark font-medium">Core Required</span>
+</div>
+<div class="p-2.5 rounded-lg bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary">Zepto Labs</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Applied AI Intern · Mumbai / Remote</span>
+</div>
+<span class="font-label-sm text-semantic-red-dark font-medium">Core Required</span>
+</div>
+<div class="p-2.5 rounded-lg bg-canvas-bg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary">Swiggy</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Data Science &amp; ML Intern · Bangalore</span>
+</div>
+<span class="font-label-sm text-semantic-amber-dark font-medium">Preferred</span>
+</div>
+</div>
+</div>
+<!-- Section: Profile Evidence -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Evidence in Your Profile</span>
+<div class="p-3 rounded-lg bg-surface-container flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-text-secondary mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-text-primary leading-normal" id="drawer-evidence">
+            No PyTorch repositories, Jupyter notebooks, or transcript course modules detected. However, your strong Python (Advanced) and NumPy foundation significantly lowers the learning curve to approximately 2–3 weeks.
+          </p>
+</div>
+</div>
+<!-- Section: Effort -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-canvas-bg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">timer</span>
+<span class="font-title-sm text-title-sm text-text-primary">Approximate Learning Effort</span>
+</div>
+<span class="font-title-sm text-title-sm text-semantic-amber-dark font-semibold" id="drawer-effort">~2–4 weeks</span>
+</div>
+<!-- Section: Suggested Learning Actions -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm uppercase tracking-wider text-text-secondary">Suggested Milestone Actions</span>
+<ol class="flex flex-col gap-2 font-body-sm text-body-sm text-text-primary" id="drawer-milestones">
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0 mt-0.5">1</span>
+<span class="">Complete PyTorch "Deep Learning with PyTorch: A 60 Minute Blitz" and build custom `nn.Module`.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0 mt-0.5">2</span>
+<span class="">Implement a CNN classifier on CIFAR-10 with dataset loaders, transforms, and GPU acceleration.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0 mt-0.5">3</span>
+<span class="">Push a documented repo with inference code and unit tests to verify skill in Step 4.</span>
+</li>
+</ol>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-lg bg-canvas-bg flex items-center justify-between gap-space-sm">
+<button class="px-4 py-2 rounded-xl bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors shadow-sm" onclick="closeGapDrawer()">
+        Close
+      </button>
+<button class="px-4 py-2 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm flex items-center gap-1.5 transition-colors shadow-sm" id="drawer-add-roadmap-btn" onclick="addCurrentDrawerSkillToRoadmap()">
+<span class="material-symbols-outlined text-[16px]">conversion_path</span>
+<span class="">Add to Career Roadmap</span>
+</button>
+</div>
+</aside>
+<!-- TOAST NOTIFICATION -->
+<div class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-[20px] text-semantic-teal-dark">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toast-message">Notification message</span>
+</div>
+<!-- INLINE CONTROLLER LOGIC -->
+<script>
+    const skillData = {
+      pytorch: {
+        title: "PyTorch",
+        domain: "Deep Learning Architectures",
+        priorityText: "High Priority",
+        priorityClass: "bg-semantic-red-light text-semantic-red-dark",
+        dotClass: "bg-semantic-red-dark",
+        why: "PyTorch is the de-facto research and production deep learning library adopted by high-scale Indian tech organizations. Without verified dynamic tensor operations and autograd experience, applicants rarely pass technical screening rounds.",
+        effort: "~2–4 weeks (Foundational project)",
+        evidence: "No PyTorch repositories, Jupyter notebooks, or transcript course modules detected. However, your strong Python (Advanced) and NumPy foundation significantly lowers the learning curve to approximately 2–3 weeks.",
+        internships: [
+          { company: "Razorpay", role: "Machine Learning Intern · Bangalore", status: "Core Required" },
+          { company: "Zepto Labs", role: "Applied AI Intern · Mumbai / Remote", status: "Core Required" },
+          { company: "Swiggy", role: "Data Science & ML Intern · Bangalore", status: "Preferred" }
+        ],
+        milestones: [
+          "Complete PyTorch 'Deep Learning with PyTorch: A 60 Minute Blitz' and construct custom `nn.Module`.",
+          "Implement a CNN classifier on CIFAR-10 with dataset loaders, transforms, and GPU acceleration.",
+          "Push a documented repo with inference code and unit tests to verify skill in Step 4."
+        ]
+      },
+      docker: {
+        title: "Docker",
+        domain: "Packaging & Deployment",
+        priorityText: "High Priority",
+        priorityClass: "bg-semantic-red-light text-semantic-red-dark",
+        dotClass: "bg-semantic-red-dark",
+        why: "Modern ML engineers do not deliver raw Jupyter notebooks. Target employers expect reproducible microservices wrapped in lightweight containers with multi-stage Docker builds.",
+        effort: "~1–2 weeks (Containerize existing FastAPI repo)",
+        evidence: "Dockerfiles are completely absent across your 12 public GitHub repositories. You have strong FastAPI experience which makes wrapping APIs in a container very straightforward.",
+        internships: [
+          { company: "Swiggy", role: "Machine Learning Engineer Intern", status: "Core Required" },
+          { company: "Razorpay", role: "Risk ML Engineering Intern", status: "Core Required" },
+          { company: "Postman", role: "Backend / ML Systems Intern", status: "Core Required" }
+        ],
+        milestones: [
+          "Write a minimal `Dockerfile` for your Sentiment Analysis FastAPI repository.",
+          "Implement docker-compose with local PostgreSQL and test network communication.",
+          "Build multi-stage image (<150MB) and publish to Docker Hub with GitHub Actions trigger."
+        ]
+      },
+      aws: {
+        title: "AWS (S3 & EC2)",
+        domain: "Cloud Infrastructure & Storage",
+        priorityText: "High Priority",
+        priorityClass: "bg-semantic-red-light text-semantic-red-dark",
+        dotClass: "bg-semantic-red-dark",
+        why: "Cloud engineering is mandatory for production ML workloads. Teams run training pipelines on EC2 spot instances and persist multi-gigabyte models into Amazon S3 buckets.",
+        effort: "~2 weeks (Boto3 scripts + EC2 instance deployment)",
+        evidence: "Zero AWS SDK (boto3) code or cloud configuration found across your codebases. Coursework has covered Linux OS fundamentals which will accelerate EC2 setup.",
+        internships: [
+          { company: "Zepto Labs", role: "Applied AI Intern", status: "Core Required" },
+          { company: "Swiggy", role: "Data Science & ML Intern", status: "Preferred" }
+        ],
+        milestones: [
+          "Provision an AWS Free Tier EC2 instance and configure SSH + Python virtual environment.",
+          "Write Python scripts using Boto3 to programmatically upload and stream datasets from S3.",
+          "Deploy FastAPI model server with Gunicorn on EC2 with a public IP endpoint."
+        ]
+      },
+      mlflow: {
+        title: "MLflow / Model Registry",
+        domain: "MLOps & Experiment Tracking",
+        priorityText: "Medium Priority",
+        priorityClass: "bg-semantic-amber-light text-semantic-amber-dark",
+        dotClass: "bg-semantic-amber-dark",
+        why: "Tracks hyperparameter experiments, metric curves, model parameters, and artifacts across iterative training runs.",
+        effort: "~1 week (Instrument existing Scikit-learn repo)",
+        evidence: "You are currently logging experiment metrics directly into raw CSVs and terminal printouts.",
+        internships: [
+          { company: "Swiggy", role: "ML Platform Engineering Intern", status: "Preferred" },
+          { company: "Postman", role: "Intelligence Platform Intern", status: "Optional" }
+        ],
+        milestones: [
+          "Install MLflow and launch local UI server tracking runs.",
+          "Log hyperparameter parameters (alpha, max_depth) and ROC curves for Fraud Classifier.",
+          "Register model artifacts to local Model Registry."
+        ]
+      },
+      tensorflow: {
+        title: "TensorFlow / Keras",
+        domain: "Deep Learning Architectures",
+        priorityText: "Medium Priority",
+        priorityClass: "bg-semantic-amber-light text-semantic-amber-dark",
+        dotClass: "bg-semantic-amber-dark",
+        why: "Enterprise systems often maintain legacy or mobile TensorFlow Lite models alongside newer frameworks.",
+        effort: "~2 weeks (Translates directly from deep learning basics)",
+        evidence: "DeepLearning.AI introductory specialization certificate detected on parsed resume.",
+        internships: [
+          { company: "Enterprise Analytics Team", role: "Data Scientist Intern", status: "Preferred" }
+        ],
+        milestones: [
+          "Build Sequential and Functional Keras model architectures.",
+          "Export model to TensorFlow SavedModel format and test TFLite quantization."
+        ]
+      },
+      kafka: {
+        title: "Kafka / Streaming Data",
+        domain: "Real-time ML Systems",
+        priorityText: "Low Priority",
+        priorityClass: "bg-surface-container text-text-secondary",
+        dotClass: "bg-text-tertiary",
+        why: "Distributed publish-subscribe streaming platform used for sub-second real-time feature streaming and fraud inference.",
+        effort: "~2–3 weeks (Advanced distributed architecture)",
+        evidence: "No event streaming or consumer scripts detected in any profile assets.",
+        internships: [
+          { company: "Swiggy", role: "Realtime ML Systems Intern", status: "Nice-to-Have" }
+        ],
+        milestones: [
+          "Set up local Kafka cluster with Zookeeper/KRaft.",
+          "Write Python producer streaming synthetic transaction logs.",
+          "Consume events and invoke ML classifier in real-time."
+        ]
+      }
+    };
+
+    let currentDrawerSkill = 'pytorch';
+
+    function switchPageState(state) {
+      const standardView = document.getElementById('view-standard');
+      const loadingView = document.getElementById('view-loading');
+      const incompleteView = document.getElementById('view-incomplete');
+
+      const btnStd = document.getElementById('btn-state-standard');
+      const btnLoad = document.getElementById('btn-state-loading');
+      const btnInc = document.getElementById('btn-state-incomplete');
+
+      [btnStd, btnLoad, btnInc].forEach(b => {
+        b.className = "px-3 py-1 rounded-lg text-label-md font-label-md transition-colors text-text-secondary hover:text-text-primary";
+      });
+
+      standardView.classList.add('hidden');
+      loadingView.classList.add('hidden');
+      incompleteView.classList.add('hidden');
+
+      if (state === 'standard') {
+        standardView.classList.remove('hidden');
+        btnStd.className = "px-3 py-1 rounded-lg text-label-md font-label-md transition-colors bg-surface-card text-text-primary shadow-sm";
+      } else if (state === 'loading') {
+        loadingView.classList.remove('hidden');
+        btnLoad.className = "px-3 py-1 rounded-lg text-label-md font-label-md transition-colors bg-surface-card text-text-primary shadow-sm";
+      } else if (state === 'incomplete') {
+        incompleteView.classList.remove('hidden');
+        btnInc.className = "px-3 py-1 rounded-lg text-label-md font-label-md transition-colors bg-surface-card text-text-primary shadow-sm";
+      }
+    }
+
+    function filterGaps(priority) {
+      const cards = document.querySelectorAll('.gap-card');
+      const buttons = ['filter-all', 'filter-high', 'filter-medium', 'filter-low'];
+      
+      buttons.forEach(id => {
+        const btn = document.getElementById(id);
+        btn.className = "px-3 py-1 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all";
+      });
+
+      const activeBtn = document.getElementById('filter-' + priority);
+      activeBtn.className = "px-3 py-1 rounded-lg text-label-md font-label-md bg-surface-card text-text-primary shadow-sm transition-all";
+
+      cards.forEach(card => {
+        if (priority === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          if (card.classList.contains(priority)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    function openGapDrawer(skillKey) {
+      const data = skillData[skillKey];
+      if (!data) return;
+
+      currentDrawerSkill = skillKey;
+
+      document.getElementById('drawer-skill-title').textContent = data.title;
+      document.getElementById('drawer-domain').textContent = data.domain;
+      
+      const badge = document.getElementById('drawer-priority-badge');
+      badge.className = "px-2 py-0.5 rounded-full font-label-sm text-label-sm font-medium flex items-center gap-1 " + data.priorityClass;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${data.dotClass}"></span> ${data.priorityText}`;
+
+      document.getElementById('drawer-why').textContent = data.why;
+      document.getElementById('drawer-effort').textContent = data.effort;
+      document.getElementById('drawer-evidence').textContent = data.evidence;
+
+      // Render internships
+      const internshipContainer = document.getElementById('drawer-internships');
+      internshipContainer.innerHTML = '';
+      data.internships.forEach(item => {
+        const statusColor = item.status === 'Core Required' ? 'text-semantic-red-dark' : 'text-semantic-amber-dark';
+        const el = document.createElement('div');
+        el.className = 'p-2.5 rounded-lg bg-canvas-bg flex items-center justify-between';
+        el.innerHTML = `
+          <div class="flex flex-col">
+            <span class="font-title-sm text-title-sm text-text-primary">${item.company}</span>
+            <span class="font-body-sm text-body-sm text-text-secondary">${item.role}</span>
+          </div>
+          <span class="font-label-sm ${statusColor} font-medium">${item.status}</span>
+        `;
+        internshipContainer.appendChild(el);
+      });
+
+      // Render milestones
+      const milestonesContainer = document.getElementById('drawer-milestones');
+      milestonesContainer.innerHTML = '';
+      data.milestones.forEach((m, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `
+          <span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0 mt-0.5">${idx + 1}</span>
+          <span>${m}</span>
+        `;
+        milestonesContainer.appendChild(li);
+      });
+
+      // Show drawer
+      const backdrop = document.getElementById('gap-drawer-backdrop');
+      const panel = document.getElementById('gap-drawer-panel');
+
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeGapDrawer() {
+      const backdrop = document.getElementById('gap-drawer-backdrop');
+      const panel = document.getElementById('gap-drawer-panel');
+
+      panel.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function addSkillToRoadmap(skillName) {
+      showToast(`${skillName} added to your preparation roadmap for Step 7.`);
+    }
+
+    function addCurrentDrawerSkillToRoadmap() {
+      const data = skillData[currentDrawerSkill];
+      if (data) {
+        addSkillToRoadmap(data.title);
+        closeGapDrawer();
+      }
+    }
+
+    function openRoadmapNotification() {
+      showToast('Proceeding to Step 7: Career Roadmap with 3 prioritized gaps.');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+  </script>
+</div></main></div>
+
+
+</body></html>
