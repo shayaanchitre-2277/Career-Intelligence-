@@ -17,6 +17,7 @@ class Student(Base):
     career_goal = Column(String(200), nullable=True)
     location = Column(String(100), nullable=True)
     profile_completion = Column(Float, default=0.0)  # 0.0 – 100.0
+    github_username = Column(String(100), nullable=True)
     
     skills = relationship("StudentSkill", back_populates="student", cascade="all, delete-orphan")
 

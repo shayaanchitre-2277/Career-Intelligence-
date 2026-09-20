@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
-from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume
+from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume, github
 
 # ---------------------------------------------------------------------------
 # Create all database tables (runs once at startup if tables don't exist)
@@ -37,6 +37,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",   # Vite default dev port
+        "http://localhost:5174",   # Vite secondary dev port
         "http://localhost:3000",   # create-react-app fallback
     ],
     allow_credentials=True,
@@ -54,6 +55,7 @@ app.include_router(recommendations.router)
 app.include_router(skill_gaps.router)
 app.include_router(career_roadmap.router)
 app.include_router(resume.router)
+app.include_router(github.router)
 
 
 # ---------------------------------------------------------------------------

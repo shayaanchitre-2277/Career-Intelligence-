@@ -170,6 +170,18 @@ export async function getDashboard(studentId) {
 }
 
 // ---------------------------------------------------------------------------
+// GitHub Intelligence API
+// ---------------------------------------------------------------------------
+
+export async function getGitHubProfile(studentId) {
+  return get(`/api/github/${studentId}`);
+}
+
+export async function updateGitHubUsername(studentId, github_username) {
+  return put(`/api/github/${studentId}`, { github_username });
+}
+
+// ---------------------------------------------------------------------------
 // Health
 // ---------------------------------------------------------------------------
 

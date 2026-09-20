@@ -15,6 +15,7 @@ class StudentBase(BaseModel):
     career_goal: Optional[str] = None
     location: Optional[str] = None
     profile_completion: float = Field(default=0.0, ge=0.0, le=100.0)
+    github_username: Optional[str] = None
 
 
 class StudentCreate(StudentBase):
@@ -24,6 +25,10 @@ class StudentCreate(StudentBase):
 
 class StudentSkillsUpdate(BaseModel):
     skills: List[str]
+
+
+class GitHubUsernameUpdate(BaseModel):
+    github_username: str
 
 
 class Student(StudentBase):
