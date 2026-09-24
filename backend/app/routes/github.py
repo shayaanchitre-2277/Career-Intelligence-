@@ -46,3 +46,44 @@ def update_github_username(
     db.refresh(student)
     
     return {"message": "GitHub username updated successfully", "github_username": student.github_username}
+
+
+@router.post("/{student_id}/skills")
+def add_github_skills_to_profile(
+    student_id: int,
+    skills_in: schemas.StudentSkillsUpdate,
+    db: Session = Depends(get_db)
+):
+    """Add detected GitHub technologies to the student's profile skills."""
+    student = db.query(models.Student).filter(models.Student.id == student_id).first()
+    if not student:
+        raise HTTPException(status_code=404, detail="Student not found")
+
+    existing_skills = {s.skill_name.lower(): s.skill_name for s in student.skills}
+    added_skills = []
+    already_existing = []
+
+    for incoming_skill in skills_in.skills:
+        skill_lower = incoming_skill.strip().lower()
+        if not skill_lower:
+            continue
+            
+        if skill_lower in existing_skills:
+            already_existing.append(existing_skills[skill_lower])
+        else:
+            new_skill = models.StudentSkill(student_id=student_id, skill_name=incoming_skill.strip())
+            db.add(new_skill)
+            added_skills.append(incoming_skill.strip())
+            existing_skills[skill_lower] = incoming_skill.strip()
+
+    if added_skills:
+        db.commit()
+
+    current_skills = [s.skill_name for s in db.query(models.StudentSkill).filter(models.StudentSkill.student_id == student_id).all()]
+
+    return {
+        "message": f"Added {len(added_skills)} skills.",
+        "added_skills": added_skills,
+        "already_existing": already_existing,
+        "current_skills": current_skills
+    }

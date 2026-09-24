@@ -144,9 +144,77 @@ def fetch_github_intelligence(username: str) -> Dict[str, Any]:
                 activity["most_recent_repository"] = repo_info.get("name")
                 break
 
+    # 5. Technology Detection
+    # Normalize known technologies
+    tech_map = {
+        "python": "Python",
+        "javascript": "JavaScript",
+        "typescript": "TypeScript",
+        "java": "Java",
+        "c++": "C++",
+        "c#": "C#",
+        "c": "C",
+        "html": "HTML",
+        "css": "CSS",
+        "sql": "SQL",
+        "react": "React",
+        "fastapi": "FastAPI",
+        "flask": "Flask",
+        "django": "Django",
+        "node.js": "Node.js",
+        "nodejs": "Node.js",
+        "docker": "Docker",
+        "kubernetes": "Kubernetes",
+        "machine-learning": "Machine Learning",
+        "machine_learning": "Machine Learning",
+        "machine learning": "Machine Learning",
+        "rest-api": "REST API",
+        "rest_api": "REST API",
+        "rest api": "REST API"
+    }
+
+    detected = {}
+
+    def add_detected(tech: str, source: str):
+        normalized = tech_map.get(tech.lower())
+        if normalized:
+            if normalized not in detected:
+                detected[normalized] = set()
+            detected[normalized].add(source)
+
+    for repo in repos:
+        # Check language
+        if repo.get("language"):
+            add_detected(repo["language"], "language")
+            
+        # Check topics
+        for topic in repo.get("topics", []):
+            add_detected(topic, "topic")
+
+    # Check READMEs for the top recent repos (only those we fetched)
+    for repo in recent_repos:
+        readme = repo.get("readme_preview")
+        if readme:
+            readme_lower = readme.lower()
+            for key, normalized in tech_map.items():
+                if key in readme_lower:
+                    add_detected(key, "readme")
+
+    detected_list = []
+    for tech, sources in detected.items():
+        detected_list.append({
+            "technology": tech,
+            "sources": list(sources)
+        })
+        
+    # Sort detected list alphabetically
+    detected_list.sort(key=lambda x: x["technology"])
+
     return {
         "profile": profile,
         "languages": languages_percentage,
         "repositories": recent_repos,
-        "activity": activity
+        "activity": activity,
+        "detected_technologies": detected_list
     }
+

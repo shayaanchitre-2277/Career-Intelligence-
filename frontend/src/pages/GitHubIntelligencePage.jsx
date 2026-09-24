@@ -3,7 +3,7 @@ import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import TextInput from '../components/forms/TextInput';
-import { getGitHubProfile, updateGitHubUsername } from '../services/api';
+import { getGitHubProfile, updateGitHubUsername, addGitHubSkills } from '../services/api';
 
 const STUDENT_ID = 1; // Assuming hardcoded for this demo
 
@@ -13,10 +13,16 @@ const GitHubIntelligencePage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
+  
+  // State for detected technologies
+  const [selectedTechs, setSelectedTechs] = useState(new Set());
+  const [isAddingSkills, setIsAddingSkills] = useState(false);
+  const [addSkillMsg, setAddSkillMsg] = useState('');
 
   const fetchProfile = async () => {
     setIsLoading(true);
     setError('');
+    setAddSkillMsg('');
     try {
       const response = await getGitHubProfile(STUDENT_ID);
       if (response.configured) {
@@ -25,6 +31,12 @@ const GitHubIntelligencePage = () => {
         } else {
            setGithubData(response.data);
            setUsername(response.data.profile.username);
+           
+           // Pre-select all detected technologies by default
+           if (response.data.detected_technologies) {
+             const allTechs = new Set(response.data.detected_technologies.map(t => t.technology));
+             setSelectedTechs(allTechs);
+           }
         }
       }
     } catch (err) {
@@ -50,6 +62,43 @@ const GitHubIntelligencePage = () => {
     } catch (err) {
       setError(err.message || "Failed to save username");
       setIsSaving(false);
+    }
+  };
+
+  const toggleTech = (tech) => {
+    const newSelected = new Set(selectedTechs);
+    if (newSelected.has(tech)) {
+      newSelected.delete(tech);
+    } else {
+      newSelected.add(tech);
+    }
+    setSelectedTechs(newSelected);
+  };
+
+  const handleAddSkills = async () => {
+    if (selectedTechs.size === 0) {
+      setAddSkillMsg("Select at least one technology first.");
+      return;
+    }
+    
+    setIsAddingSkills(true);
+    setAddSkillMsg('');
+    
+    try {
+      const skillsArray = Array.from(selectedTechs);
+      const response = await addGitHubSkills(STUDENT_ID, skillsArray);
+      
+      if (response.added_skills.length > 0) {
+        setAddSkillMsg(`Added ${response.added_skills.length} GitHub technologies to your profile: ${response.added_skills.join(', ')}`);
+      } else if (response.already_existing.length > 0) {
+        setAddSkillMsg(`The selected technologies were already in your profile.`);
+      } else {
+        setAddSkillMsg(response.message);
+      }
+    } catch (err) {
+      setAddSkillMsg(err.message || "Failed to add skills to profile.");
+    } finally {
+      setIsAddingSkills(false);
     }
   };
 
@@ -128,6 +177,43 @@ const GitHubIntelligencePage = () => {
               </div>
             </div>
             
+            {githubData.detected_technologies && githubData.detected_technologies.length > 0 && (
+              <div className="mb-8 pb-6 border-b border-border-light">
+                <h3 className="font-headline-sm text-text-primary mb-2">Technologies Detected from GitHub</h3>
+                <p className="font-body-sm text-text-secondary mb-4">
+                  The following technologies were observed in the student's public GitHub repositories. Select the technologies you wish to add to your official profile.
+                </p>
+                
+                <div className="flex flex-col gap-2 mb-4 bg-background-secondary p-4 rounded-radius-md border border-border-light">
+                  {githubData.detected_technologies.map((dt) => (
+                    <label key={dt.technology} className="flex items-center gap-3 p-2 hover:bg-background-primary rounded-radius-sm cursor-pointer">
+                      <input 
+                        type="checkbox" 
+                        className="w-4 h-4 text-primary focus:ring-primary border-border-base rounded"
+                        checked={selectedTechs.has(dt.technology)}
+                        onChange={() => toggleTech(dt.technology)}
+                      />
+                      <div className="flex-1">
+                        <span className="font-label-md text-text-primary block">{dt.technology}</span>
+                        <span className="font-body-sm text-text-tertiary">Detected from {dt.sources.join(" + ")}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+                
+                <div className="flex items-center gap-4">
+                  <Button onClick={handleAddSkills} disabled={isAddingSkills || selectedTechs.size === 0}>
+                    {isAddingSkills ? "Adding..." : "Add Selected to Profile"}
+                  </Button>
+                  {addSkillMsg && (
+                    <span className="font-body-sm text-text-secondary">
+                      {addSkillMsg}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+
             {githubData.languages && Object.keys(githubData.languages).length > 0 && (
               <div className="mb-8 pb-6 border-b border-border-light">
                 <h3 className="font-headline-sm text-text-primary mb-4">Top Languages</h3>

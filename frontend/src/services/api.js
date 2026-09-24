@@ -181,6 +181,10 @@ export async function updateGitHubUsername(studentId, github_username) {
   return put(`/api/github/${studentId}`, { github_username });
 }
 
+export async function addGitHubSkills(studentId, skills) {
+  return post(`/api/github/${studentId}/skills`, { skills });
+}
+
 // ---------------------------------------------------------------------------
 // Health
 // ---------------------------------------------------------------------------
