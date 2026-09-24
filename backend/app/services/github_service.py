@@ -1,5 +1,6 @@
 import requests
 import urllib3
+import base64
 from typing import Dict, Any
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -8,8 +9,8 @@ GITHUB_API_BASE = "https://api.github.com"
 
 def fetch_github_intelligence(username: str) -> Dict[str, Any]:
     """
-    Fetches basic public information for a GitHub user.
-    Retrieves user profile data and their most recently updated public repositories.
+    Fetches extended public information for a GitHub user.
+    Retrieves user profile data, repos (with languages, topics, readmes), and activity.
     """
     headers = {
         "Accept": "application/vnd.github.v3+json"
@@ -30,6 +31,18 @@ def fetch_github_intelligence(username: str) -> Dict[str, Any]:
         
     user_data = user_resp.json()
     
+    profile = {
+        "username": user_data.get("login"),
+        "name": user_data.get("name"),
+        "avatar_url": user_data.get("avatar_url"),
+        "bio": user_data.get("bio"),
+        "location": user_data.get("location"),
+        "company": user_data.get("company"),
+        "public_repos_count": user_data.get("public_repos", 0),
+        "followers": user_data.get("followers", 0),
+        "following": user_data.get("following", 0)
+    }
+    
     # 2. Fetch public repositories
     repos_resp = requests.get(
         f"{GITHUB_API_BASE}/users/{username}/repos?sort=updated&per_page=100", 
@@ -45,34 +58,95 @@ def fetch_github_intelligence(username: str) -> Dict[str, Any]:
         repos_data = repos_resp.json()
         for repo in repos_data:
             if not repo.get('fork', False):
-                repos.append({
-                    "name": repo.get('name'),
-                    "html_url": repo.get('html_url'),
-                    "description": repo.get('description'),
-                    "language": repo.get('language'),
-                    "stargazers_count": repo.get('stargazers_count'),
-                    "updated_at": repo.get('updated_at')
-                })
-                
+                # We'll collect the top 5 repos for the main payload
                 lang = repo.get('language')
                 if lang:
                     language_counts[lang] = language_counts.get(lang, 0) + 1
+                    
+                repos.append({
+                    "name": repo.get('name'),
+                    "description": repo.get('description'),
+                    "html_url": repo.get('html_url'),
+                    "language": lang,
+                    "topics": repo.get('topics', []),
+                    "stargazers_count": repo.get('stargazers_count', 0),
+                    "forks_count": repo.get('forks_count', 0),
+                    "created_at": repo.get('created_at'),
+                    "updated_at": repo.get('updated_at')
+                })
 
     # Calculate basic language percentages
     total_langs = sum(language_counts.values())
     languages_percentage = {}
     if total_langs > 0:
-        # Sort languages by count descending
         sorted_langs = sorted(language_counts.items(), key=lambda x: x[1], reverse=True)
         for lang, count in sorted_langs[:5]: # Top 5 languages
             languages_percentage[lang] = round((count / total_langs) * 100)
             
+    recent_repos = repos[:5]
+    
+    # 3. Fetch basic README for top 3 repos
+    for repo in recent_repos[:3]:
+        repo_name = repo["name"]
+        readme_resp = requests.get(
+            f"{GITHUB_API_BASE}/repos/{username}/{repo_name}/readme",
+            headers=headers,
+            timeout=3,
+            verify=False
+        )
+        if readme_resp.status_code == 200:
+            readme_data = readme_resp.json()
+            content = readme_data.get("content", "")
+            if content:
+                try:
+                    decoded = base64.b64decode(content).decode('utf-8')
+                    # Keep it lightweight: first 200 chars
+                    repo["readme_preview"] = decoded[:200].strip() + ("..." if len(decoded) > 200 else "")
+                except Exception:
+                    repo["readme_preview"] = None
+        else:
+            repo["readme_preview"] = None
+
+    # 4. Fetch basic public activity
+    activity = {
+        "recent_activity_count": 0,
+        "recent_activity_types": [],
+        "most_recent_repository": None
+    }
+    
+    events_resp = requests.get(
+        f"{GITHUB_API_BASE}/users/{username}/events/public",
+        headers=headers,
+        timeout=5,
+        verify=False
+    )
+    
+    if events_resp.status_code == 200:
+        events = events_resp.json()
+        activity["recent_activity_count"] = len(events)
+        
+        event_types = {}
+        for ev in events:
+            ev_type = ev.get("type")
+            if ev_type:
+                # simplify names: PushEvent -> Push
+                simple_type = ev_type.replace("Event", "")
+                event_types[simple_type] = event_types.get(simple_type, 0) + 1
+                
+        # Get top 3 event types
+        sorted_events = sorted(event_types.items(), key=lambda x: x[1], reverse=True)
+        activity["recent_activity_types"] = [f"{k} ({v})" for k, v in sorted_events[:3]]
+        
+        # Most recent repo
+        for ev in events:
+            repo_info = ev.get("repo", {})
+            if repo_info.get("name"):
+                activity["most_recent_repository"] = repo_info.get("name")
+                break
+
     return {
-        "username": user_data.get("login"),
-        "name": user_data.get("name"),
-        "avatar_url": user_data.get("avatar_url"),
-        "public_repos_count": user_data.get("public_repos"),
-        "followers": user_data.get("followers"),
-        "top_languages": languages_percentage,
-        "recent_repos": repos[:5] # Return top 5 recent repos
+        "profile": profile,
+        "languages": languages_percentage,
+        "repositories": recent_repos,
+        "activity": activity
     }

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
-import ProgressBar from '../components/common/ProgressBar';
 import Button from '../components/common/Button';
 import TextInput from '../components/forms/TextInput';
 import { getGitHubProfile, updateGitHubUsername } from '../services/api';
@@ -25,7 +24,7 @@ const GitHubIntelligencePage = () => {
            setError(response.error);
         } else {
            setGithubData(response.data);
-           setUsername(response.data.username);
+           setUsername(response.data.profile.username);
         }
       }
     } catch (err) {
@@ -98,55 +97,114 @@ const GitHubIntelligencePage = () => {
         ) : (
           <>
             <div className="flex items-center gap-4 mb-6 pb-6 border-b border-border-light">
-               {githubData.avatar_url && (
-                 <img src={githubData.avatar_url} alt="Profile" className="w-16 h-16 rounded-full border border-border-light" />
+               {githubData.profile.avatar_url && (
+                 <img src={githubData.profile.avatar_url} alt="Profile" className="w-16 h-16 rounded-full border border-border-light" />
                )}
                <div>
-                  <h2 className="font-headline-md text-text-primary">{githubData.name || githubData.username}</h2>
-                  <p className="font-body-md text-text-secondary">@{githubData.username}</p>
+                  <h2 className="font-headline-md text-text-primary">{githubData.profile.name || githubData.profile.username}</h2>
+                  <p className="font-body-md text-text-secondary">
+                    @{githubData.profile.username}
+                    {githubData.profile.location && ` • ${githubData.profile.location}`}
+                    {githubData.profile.company && ` • ${githubData.profile.company}`}
+                  </p>
+                  {githubData.profile.bio && (
+                    <p className="font-body-sm text-text-secondary mt-1">{githubData.profile.bio}</p>
+                  )}
                </div>
             </div>
 
-            <div className="flex gap-8 mb-8">
+            <div className="flex gap-8 mb-8 pb-6 border-b border-border-light">
               <div className="text-center">
-                <span className="block font-display-lg text-text-primary">{githubData.public_repos_count || 0}</span>
+                <span className="block font-display-lg text-text-primary">{githubData.profile.public_repos_count || 0}</span>
                 <span className="font-label-sm text-text-tertiary uppercase">Repos</span>
               </div>
               <div className="text-center">
-                <span className="block font-display-lg text-text-primary">{githubData.followers || 0}</span>
+                <span className="block font-display-lg text-text-primary">{githubData.profile.followers || 0}</span>
                 <span className="font-label-sm text-text-tertiary uppercase">Followers</span>
+              </div>
+              <div className="text-center">
+                <span className="block font-display-lg text-text-primary">{githubData.profile.following || 0}</span>
+                <span className="font-label-sm text-text-tertiary uppercase">Following</span>
               </div>
             </div>
             
-            {githubData.top_languages && Object.keys(githubData.top_languages).length > 0 && (
-              <div className="mb-8">
+            {githubData.languages && Object.keys(githubData.languages).length > 0 && (
+              <div className="mb-8 pb-6 border-b border-border-light">
                 <h3 className="font-headline-sm text-text-primary mb-4">Top Languages</h3>
                 <div className="flex justify-between font-label-sm text-text-secondary mb-2">
-                  {Object.entries(githubData.top_languages).map(([lang, pct], idx) => (
+                  {Object.entries(githubData.languages).map(([lang, pct], idx) => (
                     <span key={lang}>{lang} {pct}%</span>
                   ))}
                 </div>
                 <div className="flex w-full h-3 rounded-full overflow-hidden">
-                  {Object.entries(githubData.top_languages).map(([lang, pct], idx) => (
+                  {Object.entries(githubData.languages).map(([lang, pct], idx) => (
                     <div key={lang} className={getLanguageColor(idx)} style={{ width: `${pct}%` }}></div>
                   ))}
                 </div>
               </div>
             )}
 
-            {githubData.recent_repos && githubData.recent_repos.length > 0 && (
+            {githubData.activity && githubData.activity.recent_activity_count > 0 && (
+              <div className="mb-8 pb-6 border-b border-border-light">
+                <h3 className="font-headline-sm text-text-primary mb-4">Recent Public Activity</h3>
+                <div className="bg-background-secondary p-4 rounded-radius-md border border-border-light">
+                  <p className="font-body-md text-text-primary mb-2">
+                    <span className="font-bold">{githubData.activity.recent_activity_count}</span> public events in the last 90 days.
+                  </p>
+                  {githubData.activity.recent_activity_types && githubData.activity.recent_activity_types.length > 0 && (
+                    <div className="flex gap-2 flex-wrap mb-2">
+                      {githubData.activity.recent_activity_types.map(type => (
+                        <Badge key={type} text={type} />
+                      ))}
+                    </div>
+                  )}
+                  {githubData.activity.most_recent_repository && (
+                    <p className="font-body-sm text-text-secondary mt-2">
+                      Most recently active in: <strong>{githubData.activity.most_recent_repository}</strong>
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {githubData.repositories && githubData.repositories.length > 0 && (
               <div>
                  <h3 className="font-headline-sm text-text-primary mb-4">Recent Repositories</h3>
                  <div className="flex flex-col gap-4">
-                    {githubData.recent_repos.map(repo => (
+                    {githubData.repositories.map(repo => (
                        <div key={repo.name} className="p-4 border border-border-light rounded-radius-md bg-background-secondary">
                           <div className="flex justify-between items-start mb-2">
                              <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="font-label-lg text-primary hover:underline">
                                 {repo.name}
                              </a>
-                             {repo.language && <Badge text={repo.language} />}
+                             <div className="flex gap-2">
+                                {repo.language && <Badge text={repo.language} />}
+                             </div>
                           </div>
-                          {repo.description && <p className="font-body-sm text-text-secondary mb-2 line-clamp-2">{repo.description}</p>}
+                          {repo.description && <p className="font-body-sm text-text-secondary mb-3">{repo.description}</p>}
+                          
+                          {repo.topics && repo.topics.length > 0 && (
+                            <div className="flex gap-2 flex-wrap mb-3">
+                              {repo.topics.map(topic => (
+                                <span key={topic} className="px-2 py-1 bg-background-primary border border-border-light rounded-full text-xs text-text-secondary">
+                                  #{topic}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {repo.readme_preview && (
+                            <div className="mb-3 p-3 bg-background-primary border border-border-light rounded-radius-md">
+                              <p className="font-label-sm text-text-secondary mb-1 uppercase tracking-wider">README Preview</p>
+                              <p className="font-body-sm text-text-primary line-clamp-3">{repo.readme_preview}</p>
+                            </div>
+                          )}
+
+                          <div className="flex gap-4 font-label-sm text-text-tertiary">
+                             <span title="Stars">⭐ {repo.stargazers_count}</span>
+                             <span title="Forks">🍴 {repo.forks_count}</span>
+                             <span title="Updated">Updated {repo.updated_at ? new Date(repo.updated_at).toLocaleDateString() : 'N/A'}</span>
+                          </div>
                        </div>
                     ))}
                  </div>
