@@ -15,9 +15,19 @@ def calculate_recommendations(student, internships) -> List[dict]:
     goal = (student.career_goal or "").lower()
     student_loc = (student.location or "").lower()
     
-    # Normalize student skills
-    student_skills_normalized = [s.skill_name.strip().lower() for s in student.skills]
+    # Normalize student skills and project technologies
+    combined_skills = set()
     
+    for s in student.skills:
+        if s.skill_name:
+            combined_skills.add(s.skill_name.strip().lower())
+            
+    for p in student.projects:
+        for tech in p.get_tech_stack_list():
+            if tech:
+                combined_skills.add(tech.strip().lower())
+                
+    student_skills_normalized = list(combined_skills)    
     for internship in internships:
         req_skills = internship.get_skills_list()
         matching_skills = []
