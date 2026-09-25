@@ -20,6 +20,7 @@ class Student(Base):
     github_username = Column(String(100), nullable=True)
     
     skills = relationship("StudentSkill", back_populates="student", cascade="all, delete-orphan")
+    projects = relationship("Project", back_populates="student", cascade="all, delete-orphan")
 
 
 class StudentSkill(Base):
@@ -31,6 +32,31 @@ class StudentSkill(Base):
     skill_name = Column(String(100), nullable=False)
 
     student = relationship("Student", back_populates="skills")
+
+
+class Project(Base):
+    """Represents a project built by a student."""
+    __tablename__ = "projects"
+
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(Integer, ForeignKey("students.id"), index=True)
+    title = Column(String(200), nullable=False)
+    description = Column(Text, nullable=True)
+    project_type = Column(String(100), nullable=True)
+    link = Column(String(255), nullable=True)
+    # Stored as a JSON string for simplicity
+    tech_stack = Column(Text, nullable=True)
+
+    student = relationship("Student", back_populates="projects")
+
+    def get_tech_stack_list(self) -> list[str]:
+        """Return tech_stack as a Python list."""
+        if not self.tech_stack:
+            return []
+        try:
+            return json.loads(self.tech_stack)
+        except (json.JSONDecodeError, TypeError):
+            return []
 
 
 class Internship(Base):

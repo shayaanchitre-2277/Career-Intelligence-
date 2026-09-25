@@ -65,3 +65,35 @@ class Internship(InternshipBase):
 
     class Config:
         from_attributes = True
+
+
+# ---------------------------------------------------------------------------
+# Project schemas
+# ---------------------------------------------------------------------------
+
+class ProjectBase(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    description: Optional[str] = None
+    project_type: Optional[str] = None
+    link: Optional[str] = None
+    tech_stack: List[str] = Field(default_factory=list)
+
+
+class ProjectCreate(ProjectBase):
+    pass
+
+
+class ProjectUpdate(BaseModel):
+    title: Optional[str] = Field(None, min_length=1, max_length=200)
+    description: Optional[str] = None
+    project_type: Optional[str] = None
+    link: Optional[str] = None
+    tech_stack: Optional[List[str]] = None
+
+
+class ProjectResponse(ProjectBase):
+    id: int
+    student_id: int
+
+    class Config:
+        from_attributes = True

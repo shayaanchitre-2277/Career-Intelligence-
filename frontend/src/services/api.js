@@ -110,6 +110,32 @@ export async function updateStudentSkills(studentId, skills) {
 }
 
 // ---------------------------------------------------------------------------
+// Projects API
+// ---------------------------------------------------------------------------
+
+export async function getProjects(studentId) {
+  return get(`/api/students/${studentId}/projects`);
+}
+
+export async function createProject(studentId, project) {
+  return post(`/api/students/${studentId}/projects`, project);
+}
+
+export async function updateProject(projectId, project) {
+  return put(`/api/projects/${projectId}`, project);
+}
+
+export async function deleteProject(projectId) {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`, {
+    method: "DELETE"
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+  }
+  return response.json();
+}
+
+// ---------------------------------------------------------------------------
 // Skill Gaps API
 // ---------------------------------------------------------------------------
 
