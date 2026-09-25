@@ -17,25 +17,37 @@ def calculate_recommendations(student, internships) -> List[dict]:
     
     # Normalize student skills and project technologies
     combined_skills = set()
+    global_skill_evidence = {}
     
     for s in student.skills:
         if s.skill_name:
-            combined_skills.add(s.skill_name.strip().lower())
+            norm = s.skill_name.strip().lower()
+            combined_skills.add(norm)
+            if norm not in global_skill_evidence:
+                global_skill_evidence[norm] = set()
+            global_skill_evidence[norm].add("profile")
             
     for p in student.projects:
         for tech in p.get_tech_stack_list():
             if tech:
-                combined_skills.add(tech.strip().lower())
+                norm = tech.strip().lower()
+                combined_skills.add(norm)
+                if norm not in global_skill_evidence:
+                    global_skill_evidence[norm] = set()
+                global_skill_evidence[norm].add("project")
                 
     student_skills_normalized = list(combined_skills)    
     for internship in internships:
         req_skills = internship.get_skills_list()
         matching_skills = []
         missing_skills = []
+        rec_evidence = {}
         
         for rs in req_skills:
-            if rs.strip().lower() in student_skills_normalized:
+            norm = rs.strip().lower()
+            if norm in student_skills_normalized:
                 matching_skills.append(rs.strip())
+                rec_evidence[norm] = sorted(list(global_skill_evidence[norm]))
             else:
                 missing_skills.append(rs.strip())
                 
@@ -106,6 +118,7 @@ def calculate_recommendations(student, internships) -> List[dict]:
             "match_score": final_score,
             "matching_skills": matching_skills,
             "missing_skills": missing_skills,
+            "skill_evidence": rec_evidence,
             "why_recommended": why_recommended
         })
         

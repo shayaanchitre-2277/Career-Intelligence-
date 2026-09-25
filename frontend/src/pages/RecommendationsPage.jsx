@@ -197,11 +197,28 @@ const RecommendationsPage = () => {
                   <span className="material-symbols-outlined text-[16px] text-semantic-teal-dark">check_circle</span>
                   <span className="font-label-md text-label-md text-text-primary font-semibold">Matching Verified Skills</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-x-2 gap-y-3">
                   {featured.matching_skills && featured.matching_skills.length > 0 ? (
-                    featured.matching_skills.map((skill, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-label-sm text-label-sm font-medium">{skill}</span>
-                    ))
+                    featured.matching_skills.map((skill, idx) => {
+                      const sources = featured.skill_evidence?.[skill.toLowerCase()];
+                      let sourceLabel = null;
+                      if (sources && sources.length > 0) {
+                        sourceLabel = sources
+                          .map(s => s === 'profile' ? 'Profile' : s === 'project' ? 'Project' : s)
+                          .join(' + ');
+                      }
+                      
+                      return (
+                        <div key={idx} className="flex flex-col items-start gap-1">
+                          <span className="px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-label-sm text-label-sm font-medium">{skill}</span>
+                          {sourceLabel && (
+                            <span className="font-label-sm text-[10px] text-text-tertiary px-1 leading-none uppercase tracking-wider">
+                              {sourceLabel}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })
                   ) : (
                     <span className="font-body-sm text-text-secondary italic">No matching skills for this role.</span>
                   )}
