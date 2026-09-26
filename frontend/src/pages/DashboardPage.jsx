@@ -496,16 +496,25 @@ const DashboardPage = () => {
         </div>
         
         <div className="relative pl-6 space-y-space-md before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-border-subtle">
-          {dashboardData.recent_activity.map((activity, index) => (
-            <div key={index} className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <span className={`absolute -left-6 top-1.5 w-2 h-2 rounded-full ${index === 0 ? 'bg-semantic-teal-dark' : 'bg-text-tertiary'}`}></span>
-              <div className="flex flex-col">
-                <span className="font-title-sm text-title-sm text-text-primary">{activity.event}</span>
-                <span className="font-body-sm text-body-sm text-text-secondary">{activity.detail}</span>
+          {dashboardData.recent_activity && dashboardData.recent_activity.length > 0 ? (
+            dashboardData.recent_activity.map((activity, index) => (
+              <div key={index} className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <span className={`absolute -left-6 top-1.5 w-2 h-2 rounded-full ${index === 0 ? 'bg-semantic-teal-dark' : 'bg-text-tertiary'}`}></span>
+                <div className="flex flex-col">
+                  <span className="font-title-sm text-title-sm text-text-primary">{activity.event}</span>
+                  <span className="font-body-sm text-body-sm text-text-secondary">{activity.detail}</span>
+                </div>
+                <span className="font-label-sm text-label-sm text-text-tertiary sm:text-right flex-shrink-0">{activity.timestamp}</span>
               </div>
-              <span className="font-label-sm text-label-sm text-text-tertiary sm:text-right flex-shrink-0">{activity.timestamp}</span>
+            ))
+          ) : (
+            <div className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span className="absolute -left-6 top-1.5 w-2 h-2 rounded-full bg-text-tertiary"></span>
+              <div className="flex flex-col py-2">
+                <span className="font-body-sm text-body-sm text-text-secondary">Recent activity will appear here as you update your profile, projects, and career data.</span>
+              </div>
             </div>
-          ))}
+          )}
         </div>
       </section>
     </div>

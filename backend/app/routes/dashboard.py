@@ -45,33 +45,7 @@ MOCK_SKILL_GAPS = [
     },
 ]
 
-MOCK_RECENT_ACTIVITY = [
-    {
-        "event": "Resume re-analyzed with updated 7th semester GPA & projects",
-        "detail": "Parsed 2 new project entries: Fraud Detection System and NLP Sentiment Pipeline.",
-        "timestamp": "Today, 09:42 AM"
-    },
-    {
-        "event": "GitHub profile re-indexed (2 new repositories evaluated)",
-        "detail": "Analyzed 14 recent commits and updated language insights.",
-        "timestamp": "Yesterday, 04:15 PM"
-    },
-    {
-        "event": "3 new internship recommendations generated based on ML Engineer goal",
-        "detail": "Matches computed for Razorpay (91%), Swiggy (86%), and Zepto Labs (81%).",
-        "timestamp": "2 days ago"
-    },
-    {
-        "event": "Docker containerization module added to active roadmap",
-        "detail": "Recommended based on requirements from 4 matching internships.",
-        "timestamp": "3 days ago"
-    },
-    {
-        "event": "Career goal set to Machine Learning Engineer",
-        "detail": "Calibrated for Early Career and Graduate Intern roles.",
-        "timestamp": "4 days ago"
-    },
-]
+
 
 
 def calculate_career_readiness_score(student: models.Student, current_skills: list, skill_gaps: list) -> dict:
@@ -199,11 +173,5 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         "career_roadmap": career_roadmap,
 
         # Activity
-        "recent_activity": MOCK_RECENT_ACTIVITY,
-
-        # Note for API consumers
-        "_note": (
-            "recent_activity is currently mock/placeholder data. "
-            "It will be integrated in a future milestone."
-        )
+        "recent_activity": []
     }
