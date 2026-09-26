@@ -20,7 +20,18 @@ class StudentBase(BaseModel):
 
 class StudentCreate(StudentBase):
     """Schema used when creating a new student (POST /api/students)."""
-    pass
+    password: Optional[str] = None
+
+class StudentRegister(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100)
+    email: EmailStr
+    password: str = Field(..., min_length=6)
+    career_goal: Optional[str] = None
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+    student_id: int
 
 
 class StudentSkillsUpdate(BaseModel):

@@ -7,15 +7,30 @@
 
 const API_BASE_URL = "http://localhost:8000";
 
+function getHeaders() {
+  const headers = { "Content-Type": "application/json" };
+  const token = localStorage.getItem('token');
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+}
+
 /**
  * Generic GET request helper.
  * @param {string} path  - API path, e.g. "/api/internships/"
  * @returns {Promise<any>}
  */
 async function get(path) {
-  const response = await fetch(`${API_BASE_URL}${path}`);
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    headers: {
+      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+    }
+  });
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+    let msg = `API request failed: ${response.status} ${response.statusText}`;
+    try { const d = await response.json(); if(d.detail) msg = d.detail; } catch (e) {}
+    throw new Error(msg);
   }
   return response.json();
 }
@@ -29,11 +44,13 @@ async function get(path) {
 async function post(path, body) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify(body),
   });
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+    let msg = `API request failed: ${response.status} ${response.statusText}`;
+    try { const d = await response.json(); if(d.detail) msg = d.detail; } catch (e) {}
+    throw new Error(msg);
   }
   return response.json();
 }
@@ -47,11 +64,41 @@ async function post(path, body) {
 async function put(path, body) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: getHeaders(),
     body: JSON.stringify(body),
   });
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+    let msg = `API request failed: ${response.status} ${response.statusText}`;
+    try { const d = await response.json(); if(d.detail) msg = d.detail; } catch (e) {}
+    throw new Error(msg);
+  }
+  return response.json();
+}
+
+// ---------------------------------------------------------------------------
+// Auth API
+// ---------------------------------------------------------------------------
+
+export async function registerStudent(data) {
+  return post("/api/auth/register", data);
+}
+
+export async function loginStudent(email, password) {
+  const formData = new URLSearchParams();
+  formData.append('username', email);
+  formData.append('password', password);
+  
+  const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: formData
+  });
+  if (!response.ok) {
+    let msg = "Login failed";
+    try { const d = await response.json(); if(d.detail) msg = d.detail; } catch (e) {}
+    throw new Error(msg);
   }
   return response.json();
 }
@@ -127,7 +174,10 @@ export async function updateProject(projectId, project) {
 
 export async function deleteProject(projectId) {
   const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`, {
-    method: "DELETE"
+    method: "DELETE",
+    headers: {
+      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+    }
   });
   if (!response.ok) {
     throw new Error(`API request failed: ${response.status} ${response.statusText}`);
@@ -161,6 +211,9 @@ export async function analyzeResume(studentId, file) {
   
   const response = await fetch(`${API_BASE_URL}/api/resume/analyze/${studentId}`, {
     method: 'POST',
+    headers: {
+      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+    },
     body: formData,
   });
   
@@ -177,6 +230,9 @@ export async function analyzeAndUpdateResume(studentId, file) {
   
   const response = await fetch(`${API_BASE_URL}/api/resume/analyze-and-update/${studentId}`, {
     method: 'POST',
+    headers: {
+      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+    },
     body: formData,
   });
   

@@ -18,6 +18,7 @@ class Student(Base):
     location = Column(String(100), nullable=True)
     profile_completion = Column(Float, default=0.0)  # 0.0 – 100.0
     github_username = Column(String(100), nullable=True)
+    password_hash = Column(String(255), nullable=True)
     
     skills = relationship("StudentSkill", back_populates="student", cascade="all, delete-orphan")
     projects = relationship("Project", back_populates="student", cascade="all, delete-orphan")

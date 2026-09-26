@@ -2,8 +2,10 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { mainNav, settingsNav } from '../../data/navConfig';
 import { mockUser } from '../../data/mockUser';
+import { useAuth } from '../../context/AuthContext';
 
 const Sidebar = () => {
+  const { logout } = useAuth();
   return (
     <aside className="fixed left-0 top-0 h-full w-[250px] bg-primary border-r border-border-subtle z-50 flex flex-col justify-between select-none">
       <div className="flex flex-col flex-1 min-h-0">
@@ -72,12 +74,12 @@ const Sidebar = () => {
                 <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-semantic-teal-dark ring-2 ring-primary-container"></span>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-title-sm text-title-sm text-on-primary truncate">{mockUser.name}</span>
-                <span className="font-label-sm text-label-sm text-on-primary-container truncate">{mockUser.year}</span>
+                <span className="font-title-sm text-title-sm text-on-primary truncate">Student Account</span>
+                <span className="font-label-sm text-label-sm text-on-primary-container truncate">Online</span>
               </div>
             </div>
-            <button className="text-on-primary-container hover:text-on-primary p-1">
-              <span className="material-symbols-outlined text-[18px]">unfold_more</span>
+            <button onClick={logout} className="text-on-primary-container hover:text-on-primary p-1" title="Logout">
+              <span className="material-symbols-outlined text-[18px]">logout</span>
             </button>
           </div>
         </div>

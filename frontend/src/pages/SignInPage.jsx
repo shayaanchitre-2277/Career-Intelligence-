@@ -1,16 +1,37 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Card from '../components/common/Card';
 import TextInput from '../components/forms/TextInput';
 import PasswordInput from '../components/forms/PasswordInput';
 import Button from '../components/common/Button';
+import { loginStudent } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const SignInPage = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    navigate('/dashboard');
+    if (!email || !password) {
+      setError("Please enter email and password");
+      return;
+    }
+    
+    setLoading(true);
+    setError('');
+    try {
+      const response = await loginStudent(email, password);
+      login(response.access_token, response.student_id);
+    } catch (err) {
+      setError(err.message || "Failed to login. Please check credentials.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -24,9 +45,24 @@ const SignInPage = () => {
           <p className="font-body-sm text-text-secondary mt-1">Sign in to your Career Intelligence dashboard</p>
         </div>
 
+        {error && (
+          <div className="mb-4 p-3 bg-semantic-red-light text-semantic-red-dark rounded-radius-md font-body-sm">
+            {error}
+          </div>
+        )}
+
         <form onSubmit={handleLogin} className="flex flex-col gap-4">
-          <TextInput label="Institutional Email" placeholder="name@college.edu" />
-          <PasswordInput label="Password" />
+          <TextInput 
+            label="Institutional Email" 
+            placeholder="name@college.edu" 
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <PasswordInput 
+            label="Password" 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
           
           <div className="flex items-center justify-between mt-2">
             <label className="flex items-center gap-2 cursor-pointer">
@@ -36,11 +72,10 @@ const SignInPage = () => {
             <a href="#" className="font-body-sm text-primary hover:underline">Forgot password?</a>
           </div>
 
-          <Button type="submit" className="w-full mt-4">Sign In</Button>
-          
-          <Button variant="secondary" className="w-full" icon="login">
-            Continue with Google Workspace
+          <Button type="submit" className="w-full mt-4" disabled={loading}>
+            {loading ? "Signing in..." : "Sign In"}
           </Button>
+          
         </form>
 
         <p className="font-body-sm text-text-secondary text-center mt-6">

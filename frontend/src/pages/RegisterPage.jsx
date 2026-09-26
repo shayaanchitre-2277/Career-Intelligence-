@@ -1,12 +1,43 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Card from '../components/common/Card';
 import TextInput from '../components/forms/TextInput';
 import PasswordInput from '../components/forms/PasswordInput';
 import Button from '../components/common/Button';
+import { registerStudent, loginStudent } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const RegisterPage = () => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  
+  const { login } = useAuth();
   const navigate = useNavigate();
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    if (!name || !email || !password) {
+      setError("Please fill in all fields");
+      return;
+    }
+    
+    setLoading(true);
+    setError('');
+    try {
+      await registerStudent({ name, email, password, career_goal: '' });
+      const loginResponse = await loginStudent(email, password);
+      login(loginResponse.access_token, loginResponse.student_id);
+      // Wait, original design goes to /onboarding after register!
+      navigate('/onboarding');
+    } catch (err) {
+      setError(err.message || "Registration failed. Email might be in use.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-canvas-bg p-4">
@@ -19,17 +50,21 @@ const RegisterPage = () => {
           <p className="font-body-sm text-text-secondary mt-1">Start your career assessment journey</p>
         </div>
 
-        <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); navigate('/onboarding'); }}>
-          <TextInput label="Full Name" placeholder="Aditya Sharma" required />
-          <TextInput label="Institutional Email" placeholder="name@college.edu" required />
-          <PasswordInput label="Master Password" required />
+        {error && (
+          <div className="mb-4 p-3 bg-semantic-red-light text-semantic-red-dark rounded-radius-md font-body-sm">
+            {error}
+          </div>
+        )}
+
+        <form className="flex flex-col gap-4" onSubmit={handleRegister}>
+          <TextInput label="Full Name" placeholder="Aditya Sharma" required value={name} onChange={e => setName(e.target.value)} />
+          <TextInput label="Institutional Email" placeholder="name@college.edu" required value={email} onChange={e => setEmail(e.target.value)} />
+          <PasswordInput label="Master Password" required value={password} onChange={e => setPassword(e.target.value)} />
           
           <div className="bg-surface-container-low p-3 rounded-lg border border-border-subtle text-left">
             <p className="font-label-sm text-text-primary mb-2 uppercase">Password Requirements</p>
             <ul className="font-body-sm text-text-secondary space-y-1">
-              <li className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">check</span> 8+ characters</li>
-              <li className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">check</span> At least one number</li>
-              <li className="flex items-center gap-1.5 text-text-tertiary"><span className="material-symbols-outlined text-[14px]">radio_button_unchecked</span> Special character</li>
+              <li className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[14px]">check</span> 6+ characters</li>
             </ul>
           </div>
 
@@ -38,7 +73,9 @@ const RegisterPage = () => {
             <span className="font-body-sm text-text-secondary">I agree to the Terms of Service and Privacy Policy.</span>
           </label>
 
-          <Button type="submit" className="w-full mt-2">Create Account</Button>
+          <Button type="submit" className="w-full mt-2" disabled={loading}>
+            {loading ? 'Creating...' : 'Create Account'}
+          </Button>
         </form>
 
         <p className="font-body-sm text-text-secondary text-center mt-6">

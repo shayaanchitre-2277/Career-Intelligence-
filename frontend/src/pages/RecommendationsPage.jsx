@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getStudent, getRecommendations } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const RecommendationsPage = () => {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [student, setStudent] = useState(null);
   const [recommendations, setRecommendations] = useState([]);
@@ -16,8 +18,8 @@ const RecommendationsPage = () => {
       try {
         setLoading(true);
         const [studentData, recData] = await Promise.all([
-          getStudent(1),
-          getRecommendations(1)
+          getStudent(user.student_id),
+          getRecommendations(user.student_id)
         ]);
         if (!cancelled) {
           setStudent(studentData);

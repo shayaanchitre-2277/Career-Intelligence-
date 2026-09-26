@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { getCareerRoadmap } from '../services/api';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
+import { useAuth } from '../context/AuthContext';
 
 const CareerRoadmapPage = () => {
+  const { user } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -14,7 +16,7 @@ const CareerRoadmapPage = () => {
     async function fetchRoadmap() {
       try {
         setLoading(true);
-        const result = await getCareerRoadmap(1);
+        const result = await getCareerRoadmap(user.student_id);
         if (!cancelled) setData(result);
       } catch (err) {
         if (!cancelled) setError('Failed to load career roadmap. Please check backend.');

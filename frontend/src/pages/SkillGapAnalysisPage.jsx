@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import { getSkillGaps } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const SkillGapAnalysisPage = () => {
+  const { user } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -14,7 +16,7 @@ const SkillGapAnalysisPage = () => {
     async function fetchGaps() {
       try {
         setLoading(true);
-        const result = await getSkillGaps(1);
+        const result = await getSkillGaps(user.student_id);
         if (!cancelled) setData(result);
       } catch (err) {
         if (!cancelled) setError('Failed to load skill gaps. Please check backend.');

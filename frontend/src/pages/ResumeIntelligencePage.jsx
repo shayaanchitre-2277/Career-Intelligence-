@@ -3,8 +3,10 @@ import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
 import { analyzeResume, analyzeAndUpdateResume } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const ResumeIntelligencePage = () => {
+  const { user } = useAuth();
   const [selectedFile, setSelectedFile] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -36,7 +38,7 @@ const ResumeIntelligencePage = () => {
     setSuccess(null);
     
     try {
-      const result = await analyzeResume(1, selectedFile);
+      const result = await analyzeResume(user.student_id, selectedFile);
       setAnalysisResult(result);
     } catch (err) {
       setError(err.message || 'Failed to analyze resume. Please try again.');
@@ -52,7 +54,7 @@ const ResumeIntelligencePage = () => {
     setError(null);
     
     try {
-      const result = await analyzeAndUpdateResume(1, selectedFile);
+      const result = await analyzeAndUpdateResume(user.student_id, selectedFile);
       setAnalysisResult(result);
       setSuccess('Detected skills have been added to your profile successfully!');
     } catch (err) {

@@ -4,6 +4,7 @@ import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import TextInput from '../components/forms/TextInput';
+import { useAuth } from '../context/AuthContext';
 
 const StudentProfilePage = () => {
   const [student, setStudent] = useState(null);
@@ -26,6 +27,8 @@ const StudentProfilePage = () => {
   const [savingProject, setSavingProject] = useState(false);
   const [projectError, setProjectError] = useState(null);
 
+  const { user } = useAuth();
+
   useEffect(() => {
     let cancelled = false;
 
@@ -33,11 +36,10 @@ const StudentProfilePage = () => {
       try {
         setLoading(true);
         setError(null);
-        // Load student 1 for demo
         const [data, skillsData, projectsData] = await Promise.all([
-          getStudent(1),
-          getStudentSkills(1),
-          getProjects(1)
+          getStudent(user.student_id),
+          getStudentSkills(user.student_id),
+          getProjects(user.student_id)
         ]);
         if (!cancelled) {
           setStudent(data);
@@ -57,7 +59,7 @@ const StudentProfilePage = () => {
 
     fetchStudent();
     return () => { cancelled = true; };
-  }, []);
+  }, [user.student_id]);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -79,8 +81,8 @@ const StudentProfilePage = () => {
       const skillsList = formSkills.split(',').map(s => s.trim()).filter(s => s);
 
       const [updatedData, updatedSkills] = await Promise.all([
-        updateStudent(1, payload),
-        updateStudentSkills(1, skillsList)
+        updateStudent(user.student_id, payload),
+        updateStudentSkills(user.student_id, skillsList)
       ]);
 
       setStudent(updatedData);
@@ -149,10 +151,10 @@ const StudentProfilePage = () => {
       if (projectForm.id) {
         await updateProject(projectForm.id, payload);
       } else {
-        await createProject(1, payload);
+        await createProject(user.student_id, payload);
       }
 
-      const updatedProjects = await getProjects(1);
+      const updatedProjects = await getProjects(user.student_id);
       setProjects(updatedProjects);
       setIsProjectFormOpen(false);
     } catch (err) {

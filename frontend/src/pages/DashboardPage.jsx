@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { getDashboard } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
+import { useAuth } from '../context/AuthContext';
 
 const DashboardPage = () => {
+  const { user } = useAuth();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,8 +18,7 @@ const DashboardPage = () => {
       try {
         setLoading(true);
         setError(null);
-        // Using student ID 1 for demo purposes
-        const data = await getDashboard(1);
+        const data = await getDashboard(user.student_id);
         if (!cancelled) {
           setDashboardData(data);
         }

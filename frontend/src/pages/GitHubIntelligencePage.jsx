@@ -4,10 +4,10 @@ import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import TextInput from '../components/forms/TextInput';
 import { getGitHubProfile, updateGitHubUsername, addGitHubSkills } from '../services/api';
-
-const STUDENT_ID = 1; // Assuming hardcoded for this demo
+import { useAuth } from '../context/AuthContext';
 
 const GitHubIntelligencePage = () => {
+  const { user } = useAuth();
   const [username, setUsername] = useState('');
   const [githubData, setGithubData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,7 +24,7 @@ const GitHubIntelligencePage = () => {
     setError('');
     setAddSkillMsg('');
     try {
-      const response = await getGitHubProfile(STUDENT_ID);
+      const response = await getGitHubProfile(user.student_id);
       if (response.configured) {
         if (response.error) {
            setError(response.error);
@@ -57,7 +57,7 @@ const GitHubIntelligencePage = () => {
     setIsSaving(true);
     setError('');
     try {
-      await updateGitHubUsername(STUDENT_ID, username.trim());
+      await updateGitHubUsername(user.student_id, username.trim());
       await fetchProfile();
     } catch (err) {
       setError(err.message || "Failed to save username");
@@ -86,7 +86,7 @@ const GitHubIntelligencePage = () => {
     
     try {
       const skillsArray = Array.from(selectedTechs);
-      const response = await addGitHubSkills(STUDENT_ID, skillsArray);
+      const response = await addGitHubSkills(user.student_id, skillsArray);
       
       if (response.added_skills.length > 0) {
         setAddSkillMsg(`Added ${response.added_skills.length} GitHub technologies to your profile: ${response.added_skills.join(', ')}`);
