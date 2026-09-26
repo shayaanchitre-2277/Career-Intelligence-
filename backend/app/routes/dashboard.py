@@ -7,6 +7,7 @@ from app import models
 from app.services.recommendation_service import calculate_recommendations
 from app.services.skill_gap_service import calculate_skill_gaps
 from app.services.github_service import fetch_github_intelligence
+from app.services.roadmap_service import generate_career_roadmap
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
@@ -163,6 +164,10 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         except Exception:
             pass  # Fallback to None on any error
 
+    # Fetch Career Roadmap
+    roadmap_data = generate_career_roadmap(student.id, db)
+    career_roadmap = roadmap_data.get("roadmap", []) if roadmap_data else []
+
     return {
         "student_id": student.id,
         "name": student.name,
@@ -189,6 +194,9 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
 
         # GitHub Intelligence
         "github": github_data,
+
+        # Career Roadmap
+        "career_roadmap": career_roadmap,
 
         # Activity
         "recent_activity": MOCK_RECENT_ACTIVITY,

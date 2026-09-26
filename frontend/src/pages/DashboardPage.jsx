@@ -444,45 +444,36 @@ const DashboardPage = () => {
             <div className="flex items-start justify-between mb-space-sm">
               <div>
                 <h2 className="font-headline-sm text-headline-sm text-text-primary">Personalized Career Roadmap</h2>
-                <span className="font-title-sm text-title-sm text-text-secondary mt-0.5 block">30-Day ML Engineer Readiness Plan</span>
+                <span className="font-title-sm text-title-sm text-text-secondary mt-0.5 block">Learning Plan based on Skill Gaps</span>
               </div>
-              <span className="font-code-metric font-semibold text-semantic-teal-dark text-title-sm">60% Complete</span>
-            </div>
-            <div className="w-full h-2 bg-canvas-bg rounded-full overflow-hidden border border-border-subtle mb-space-md">
-              <div className="h-full bg-semantic-teal-dark rounded-full" style={{ width: '60%' }}></div>
             </div>
             
-            <div className="flex flex-col gap-space-sm">
-              <div className="flex items-start gap-space-sm p-space-xs">
-                <div className="w-6 h-6 rounded-full bg-semantic-teal-light text-semantic-teal-dark flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="material-symbols-outlined text-[16px]">check</span>
-                </div>
-                <div className="flex flex-col flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-1">
-                    <span className="font-title-sm text-title-sm text-text-primary line-through text-text-secondary">Python for ML &amp; Optimization</span>
-                    <span className="font-label-sm text-label-sm text-semantic-teal-dark font-medium">Finished Sep 12</span>
-                  </div>
-                  <span className="font-body-sm text-body-sm text-text-tertiary">Verified via NLP Classifier repo analysis</span>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-space-sm p-space-xs bg-canvas-bg rounded-lg border border-border-subtle">
-                <div className="w-6 h-6 rounded-full bg-semantic-amber-light text-semantic-amber-dark flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="material-symbols-outlined text-[16px]">hourglass_top</span>
-                </div>
-                <div className="flex flex-col flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-1">
-                    <span className="font-title-sm text-title-sm text-text-primary font-semibold">Docker Fundamentals</span>
-                    <span className="font-label-sm text-label-sm text-semantic-amber-dark font-medium">Target: Oct 05</span>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <div className="w-28 h-1.5 bg-border-subtle rounded-full overflow-hidden">
-                      <div className="h-full bg-semantic-amber-dark rounded-full" style={{ width: '45%' }}></div>
+            <div className="flex flex-col gap-space-sm mt-space-md">
+              {dashboardData.career_roadmap && dashboardData.career_roadmap.length > 0 ? (
+                dashboardData.career_roadmap.slice(0, 3).map((item, index) => (
+                  <div key={index} className="flex items-start gap-space-sm p-space-xs bg-canvas-bg rounded-lg border border-border-subtle">
+                    <div className="w-6 h-6 rounded-full bg-surface-container text-text-secondary flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="material-symbols-outlined text-[16px]">map</span>
                     </div>
-                    <span className="font-label-sm text-label-sm text-text-secondary font-code-metric">45% in progress</span>
+                    <div className="flex flex-col flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-title-sm text-title-sm text-text-primary font-semibold">{item.skill}</span>
+                        <span className="font-label-sm text-label-sm text-text-tertiary font-medium">Est: {item.estimated_days} days</span>
+                      </div>
+                      <span className="font-body-sm text-body-sm text-text-tertiary mt-1">{item.learning_objective}</span>
+                      <div className="flex items-center gap-2 mt-2">
+                        <span className="font-label-sm text-label-sm text-text-secondary">{item.status || "Not Started"}</span>
+                      </div>
+                    </div>
                   </div>
+                ))
+              ) : (
+                <div className="flex flex-col items-center justify-center py-space-xl text-center bg-canvas-bg rounded-lg border border-border-subtle">
+                  <span className="material-symbols-outlined text-[32px] text-text-tertiary mb-2">done_all</span>
+                  <p className="font-body-md text-text-secondary">No current skill gaps</p>
+                  <p className="font-body-sm text-text-tertiary mt-1">Your roadmap is fully complete based on current goals.</p>
                 </div>
-              </div>
+              )}
             </div>
           </div>
           <div className="pt-space-md border-t border-border-subtle mt-space-md">
