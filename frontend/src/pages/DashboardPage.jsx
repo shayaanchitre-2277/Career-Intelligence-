@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { mockInternships } from '../data/mockInternships';
 import { getDashboard } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
@@ -9,9 +8,6 @@ const DashboardPage = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // Still use mock internships for the recommended section for now
-  const topInternships = mockInternships.slice(0, 3);
 
   useEffect(() => {
     let cancelled = false;
@@ -201,36 +197,36 @@ const DashboardPage = () => {
             <p className="font-body-sm text-body-sm text-text-secondary mt-1">Opportunities selected based on your verified skills, projects, and career goal.</p>
           </div>
           <div className="flex items-center gap-1 p-1 bg-surface-card border border-border-subtle rounded-lg self-start md:self-auto">
-            <button className="px-3 py-1 rounded text-primary-container bg-surface-container-high font-label-md text-label-md font-semibold transition-colors">All Matches ({topInternships.length})</button>
+            <button className="px-3 py-1 rounded text-primary-container bg-surface-container-high font-label-md text-label-md font-semibold transition-colors">All Matches ({(dashboardData.recommended_internships || []).length})</button>
             <button className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Remote Only (2)</button>
             <button className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Highest Alignment</button>
           </div>
         </div>
 
         <div className="flex flex-col gap-space-md">
-          {topInternships.map(intern => (
-            <div key={intern.id} className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm hover:border-border-strong transition-colors flex flex-col justify-between">
+          {(dashboardData.recommended_internships || []).map(intern => (
+            <div key={intern.internship_id} className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-space-md pb-space-md border-b border-border-subtle">
                 <div className="flex items-start gap-space-md">
                   <div className="w-12 h-12 rounded-xl bg-canvas-bg border border-border-subtle flex items-center justify-center font-headline-sm text-primary font-bold">
-                    {intern.company.charAt(0)}
+                    {intern.company ? intern.company.charAt(0).toUpperCase() : 'R'}
                   </div>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-title-md text-title-md text-text-primary font-semibold">{intern.role}</span>
+                      <span className="font-title-md text-title-md text-text-primary font-semibold">{intern.title}</span>
                       <span className="text-text-tertiary">•</span>
                       <span className="font-title-sm text-title-sm text-text-secondary">{intern.company}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-space-md mt-1 text-text-secondary font-body-sm text-body-sm">
-                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">location_on</span>{intern.location}</span>
-                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span>{intern.duration} · {intern.stipend}</span>
+                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">location_on</span>{intern.location} {intern.work_mode ? `(${intern.work_mode})` : ''}</span>
+                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span>{intern.duration || 'N/A'} · {intern.stipend ? `₹${intern.stipend.toLocaleString('en-IN')}/mo` : 'Unpaid'}</span>
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-space-sm self-start">
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-semantic-teal-light border border-secondary-container">
                     <span className="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
-                    <span className="font-title-sm text-title-sm text-semantic-teal-dark font-code-metric">{intern.matchPercent}% Match</span>
+                    <span className="font-title-sm text-title-sm text-semantic-teal-dark font-code-metric">{intern.match_score}% Match</span>
                   </div>
                 </div>
               </div>
@@ -240,21 +236,21 @@ const DashboardPage = () => {
                   <div>
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1.5">Matched Competencies</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {intern.skillsMatched?.map(skill => (
+                      {intern.matching_skills?.length > 0 ? intern.matching_skills.slice(0, 5).map(skill => (
                         <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-teal-light border border-secondary-container text-semantic-teal-dark font-label-md text-label-md flex items-center gap-1">
                           <span className="material-symbols-outlined text-[14px]">check</span> {skill}
                         </span>
-                      ))}
+                      )) : <span className="font-body-sm text-text-secondary italic">No matching skills found.</span>}
                     </div>
                   </div>
                   <div>
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1.5">Skills to Improve</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {intern.skillsMissing?.map(skill => (
+                      {intern.missing_skills?.length > 0 ? intern.missing_skills.slice(0, 5).map(skill => (
                         <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-amber-light border border-on-tertiary-container/30 text-semantic-amber-dark font-label-md text-label-md flex items-center gap-1">
                           <span className="material-symbols-outlined text-[14px]">warning</span> {skill}
                         </span>
-                      ))}
+                      )) : <span className="font-body-sm text-text-secondary italic">No skills missing.</span>}
                     </div>
                   </div>
                 </div>
@@ -263,18 +259,18 @@ const DashboardPage = () => {
                     <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary flex items-center gap-1 mb-1">
                       <span className="material-symbols-outlined text-[15px] text-text-tertiary">analytics</span> Why this matches you
                     </span>
-                    <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">{intern.description}</p>
+                    <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">{intern.why_recommended}</p>
                   </div>
                 </div>
               </div>
               
               <div className="flex flex-wrap items-center justify-between pt-space-sm border-t border-border-subtle gap-2">
-                <span className="font-label-sm text-label-sm text-text-tertiary">{intern.posted} · Ends in {intern.deadline}</span>
+                <span className="font-label-sm text-label-sm text-text-tertiary">Available</span>
                 <div className="flex items-center gap-space-sm">
                   <button className="px-space-md py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors">
                     Save Opportunity
                   </button>
-                  <Link to={`/internships/${intern.id}`} className="px-space-md py-1.5 rounded-lg bg-primary hover:bg-on-surface text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1">
+                  <Link to={`/internships/${intern.internship_id}`} state={{ recommendationContext: intern }} className="px-space-md py-1.5 rounded-lg bg-primary hover:bg-on-surface text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1">
                     <span>View Details</span>
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </Link>

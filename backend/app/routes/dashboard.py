@@ -4,6 +4,7 @@ from typing import List, Optional
 
 from app.database import get_db
 from app import models
+from app.services.recommendation_service import calculate_recommendations
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
@@ -86,8 +87,12 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
             detail=f"Student with id={student_id} not found"
         )
 
-    # Count internships available in the database
-    total_internships = db.query(models.Internship).count()
+    internships = db.query(models.Internship).all()
+    total_internships = len(internships)
+
+    # Calculate real recommendations
+    all_recommendations = calculate_recommendations(student, internships)
+    top_recommendations = all_recommendations[:3]
 
     # Simple career_readiness calculation: average of profile_completion and a fixed factor.
     # Replace this with a real algorithm in future tasks.
@@ -106,7 +111,10 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         # Metrics
         "profile_completion": student.profile_completion,
         "career_readiness": career_readiness,
-        "matching_internships": total_internships,  # Placeholder until ML matching is added
+        "matching_internships": len(all_recommendations),  # Using the count of generated recommendations
+
+        # Real Recommendations (Phase 1)
+        "recommended_internships": top_recommendations,
 
         # Skills
         "skill_strengths": MOCK_SKILL_STRENGTHS,
