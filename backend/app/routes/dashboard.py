@@ -72,6 +72,43 @@ MOCK_RECENT_ACTIVITY = [
 ]
 
 
+def calculate_career_readiness_score(student: models.Student, current_skills: list, skill_gaps: list) -> dict:
+    # A. Profile Completion - 30 points
+    profile_score = (student.profile_completion or 0) * 0.30
+    
+    # B. Skill Coverage - 40 points
+    current_skills_len = len(current_skills)
+    skill_gaps_len = len(skill_gaps)
+    if (current_skills_len + skill_gaps_len) == 0:
+        skill_score = 0
+    else:
+        skill_score = (current_skills_len / (current_skills_len + skill_gaps_len)) * 40
+        
+    # C. Project Experience - 20 points
+    project_count = len(student.projects) if student.projects else 0
+    if project_count == 0:
+        project_score = 0
+    elif project_count == 1:
+        project_score = 10
+    else:
+        project_score = 20
+        
+    # D. Career Goal - 10 points
+    career_goal_score = 10 if student.career_goal and student.career_goal.strip() else 0
+    
+    total_score = profile_score + skill_score + project_score + career_goal_score
+    total_score = max(0, min(100, round(total_score)))
+    
+    return {
+        "score": total_score,
+        "breakdown": {
+            "profile_completion": round(profile_score),
+            "skill_coverage": round(skill_score),
+            "project_experience": project_score,
+            "career_goal": career_goal_score
+        }
+    }
+
 @router.get("/{student_id}")
 def get_dashboard(student_id: int, db: Session = Depends(get_db)):
     """
@@ -95,10 +132,6 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
     all_recommendations = calculate_recommendations(student, internships)
     top_recommendations = all_recommendations[:3]
 
-    # Simple career_readiness calculation: average of profile_completion and a fixed factor.
-    # Replace this with a real algorithm in future tasks.
-    career_readiness = round(min(student.profile_completion * 0.95, 100))
-
     # Calculate real skill gaps and current skills
     skill_analysis = calculate_skill_gaps(student.id, db)
     if skill_analysis:
@@ -107,6 +140,11 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
     else:
         current_skills = []
         skill_gaps = []
+
+    # Calculate career readiness
+    readiness_data = calculate_career_readiness_score(student, current_skills, skill_gaps)
+    career_readiness = readiness_data["score"]
+    career_readiness_breakdown = readiness_data["breakdown"]
 
     return {
         "student_id": student.id,
@@ -121,6 +159,7 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         # Metrics
         "profile_completion": student.profile_completion,
         "career_readiness": career_readiness,
+        "career_readiness_breakdown": career_readiness_breakdown,
         "matching_internships": len(all_recommendations),  # Using the count of generated recommendations
 
         # Real Recommendations (Phase 1)
@@ -135,7 +174,7 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
 
         # Note for API consumers
         "_note": (
-            "recent_activity and career_readiness are currently mock/placeholder data. "
-            "They will be integrated in a future milestone."
+            "recent_activity is currently mock/placeholder data. "
+            "It will be integrated in a future milestone."
         )
     }

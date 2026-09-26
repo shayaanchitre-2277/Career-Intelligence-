@@ -100,10 +100,10 @@ const DashboardPage = () => {
         <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg flex flex-col justify-between shadow-sm">
           <div className="flex items-start justify-between gap-space-sm mb-space-md">
             <div className="flex flex-col">
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Career Readiness</span>
+              <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Project Indicator</span>
               <h2 className="font-title-md text-title-md text-text-primary">Career Readiness</h2>
             </div>
-            <span className="p-1 rounded bg-semantic-teal-light text-semantic-teal-dark font-label-sm text-label-sm font-semibold">Tier 1 Target</span>
+            <span className="p-1 rounded bg-surface-container text-text-secondary font-label-sm text-label-sm font-semibold">System Metric</span>
           </div>
           <div className="flex items-center gap-space-lg my-space-xs">
             <div className="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
@@ -118,11 +118,11 @@ const DashboardPage = () => {
                 <span className="font-display-lg text-headline-lg text-text-primary">{dashboardData.career_readiness}</span>
                 <span className="font-title-sm text-title-sm text-text-tertiary">/ 100</span>
               </div>
-              <span className="font-label-sm text-label-sm text-text-secondary">Career Readiness</span>
+              <span className="font-label-sm text-label-sm text-text-secondary">Readiness Score</span>
             </div>
           </div>
           <div className="mt-space-md pt-space-sm border-t border-border-subtle flex flex-col gap-space-xs">
-            <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">Calculated from {dashboardData.skill_strengths.length} verified skills, 3 projects, and role targets. Based on verified skills, projects, and role benchmarks.</p>
+            <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">System-calculated indicator based on profile completion, skill coverage, projects, and career goal definition.</p>
             <Link to="/profile" className="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline mt-1">
               <span>View readiness breakdown</span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
