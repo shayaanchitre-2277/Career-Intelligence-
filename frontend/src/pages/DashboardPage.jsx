@@ -386,36 +386,48 @@ const DashboardPage = () => {
               </div>
             </div>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-sm mt-space-md">
-              <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Repos Analyzed</span>
-                <span className="block font-headline-sm text-headline-sm text-text-primary mt-1">12</span>
-                <span className="font-label-sm text-label-sm text-text-secondary">Public repositories</span>
+            {dashboardData.github ? (
+              <>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-sm mt-space-md">
+                  <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
+                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Repos Analyzed</span>
+                    <span className="block font-headline-sm text-headline-sm text-text-primary mt-1">{dashboardData.github.profile.public_repos_count || 0}</span>
+                    <span className="font-label-sm text-label-sm text-text-secondary">Public repositories</span>
+                  </div>
+                  <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
+                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Followers</span>
+                    <span className="block font-headline-sm text-headline-sm text-text-primary mt-1 font-code-metric">{dashboardData.github.profile.followers || 0}</span>
+                    <span className="font-label-sm text-label-sm text-semantic-teal-dark font-medium">Network reach</span>
+                  </div>
+                  <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
+                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Recent Activity</span>
+                    <span className="block font-headline-sm text-headline-sm text-text-primary mt-1 font-code-metric">{dashboardData.github.activity?.recent_activity_count || 0}</span>
+                    <span className="font-label-sm text-label-sm text-text-secondary">Public events</span>
+                  </div>
+                </div>
+                
+                <div className="mt-space-md flex flex-col gap-2">
+                  <div className="flex items-center justify-between text-body-sm border-b border-border-subtle pb-2">
+                    <span className="text-text-secondary">Primary Languages</span>
+                    <span className="font-title-sm text-title-sm text-text-primary">
+                      {dashboardData.github.languages ? Object.entries(dashboardData.github.languages).slice(0, 3).map(([lang, pct]) => `${lang} (${pct}%)`).join(' · ') : 'None'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-body-sm border-b border-border-subtle pb-2">
+                    <span className="text-text-secondary">Observed Technologies</span>
+                    <span className="font-title-sm text-title-sm text-text-primary">
+                      {dashboardData.github.detected_technologies?.slice(0, 4).map(t => t.technology).join(', ') || 'None detected'}
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-space-xl text-center bg-canvas-bg rounded-lg border border-border-subtle mt-space-md">
+                <span className="material-symbols-outlined text-[32px] text-text-tertiary mb-2">account_circle_off</span>
+                <p className="font-body-md text-text-secondary">No GitHub account linked</p>
+                <Link to="/profile" className="font-label-md text-label-md text-primary hover:underline mt-1">Connect GitHub</Link>
               </div>
-              <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">90-Day Commits</span>
-                <span className="block font-headline-sm text-headline-sm text-text-primary mt-1 font-code-metric">84</span>
-                <span className="font-label-sm text-label-sm text-semantic-teal-dark font-medium">Consistent cadence</span>
-              </div>
-              <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">CI/CD Workflows</span>
-                <span className="block font-headline-sm text-headline-sm text-text-primary mt-1 font-code-metric">6.8 <span className="text-text-tertiary text-title-sm">/10</span></span>
-                <span className="font-label-sm text-label-sm text-text-secondary">Moderate clarity</span>
-              </div>
-            </div>
-            
-            <div className="mt-space-md flex flex-col gap-2">
-              <div className="flex items-center justify-between text-body-sm border-b border-border-subtle pb-2">
-                <span className="text-text-secondary">Primary Languages</span>
-                <span className="font-title-sm text-title-sm text-text-primary">Python (64%) · JavaScript (22%) · SQL (14%)</span>
-              </div>
-              <div className="flex items-center justify-between text-body-sm border-b border-border-subtle pb-2">
-                <span className="text-text-secondary">Project Architecture Quality</span>
-                <span className="inline-flex items-center gap-1 font-title-sm text-title-sm text-semantic-teal-dark">
-                  <span className="material-symbols-outlined text-[16px]">verified</span> Strong (Modular in 4 repos)
-                </span>
-              </div>
-            </div>
+            )}
             <p className="font-body-sm text-body-sm text-text-tertiary mt-space-md italic">GitHub project insights are used as supporting signals alongside your coursework and project portfolio.</p>
           </div>
           <div className="pt-space-md border-t border-border-subtle mt-space-md">

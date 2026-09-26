@@ -6,6 +6,7 @@ from app.database import get_db
 from app import models
 from app.services.recommendation_service import calculate_recommendations
 from app.services.skill_gap_service import calculate_skill_gaps
+from app.services.github_service import fetch_github_intelligence
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
@@ -146,6 +147,22 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
     career_readiness = readiness_data["score"]
     career_readiness_breakdown = readiness_data["breakdown"]
 
+    # Fetch GitHub Intelligence
+    github_data = None
+    if student.github_username:
+        try:
+            gh_result = fetch_github_intelligence(student.github_username)
+            if gh_result and "error" not in gh_result:
+                # Return a compact version of the payload
+                github_data = {
+                    "profile": gh_result.get("profile"),
+                    "languages": gh_result.get("languages"),
+                    "activity": gh_result.get("activity"),
+                    "detected_technologies": gh_result.get("detected_technologies")
+                }
+        except Exception:
+            pass  # Fallback to None on any error
+
     return {
         "student_id": student.id,
         "name": student.name,
@@ -155,12 +172,13 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         "year": student.year,
         "career_goal": student.career_goal or "Not set",
         "location": student.location,
+        "github_username": student.github_username,
 
         # Metrics
         "profile_completion": student.profile_completion,
         "career_readiness": career_readiness,
         "career_readiness_breakdown": career_readiness_breakdown,
-        "matching_internships": len(all_recommendations),  # Using the count of generated recommendations
+        "matching_internships": len(all_recommendations),
 
         # Real Recommendations (Phase 1)
         "recommended_internships": top_recommendations,
@@ -168,6 +186,9 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         # Skills
         "skill_strengths": current_skills,
         "skill_gaps": skill_gaps,
+
+        # GitHub Intelligence
+        "github": github_data,
 
         # Activity
         "recent_activity": MOCK_RECENT_ACTIVITY,
