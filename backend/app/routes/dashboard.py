@@ -5,6 +5,7 @@ from typing import List, Optional
 from app.database import get_db
 from app import models
 from app.services.recommendation_service import calculate_recommendations
+from app.services.skill_gap_service import calculate_skill_gaps
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
@@ -98,6 +99,15 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
     # Replace this with a real algorithm in future tasks.
     career_readiness = round(min(student.profile_completion * 0.95, 100))
 
+    # Calculate real skill gaps and current skills
+    skill_analysis = calculate_skill_gaps(student.id, db)
+    if skill_analysis:
+        current_skills = skill_analysis.get("current_skills", [])
+        skill_gaps = skill_analysis.get("skill_gaps", [])
+    else:
+        current_skills = []
+        skill_gaps = []
+
     return {
         "student_id": student.id,
         "name": student.name,
@@ -117,15 +127,15 @@ def get_dashboard(student_id: int, db: Session = Depends(get_db)):
         "recommended_internships": top_recommendations,
 
         # Skills
-        "skill_strengths": MOCK_SKILL_STRENGTHS,
-        "skill_gaps": MOCK_SKILL_GAPS,
+        "skill_strengths": current_skills,
+        "skill_gaps": skill_gaps,
 
         # Activity
         "recent_activity": MOCK_RECENT_ACTIVITY,
 
         # Note for API consumers
         "_note": (
-            "skill_strengths and skill_gaps are currently mock data. "
-            "ML-powered analysis will be integrated in a future milestone."
+            "recent_activity and career_readiness are currently mock/placeholder data. "
+            "They will be integrated in a future milestone."
         )
     }

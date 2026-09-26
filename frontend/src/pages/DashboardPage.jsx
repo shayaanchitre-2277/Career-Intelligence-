@@ -302,17 +302,13 @@ const DashboardPage = () => {
             </div>
             
             <div className="flex flex-col gap-space-md mt-space-md">
-              {dashboardData.skill_strengths.slice(0, 4).map((strength) => (
-                <div key={strength.skill} className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between text-body-sm">
-                    <span className="font-title-sm text-title-sm text-text-primary">{strength.skill}</span>
-                    <span className="font-label-md text-label-md text-text-secondary font-code-metric">{strength.proficiency}% <span className="text-text-tertiary">· {strength.level}</span></span>
-                  </div>
-                  <div className="w-full h-2 bg-canvas-bg rounded-full overflow-hidden border border-border-subtle">
-                    <div className="h-full bg-semantic-teal-dark rounded-full" style={{ width: `${strength.proficiency}%` }}></div>
-                  </div>
-                </div>
-              ))}
+              <div className="flex flex-wrap gap-2">
+                {(dashboardData.skill_strengths || []).slice(0, 8).map((skill) => (
+                  <span key={skill} className="px-3 py-1.5 rounded-full bg-semantic-teal-light border border-secondary-container text-semantic-teal-dark font-title-sm text-title-sm flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px]">verified</span> {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
           <div className="pt-space-md border-t border-border-subtle mt-space-md">
@@ -334,21 +330,21 @@ const DashboardPage = () => {
               <span className="px-2 py-0.5 rounded bg-semantic-amber-light text-semantic-amber-dark font-label-sm text-label-sm font-semibold">Priority Focus</span>
             </div>
             <div className="flex flex-col gap-space-sm mt-space-md">
-              {dashboardData.skill_gaps.map((gap) => (
+              {(dashboardData.skill_gaps || []).slice(0, 3).map((gap) => (
                 <div key={gap.skill} className="p-space-sm rounded-lg border border-border-subtle bg-canvas-bg flex flex-wrap items-center justify-between gap-space-sm">
                   <div className="flex items-start gap-space-sm">
                     <div className="flex flex-col">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-title-sm text-title-sm text-text-primary">{gap.skill}</span>
                         <span className={`px-1.5 py-0.5 rounded font-label-sm text-label-sm font-medium ${
-                          gap.priority === 'High' 
+                          gap.priority === 'HIGH' 
                             ? 'bg-semantic-amber-light text-semantic-amber-dark'
                             : 'bg-surface-container text-text-secondary'
                         }`}>
-                          {gap.badge}
+                          {gap.priority} Priority
                         </span>
                       </div>
-                      <span className="font-body-sm text-body-sm text-text-secondary mt-0.5">{gap.reason}</span>
+                      <span className="font-body-sm text-body-sm text-text-secondary mt-0.5">Required by {gap.frequency} recommended internships</span>
                     </div>
                   </div>
                   <button className="px-2.5 py-1 rounded bg-surface-card border border-border-subtle hover:bg-canvas-bg text-primary font-title-sm text-title-sm flex-shrink-0">
