@@ -87,8 +87,17 @@ def calculate_skill_gaps(student_id: int, db: Session) -> dict:
     priority_order = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
     skill_gaps.sort(key=lambda g: (priority_order[g["priority"]], -g["frequency"]))
 
+    # Deduplicate current_skills case-insensitively while preserving order and first casing
+    unique_skills = []
+    seen_lower = set()
+    for s in current_skills:
+        s_lower = s.lower()
+        if s_lower not in seen_lower:
+            seen_lower.add(s_lower)
+            unique_skills.append(s)
+
     return {
         "student_id": student_id,
-        "current_skills": current_skills,
+        "current_skills": unique_skills,
         "skill_gaps": skill_gaps,
     }
