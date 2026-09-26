@@ -8,26 +8,24 @@ import Chip from '../components/common/Chip';
 
 /**
  * Map a backend internship object into the shape the card UI expects.
- * This keeps the rendering code identical to the original Stitch design.
  */
 function normalizeInternship(apiItem) {
   return {
-    // Use the numeric DB id for routing
     id: apiItem.id,
     company: apiItem.company,
-    role: apiItem.title,                              // backend calls it "title"
+    role: apiItem.title,
     location: [apiItem.location, apiItem.work_mode].filter(Boolean).join(', '),
+    rawLocation: apiItem.location || '',
+    rawWorkMode: apiItem.work_mode || '',
+    rawStipend: apiItem.stipend || 0,
     stipend: apiItem.stipend
       ? `\u20B9${apiItem.stipend.toLocaleString('en-IN')}/mo`
       : 'Stipend not listed',
     duration: apiItem.duration || 'Duration not specified',
-    deadline: 'Apply soon',                            // placeholder until backend supports this
+    deadline: apiItem.deadline,
     description: apiItem.description || '',
     work_mode: apiItem.work_mode || '',
     required_skills: apiItem.required_skills || [],
-    // Until the ML matching engine is built, treat all required_skills as "matched"
-    skillsMatched: apiItem.required_skills || [],
-    skillsMissing: [],
   };
 }
 
@@ -41,6 +39,10 @@ const InternshipDiscoveryPage = () => {
 
   // ---- Filter state ----
   const [searchTerm, setSearchTerm] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+  const [filterLocation, setFilterLocation] = useState('');
+  const [filterWorkMode, setFilterWorkMode] = useState('All');
+  const [filterMinStipend, setFilterMinStipend] = useState(0);
 
   // ---- Fetch internships from FastAPI on mount ----
   useEffect(() => {
@@ -69,22 +71,39 @@ const InternshipDiscoveryPage = () => {
 
   // ---- Client-side search / filter ----
   const filtered = useMemo(() => {
-    if (!searchTerm.trim()) return internships;
-    const term = searchTerm.toLowerCase();
-    return internships.filter(i =>
-      i.role.toLowerCase().includes(term) ||
-      i.company.toLowerCase().includes(term) ||
-      i.location.toLowerCase().includes(term) ||
-      i.description.toLowerCase().includes(term) ||
-      i.required_skills.some(s => s.toLowerCase().includes(term))
-    );
-  }, [internships, searchTerm]);
+    let result = internships;
+
+    if (searchTerm.trim()) {
+      const term = searchTerm.toLowerCase();
+      result = result.filter(i =>
+        i.role.toLowerCase().includes(term) ||
+        i.company.toLowerCase().includes(term) ||
+        i.location.toLowerCase().includes(term) ||
+        i.description.toLowerCase().includes(term) ||
+        i.required_skills.some(s => s.toLowerCase().includes(term))
+      );
+    }
+
+    if (filterLocation.trim()) {
+      const loc = filterLocation.toLowerCase();
+      result = result.filter(i => i.rawLocation.toLowerCase().includes(loc));
+    }
+
+    if (filterWorkMode !== 'All') {
+      result = result.filter(i => i.rawWorkMode.toLowerCase() === filterWorkMode.toLowerCase());
+    }
+
+    if (filterMinStipend > 0) {
+      result = result.filter(i => i.rawStipend >= filterMinStipend);
+    }
+
+    return result;
+  }, [internships, searchTerm, filterLocation, filterWorkMode, filterMinStipend]);
 
   // =====================================================================
   // RENDER
   // =====================================================================
 
-  // ---- Loading state ----
   if (loading) {
     return (
       <div className="flex flex-col gap-space-lg">
@@ -100,7 +119,6 @@ const InternshipDiscoveryPage = () => {
     );
   }
 
-  // ---- Error state ----
   if (error) {
     return (
       <div className="flex flex-col gap-space-lg">
@@ -126,7 +144,7 @@ const InternshipDiscoveryPage = () => {
         <p className="font-body-md text-text-secondary">Explore roles matching your AI-analyzed skill profile.</p>
       </div>
 
-      {/* Search bar + filter button — unchanged from original Stitch design */}
+      {/* Search bar + filter button */}
       <div className="flex gap-space-md mb-2">
         <div className="relative flex-1">
           <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary">search</span>
@@ -138,14 +156,73 @@ const InternshipDiscoveryPage = () => {
             onChange={e => setSearchTerm(e.target.value)}
           />
         </div>
-        <Button variant="secondary" icon="filter_list">Filters</Button>
+        <Button 
+          variant={showFilters ? "primary" : "secondary"} 
+          icon="filter_list" 
+          onClick={() => setShowFilters(!showFilters)}
+        >
+          Filters
+        </Button>
       </div>
 
-      <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
-        <Chip variant="active">Machine Learning</Chip>
-        <Chip onClose={() => {}}>Bengaluru</Chip>
-        <Chip onClose={() => {}}>Stipend &gt; ₹40k</Chip>
-      </div>
+      {/* Filter Controls Panel */}
+      {showFilters && (
+        <Card className="mb-2 p-4 bg-surface-card">
+          <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
+              <label className="font-label-sm uppercase text-text-tertiary">Location</label>
+              <input 
+                type="text" 
+                placeholder="e.g. Bengaluru" 
+                className="w-full px-3 py-1.5 border border-border-subtle rounded-lg bg-surface focus:outline-none focus:border-primary"
+                value={filterLocation}
+                onChange={e => setFilterLocation(e.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
+              <label className="font-label-sm uppercase text-text-tertiary">Work Mode</label>
+              <select 
+                className="w-full px-3 py-1.5 border border-border-subtle rounded-lg bg-surface focus:outline-none focus:border-primary"
+                value={filterWorkMode}
+                onChange={e => setFilterWorkMode(e.target.value)}
+              >
+                <option value="All">All</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+            <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
+              <label className="font-label-sm uppercase text-text-tertiary">Min Stipend</label>
+              <select 
+                className="w-full px-3 py-1.5 border border-border-subtle rounded-lg bg-surface focus:outline-none focus:border-primary"
+                value={filterMinStipend}
+                onChange={e => setFilterMinStipend(Number(e.target.value))}
+              >
+                <option value={0}>Any</option>
+                <option value={20000}>₹20k/mo</option>
+                <option value={40000}>₹40k/mo</option>
+                <option value={60000}>₹60k/mo</option>
+              </select>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      {/* Active Filter Chips */}
+      {(filterLocation || filterWorkMode !== 'All' || filterMinStipend > 0) && (
+        <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+          {filterLocation && (
+            <Chip onClose={() => setFilterLocation('')}>Location: {filterLocation}</Chip>
+          )}
+          {filterWorkMode !== 'All' && (
+            <Chip onClose={() => setFilterWorkMode('All')}>Mode: {filterWorkMode}</Chip>
+          )}
+          {filterMinStipend > 0 && (
+            <Chip onClose={() => setFilterMinStipend(0)}>Stipend &ge; ₹{filterMinStipend/1000}k</Chip>
+          )}
+        </div>
+      )}
 
       {/* ---- Empty state ---- */}
       {filtered.length === 0 ? (
@@ -154,14 +231,14 @@ const InternshipDiscoveryPage = () => {
           <p className="font-body-md text-text-secondary">No internships found. Try adjusting your search or filters.</p>
         </Card>
       ) : (
-        /* ---- Internship cards — identical layout to original Stitch design ---- */
+        /* ---- Internship cards ---- */
         <div className="flex flex-col gap-space-md">
           {filtered.map(internship => (
             <Card key={internship.id} className="hover:border-border-strong cursor-pointer transition-colors" onClick={() => navigate(`/internships/${internship.id}`)}>
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-space-md mb-4">
                   <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-title-md text-primary-container">
-                    {internship.company.charAt(0)}
+                    {internship.company ? internship.company.charAt(0) : ''}
                   </div>
                   <div>
                     <h3 className="font-title-md text-text-primary">{internship.role}</h3>
@@ -173,12 +250,13 @@ const InternshipDiscoveryPage = () => {
               <div className="flex flex-wrap gap-x-6 gap-y-2 mb-4 font-body-sm text-text-secondary">
                 <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span> {internship.stipend}</span>
                 <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">schedule</span> {internship.duration}</span>
-                <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">timer</span> {internship.deadline}</span>
+                {internship.deadline && (
+                  <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">timer</span> {internship.deadline}</span>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-2 pt-3 border-t border-border-subtle">
-                {internship.skillsMatched.map(s => <Chip key={s} variant="teal">{s}</Chip>)}
-                {internship.skillsMissing.map(s => <Chip key={s} variant="red">{s}</Chip>)}
+                {internship.required_skills.map(s => <Chip key={s}>{s}</Chip>)}
               </div>
             </Card>
           ))}

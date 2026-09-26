@@ -1,8 +1,8 @@
 import React from 'react';
 
-const Card = ({ children, className = '', title, subtitle, icon, action }) => {
+const Card = ({ children, className = '', title, subtitle, icon, action, onClick }) => {
   return (
-    <div className={`bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm flex flex-col ${className}`}>
+    <div className={`bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm flex flex-col ${className}`} onClick={onClick}>
       {(title || icon || action) && (
         <div className="flex items-start justify-between gap-space-sm mb-space-md">
           <div className="flex flex-col">
