@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { getStudent, getRecommendations } from '../services/api';
 
 const RecommendationsPage = () => {
+  const navigate = useNavigate();
   const [student, setStudent] = useState(null);
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -264,7 +266,10 @@ const RecommendationsPage = () => {
                   <span className="material-symbols-outlined text-[18px]">psychology</span>
                   Why Recommended
                 </button>
-                <button className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1.5">
+                <button 
+                  onClick={() => navigate(`/internships/${featured.internship_id}`, { state: { recommendationContext: featured } })}
+                  className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1.5"
+                >
                   <span>View Internship Details</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                 </button>
@@ -327,7 +332,10 @@ const RecommendationsPage = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-space-sm">
-                  <button className="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm transition-colors">
+                  <button 
+                    onClick={() => navigate(`/internships/${rec.internship_id}`, { state: { recommendationContext: rec } })}
+                    className="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm transition-colors"
+                  >
                     View Internship
                   </button>
                 </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { getInternshipById } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
@@ -8,6 +8,8 @@ import Badge from '../components/common/Badge';
 const InternshipDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const recommendationContext = location.state?.recommendationContext;
 
   const [internship, setInternship] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,21 +24,18 @@ const InternshipDetailsPage = () => {
         setError(null);
         const data = await getInternshipById(id);
         if (!cancelled) {
-          // Normalize API fields to match existing UI expectations
           setInternship({
             id: data.id,
             company: data.company,
-            role: data.title,
+            title: data.title,
             location: [data.location, data.work_mode].filter(Boolean).join(', '),
             stipend: data.stipend
               ? `\u20B9${data.stipend.toLocaleString('en-IN')}/mo`
               : 'Stipend not listed',
             duration: data.duration || 'Duration not specified',
-            deadline: 'Apply soon',
+            deadline: data.deadline,
             description: data.description || '',
             required_skills: data.required_skills || [],
-            skillsMatched: data.required_skills || [],
-            skillsMissing: [],
           });
         }
       } catch (err) {
@@ -92,42 +91,107 @@ const InternshipDetailsPage = () => {
         ← Back to Discovery
       </Button>
 
-      <Card className="bg-primary text-on-primary border-none">
+      <div className="bg-primary text-on-primary rounded-xl p-space-lg shadow-sm flex flex-col">
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-space-lg">
             <div className="w-16 h-16 rounded-2xl bg-surface-card flex items-center justify-center font-display-lg text-primary">
-              {internship.company.charAt(0)}
+              {internship.company ? internship.company.charAt(0) : ''}
             </div>
             <div>
-              <h1 className="font-headline-lg">{internship.role}</h1>
+              <div className="flex items-center gap-3">
+                <h1 className="font-headline-lg">{internship.title}</h1>
+                {recommendationContext?.match_score && (
+                  <span className="px-3 py-1 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-code-metric font-bold text-title-sm">
+                    {recommendationContext.match_score}% Match
+                  </span>
+                )}
+              </div>
               <p className="font-body-lg text-on-primary-container mt-1">{internship.company} • {internship.location}</p>
             </div>
           </div>
           <Button variant="secondary">Apply Now</Button>
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-4 mt-8 pt-4 border-t border-primary-container text-on-primary-container font-body-sm">
-          <div><span className="block font-label-sm uppercase mb-1">Stipend</span><span className="text-on-primary font-medium">{internship.stipend}</span></div>
-          <div><span className="block font-label-sm uppercase mb-1">Duration</span><span className="text-on-primary font-medium">{internship.duration}</span></div>
-          <div><span className="block font-label-sm uppercase mb-1">Deadline</span><span className="text-on-primary font-medium">{internship.deadline}</span></div>
+          {internship.stipend && (
+            <div><span className="block font-label-sm uppercase mb-1">Stipend</span><span className="text-on-primary font-medium">{internship.stipend}</span></div>
+          )}
+          {internship.duration && (
+            <div><span className="block font-label-sm uppercase mb-1">Duration</span><span className="text-on-primary font-medium">{internship.duration}</span></div>
+          )}
+          {internship.deadline && (
+            <div><span className="block font-label-sm uppercase mb-1">Deadline</span><span className="text-on-primary font-medium">{internship.deadline}</span></div>
+          )}
         </div>
-      </Card>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
         <div className="lg:col-span-2 flex flex-col gap-space-lg">
           <Card title="About the Role">
             <p className="font-body-md text-text-secondary mt-4 whitespace-pre-wrap">{internship.description}</p>
 
-            {internship.required_skills.length > 0 && (
-              <>
-                <h4 className="font-title-md text-text-primary mt-6 mb-3">Required Skills</h4>
-                <div className="flex flex-wrap gap-2">
-                  {internship.required_skills.map((skill) => (
-                    <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-label-md text-label-md">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </>
+            {recommendationContext ? (
+              <div className="mt-6 flex flex-col gap-6">
+                {recommendationContext.why_recommended && (
+                  <div>
+                    <h4 className="font-title-md text-text-primary mb-2">Why Recommended</h4>
+                    <p className="font-body-md text-text-secondary">{recommendationContext.why_recommended}</p>
+                  </div>
+                )}
+                
+                {recommendationContext.matching_skills?.length > 0 && (
+                  <div>
+                    <h4 className="font-title-md text-text-primary mb-3">Matching Skills</h4>
+                    <div className="flex flex-wrap gap-x-2 gap-y-3">
+                      {recommendationContext.matching_skills.map((skill, idx) => {
+                        const sources = recommendationContext.skill_evidence?.[skill.toLowerCase()];
+                        let sourceLabel = null;
+                        if (sources && sources.length > 0) {
+                          sourceLabel = sources
+                            .map(s => s === 'profile' ? 'Profile' : s === 'project' ? 'Project' : s)
+                            .join(' + ');
+                        }
+                        
+                        return (
+                          <div key={idx} className="flex flex-col items-start gap-1">
+                            <span className="px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-label-md text-label-md">{skill}</span>
+                            {sourceLabel && (
+                              <span className="font-label-sm text-[10px] text-text-tertiary px-1 leading-none uppercase tracking-wider">
+                                {sourceLabel}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {recommendationContext.missing_skills?.length > 0 && (
+                  <div>
+                    <h4 className="font-title-md text-text-primary mb-3">Skills to Develop</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {recommendationContext.missing_skills.map((skill) => (
+                        <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-amber-light text-semantic-amber-dark font-label-md text-label-md">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              internship.required_skills.length > 0 && (
+                <>
+                  <h4 className="font-title-md text-text-primary mt-6 mb-3">Required Skills</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {internship.required_skills.map((skill) => (
+                      <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-label-md text-label-md">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )
             )}
           </Card>
         </div>
