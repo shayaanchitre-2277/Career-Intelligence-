@@ -40,7 +40,13 @@ def calculate_skill_gaps(student_id: int, db: Session) -> dict:
         return None
 
     # 2. Get current student skills
-    current_skills = [s.skill_name.strip() for s in student.skills]
+    current_skills = [s.skill_name.strip() for s in student.skills if s.skill_name]
+    
+    # Add project technologies as existing skills
+    for p in student.projects:
+        for tech in p.get_tech_stack_list():
+            if tech and tech.strip():
+                current_skills.append(tech.strip())
 
     # 3. Get recommendations using existing engine
     internships = db.query(models.Internship).all()
