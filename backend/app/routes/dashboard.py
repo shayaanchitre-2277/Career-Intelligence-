@@ -12,40 +12,8 @@ from app.services.roadmap_service import generate_career_roadmap
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
 # ---------------------------------------------------------------------------
-# Hardcoded mock values that represent a realistic student profile.
-# These will later be calculated dynamically from real data.
+# Dashboard Route
 # ---------------------------------------------------------------------------
-MOCK_SKILL_STRENGTHS = [
-    {"skill": "Python", "proficiency": 90, "level": "Advanced"},
-    {"skill": "SQL", "proficiency": 82, "level": "Proficient"},
-    {"skill": "Machine Learning", "proficiency": 74, "level": "Intermediate"},
-    {"skill": "Scikit-learn", "proficiency": 72, "level": "Intermediate"},
-    {"skill": "FastAPI", "proficiency": 68, "level": "Intermediate"},
-    {"skill": "PostgreSQL", "proficiency": 65, "level": "Intermediate"},
-]
-
-MOCK_SKILL_GAPS = [
-    {
-        "skill": "Docker",
-        "priority": "High",
-        "reason": "Required by 4 recommended internships",
-        "badge": "Missing from Resume"
-    },
-    {
-        "skill": "AWS (S3 / SageMaker / EC2)",
-        "priority": "High",
-        "reason": "Required by 3 recommended internships",
-        "badge": "Critical Cloud Gap"
-    },
-    {
-        "skill": "Redis",
-        "priority": "Medium",
-        "reason": "Preferred by 2 recommended internships",
-        "badge": "Desirable"
-    },
-]
-
-
 
 
 def calculate_career_readiness_score(student: models.Student, current_skills: list, skill_gaps: list) -> dict:
@@ -89,10 +57,7 @@ def calculate_career_readiness_score(student: models.Student, current_skills: li
 def get_dashboard(student_id: int, db: Session = Depends(get_db)):
     """
     Return structured dashboard data for a given student.
-
-    This endpoint is the primary data source for the React Dashboard page.
-    Current values are a mix of database fields and mock data.
-    ML-powered recommendations will be added in a later task.
+    Integrates real recommendations, skill gaps, career readiness, github, and roadmap data.
     """
     student = db.query(models.Student).filter(models.Student.id == student_id).first()
     if student is None:
