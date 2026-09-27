@@ -3,15 +3,21 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app import models, schemas
 from app.services.github_service import fetch_github_intelligence
+from app.routes.auth import get_current_student
 
 router = APIRouter(prefix="/api/github", tags=["GitHub Intelligence"])
 
 @router.get("/{student_id}")
-def get_github_intelligence(student_id: int, db: Session = Depends(get_db)):
+def get_github_intelligence(
+    student_id: int, 
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
+):
     """Fetch GitHub intelligence for a student."""
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found")
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+        
+    student = current_student
         
     if not student.github_username:
         return {"configured": False}
@@ -33,12 +39,14 @@ def get_github_intelligence(student_id: int, db: Session = Depends(get_db)):
 def update_github_username(
     student_id: int, 
     github_in: schemas.GitHubUsernameUpdate, 
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
 ):
     """Update a student's GitHub username."""
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found")
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+        
+    student = current_student
         
     # Simply set the username and commit
     student.github_username = github_in.github_username.strip()
@@ -52,12 +60,14 @@ def update_github_username(
 def add_github_skills_to_profile(
     student_id: int,
     skills_in: schemas.StudentSkillsUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
 ):
     """Add detected GitHub technologies to the student's profile skills."""
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found")
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    student = current_student
 
     existing_skills = {s.skill_name.lower(): s.skill_name for s in student.skills}
     added_skills = []

@@ -4,15 +4,19 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app import models, schemas
+from app.routes.auth import get_current_student
 
 router = APIRouter(tags=["Projects"])
 
 @router.get("/api/students/{student_id}/projects", response_model=List[schemas.ProjectResponse])
-def get_student_projects(student_id: int, db: Session = Depends(get_db)):
+def get_student_projects(
+    student_id: int, 
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
+):
     """Get all projects for a specific student."""
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found")
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
         
     projects = db.query(models.Project).filter(models.Project.student_id == student_id).all()
     
@@ -33,11 +37,15 @@ def get_student_projects(student_id: int, db: Session = Depends(get_db)):
     return response_projects
 
 @router.post("/api/students/{student_id}/projects", response_model=schemas.ProjectResponse)
-def create_project(student_id: int, project: schemas.ProjectCreate, db: Session = Depends(get_db)):
+def create_project(
+    student_id: int, 
+    project: schemas.ProjectCreate, 
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
+):
     """Create a new project for a student."""
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found")
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
         
     tech_stack_json = json.dumps(project.tech_stack)
     
@@ -66,11 +74,19 @@ def create_project(student_id: int, project: schemas.ProjectCreate, db: Session 
     return schemas.ProjectResponse(**resp_dict)
 
 @router.put("/api/projects/{project_id}", response_model=schemas.ProjectResponse)
-def update_project(project_id: int, project: schemas.ProjectUpdate, db: Session = Depends(get_db)):
+def update_project(
+    project_id: int, 
+    project: schemas.ProjectUpdate, 
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
+):
     """Update an existing project."""
     db_project = db.query(models.Project).filter(models.Project.id == project_id).first()
     if not db_project:
         raise HTTPException(status_code=404, detail="Project not found")
+        
+    if db_project.student_id != current_student.id:
+        raise HTTPException(status_code=403, detail="Not authorized to modify this project")
         
     update_data = project.dict(exclude_unset=True)
     if "title" in update_data:
@@ -99,11 +115,18 @@ def update_project(project_id: int, project: schemas.ProjectUpdate, db: Session 
     return schemas.ProjectResponse(**resp_dict)
 
 @router.delete("/api/projects/{project_id}")
-def delete_project(project_id: int, db: Session = Depends(get_db)):
+def delete_project(
+    project_id: int, 
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
+):
     """Delete a project."""
     db_project = db.query(models.Project).filter(models.Project.id == project_id).first()
     if not db_project:
         raise HTTPException(status_code=404, detail="Project not found")
+        
+    if db_project.student_id != current_student.id:
+        raise HTTPException(status_code=403, detail="Not authorized to delete this project")
         
     db.delete(db_project)
     db.commit()

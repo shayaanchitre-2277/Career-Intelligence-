@@ -140,10 +140,6 @@ export async function getStudent(studentId) {
   return get(`/api/students/${studentId}`);
 }
 
-export async function createStudent(studentData) {
-  return post("/api/students/", studentData);
-}
-
 export async function updateStudent(studentId, studentData) {
   return put(`/api/students/${studentId}`, studentData);
 }

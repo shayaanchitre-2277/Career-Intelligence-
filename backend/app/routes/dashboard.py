@@ -8,6 +8,7 @@ from app.services.recommendation_service import calculate_recommendations
 from app.services.skill_gap_service import calculate_skill_gaps
 from app.services.github_service import fetch_github_intelligence
 from app.services.roadmap_service import generate_career_roadmap
+from app.routes.auth import get_current_student
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
@@ -54,17 +55,19 @@ def calculate_career_readiness_score(student: models.Student, current_skills: li
     }
 
 @router.get("/{student_id}")
-def get_dashboard(student_id: int, db: Session = Depends(get_db)):
+def get_dashboard(
+    student_id: int, 
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
+):
     """
     Return structured dashboard data for a given student.
     Integrates real recommendations, skill gaps, career readiness, github, and roadmap data.
     """
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if student is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Student with id={student_id} not found"
-        )
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+        
+    student = current_student
 
     internships = db.query(models.Internship).all()
     total_internships = len(internships)

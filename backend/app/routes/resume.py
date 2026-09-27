@@ -1,14 +1,23 @@
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 from app.database import get_db
+from app import models
 from app.services.resume_service import extract_resume_text, detect_skills, merge_skills_to_student
+from app.routes.auth import get_current_student
 
 router = APIRouter(prefix="/api/resume", tags=["Resume Analysis"])
 
 
 @router.post("/analyze/{student_id}")
-async def analyze_resume(student_id: int, file: UploadFile = File(...)):
+async def analyze_resume(
+    student_id: int, 
+    file: UploadFile = File(...),
+    current_student: models.Student = Depends(get_current_student)
+):
     """Extract text and detect skills from a PDF resume without saving to DB."""
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+        
     if not file.filename.lower().endswith('.pdf'):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -42,9 +51,13 @@ async def analyze_resume(student_id: int, file: UploadFile = File(...)):
 async def analyze_and_update_resume(
     student_id: int, 
     file: UploadFile = File(...), 
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: models.Student = Depends(get_current_student)
 ):
     """Extract text, detect skills, and merge them with the student's existing skills."""
+    if current_student.id != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+        
     if not file.filename.lower().endswith('.pdf'):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
