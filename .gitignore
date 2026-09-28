@@ -9,6 +9,7 @@ __pycache__/
 venv/
 env/
 .env
+.env*
 
 # DB
 *.db
@@ -16,3 +17,14 @@ env/
 
 # OS
 .DS_Store
+# Temporary test / experiment scripts
+backend/dump_recs.py
+backend/experiment_tfidf.py
+backend/test_api.py
+backend/test_direct.py
+backend/test_direct2.py
+backend/test_evidence.py
+backend/test_partial_update.py
+backend/test_projects_crud.py
+backend/test_recs_before.py
+backend/test_recs_direct.py
