@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker
 
 # SQLite database file will be created in the backend/ directory
 SQLALCHEMY_DATABASE_URL = "sqlite:///./career_intelligence.db"
-
+#.\venv\Scripts\python.exe -m uvicorn app.main:app --reload
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,
     connect_args={"check_same_thread": False}  # Required for SQLite with FastAPI
