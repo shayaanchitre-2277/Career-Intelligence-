@@ -24,6 +24,7 @@ class Student(Base):
     skills = relationship("StudentSkill", back_populates="student", cascade="all, delete-orphan")
     projects = relationship("Project", back_populates="student", cascade="all, delete-orphan")
     saved_internships = relationship("SavedInternship", back_populates="student", cascade="all, delete-orphan")
+    applications = relationship("InternshipApplication", back_populates="student", cascade="all, delete-orphan")
 
 
 class StudentSkill(Base):
@@ -78,6 +79,7 @@ class Internship(Base):
     required_skills = Column(Text, nullable=True)
 
     saved_internships = relationship("SavedInternship", back_populates="internship", cascade="all, delete-orphan")
+    applications = relationship("InternshipApplication", back_populates="internship", cascade="all, delete-orphan")
 
     def get_skills_list(self) -> list[str]:
         """Return required_skills as a Python list."""
@@ -98,3 +100,25 @@ class SavedInternship(Base):
     __table_args__ = (UniqueConstraint('student_id', 'internship_id', name='uq_saved_internship_student'),)
     student = relationship("Student", back_populates="saved_internships")
     internship = relationship("Internship", back_populates="saved_internships")
+
+
+class InternshipApplication(Base):
+    __tablename__ = "internship_applications"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(Integer, ForeignKey("students.id", ondelete="CASCADE"), nullable=False, index=True)
+    internship_id = Column(Integer, ForeignKey("internships.id", ondelete="CASCADE"), nullable=False, index=True)
+    
+    status = Column(String(50), default="Saved")
+    applied_at = Column(DateTime, nullable=True)
+    interview_date = Column(String(50), nullable=True)
+    interview_time = Column(String(50), nullable=True)
+    notes = Column(Text, nullable=True)
+    
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    __table_args__ = (UniqueConstraint('student_id', 'internship_id', name='uq_internship_application_student'),)
+    
+    student = relationship("Student", back_populates="applications")
+    internship = relationship("Internship", back_populates="applications")

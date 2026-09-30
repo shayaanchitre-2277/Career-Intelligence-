@@ -319,3 +319,37 @@ export async function unsaveInternship(internshipId) {
   }
   return true;
 }
+// ---------------------------------------------------------------------------
+// Applications API
+// ---------------------------------------------------------------------------
+
+export async function getApplications() {
+  return get("/api/applications/");
+}
+
+
+export async function createApplication(internshipId) {
+  return post(`/api/applications/${internshipId}`, {});
+}
+
+export async function getApplication(internshipId) {
+  return get(`/api/applications/${internshipId}`);
+}
+
+export async function updateApplication(internshipId, applicationData) {
+  return put(`/api/applications/${internshipId}`, applicationData);
+}
+
+export async function deleteApplication(internshipId) {
+  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
+  const response = await fetch(`${API_BASE_URL}/api/applications/${internshipId}`, {
+    method: "DELETE",
+    headers: {
+      ...(token && { "Authorization": `Bearer ${token}` })
+    }
+  });
+  if (!response.ok) {
+    throw new Error('Failed to delete application');
+  }
+  return true;
+}

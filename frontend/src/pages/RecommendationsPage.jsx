@@ -10,6 +10,8 @@ const RecommendationsPage = () => {
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [savedIds, setSavedIds] = useState(new Set());
+  const [isProcessingSave, setIsProcessingSave] = useState(new Set());
 
 
   useEffect(() => {

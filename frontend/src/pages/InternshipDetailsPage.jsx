@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { getInternshipById, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
+import { getInternshipById, getSavedInternships, saveInternship, unsaveInternship, getApplication, createApplication } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
@@ -16,6 +16,8 @@ const InternshipDetailsPage = () => {
   const [error, setError] = useState(null);
   const [isSaved, setIsSaved] = useState(false);
   const [isProcessingSave, setIsProcessingSave] = useState(false);
+  const [isTracked, setIsTracked] = useState(false);
+  const [isProcessingTrack, setIsProcessingTrack] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,9 +26,10 @@ const InternshipDetailsPage = () => {
       try {
         setLoading(true);
         setError(null);
-        const [data, savedData] = await Promise.all([
+        const [data, savedData, applicationData] = await Promise.all([
           getInternshipById(id),
-          getSavedInternships().catch(() => [])
+          getSavedInternships().catch(() => []),
+          getApplication(id).catch(() => null)
         ]);
         if (!cancelled) {
           setInternship({
@@ -44,6 +47,7 @@ const InternshipDetailsPage = () => {
           });
           const isInternshipSaved = savedData.some(s => String(s.internship_id) === String(id));
           setIsSaved(isInternshipSaved);
+          setIsTracked(!!applicationData);
         }
       } catch (err) {
         if (!cancelled) {
@@ -73,6 +77,19 @@ const InternshipDetailsPage = () => {
       console.error("Failed to toggle save:", err);
     } finally {
       setIsProcessingSave(false);
+    }
+  };
+
+  const handleTrackApplication = async () => {
+    if (isProcessingTrack || !internship || isTracked) return;
+    setIsProcessingTrack(true);
+    try {
+      await createApplication(internship.id);
+      setIsTracked(true);
+    } catch (err) {
+      console.error("Failed to track application:", err);
+    } finally {
+      setIsProcessingTrack(false);
     }
   };
 
@@ -145,6 +162,9 @@ const InternshipDetailsPage = () => {
                 {isSaved ? 'bookmark' : 'bookmark_border'}
               </span>
             </button>
+            <Button variant={isTracked ? "ghost" : "secondary"} onClick={handleTrackApplication} disabled={isProcessingTrack || isTracked}>
+              {isTracked ? 'Application Tracked' : (isProcessingTrack ? 'Tracking...' : 'Track Application')}
+            </Button>
             <Button variant="secondary">Apply Now</Button>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getSavedInternships, unsaveInternship } from '../services/api';
+import { getSavedInternships, unsaveInternship, getApplications, createApplication } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import Chip from '../components/common/Chip';
@@ -11,6 +11,8 @@ const SavedInternshipsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isProcessingSave, setIsProcessingSave] = useState(new Set());
+  const [trackedItems, setTrackedItems] = useState(new Set());
+  const [isProcessingTrack, setIsProcessingTrack] = useState(new Set());
 
   useEffect(() => {
     let cancelled = false;
@@ -19,9 +21,13 @@ const SavedInternshipsPage = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await getSavedInternships();
+        const [data, appsData] = await Promise.all([
+          getSavedInternships(),
+          getApplications().catch(() => [])
+        ]);
         if (!cancelled) {
           setSavedItems(data || []);
+          setTrackedItems(new Set(appsData.map(app => app.internship.id)));
         }
       } catch (err) {
         if (!cancelled) {
@@ -53,6 +59,34 @@ const SavedInternshipsPage = () => {
       console.error("Failed to unsave internship:", err);
     } finally {
       setIsProcessingSave(prev => {
+        const next = new Set(prev);
+        next.delete(internshipId);
+        return next;
+      });
+    }
+  };
+
+  const handleTrack = async (e, internshipId) => {
+    e.stopPropagation();
+    if (isProcessingTrack.has(internshipId) || trackedItems.has(internshipId)) return;
+    
+    setIsProcessingTrack(prev => {
+      const next = new Set(prev);
+      next.add(internshipId);
+      return next;
+    });
+
+    try {
+      await createApplication(internshipId);
+      setTrackedItems(prev => {
+        const next = new Set(prev);
+        next.add(internshipId);
+        return next;
+      });
+    } catch (err) {
+      console.error("Failed to track application:", err);
+    } finally {
+      setIsProcessingTrack(prev => {
         const next = new Set(prev);
         next.delete(internshipId);
         return next;
@@ -158,6 +192,16 @@ const SavedInternshipsPage = () => {
                     {internship.required_skills.map(s => <Chip key={s}>{s}</Chip>)}
                   </div>
                 )}
+                
+                <div className="mt-4 pt-4 border-t border-border-subtle flex justify-end">
+                  <Button 
+                    variant={trackedItems.has(internship.id) ? "ghost" : "secondary"} 
+                    onClick={(e) => handleTrack(e, internship.id)} 
+                    disabled={isProcessingTrack.has(internship.id) || trackedItems.has(internship.id)}
+                  >
+                    {trackedItems.has(internship.id) ? 'Application Tracked' : (isProcessingTrack.has(internship.id) ? 'Tracking...' : 'Track Application')}
+                  </Button>
+                </div>
               </Card>
             );
           })}
