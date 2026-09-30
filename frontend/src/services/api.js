@@ -272,3 +272,50 @@ export async function healthCheck() {
 }
 
 export { API_BASE_URL };
+// ---------------------------------------------------------------------------
+// Saved Internships API
+// ---------------------------------------------------------------------------
+
+export async function getSavedInternships() {
+  const token = localStorage.getItem('token');
+  const response = await fetch(`${API_BASE_URL}/api/saved-internships/`, {
+    headers: {
+      ...(token && { "Authorization": `Bearer ${token}` })
+    }
+  });
+  if (!response.ok) {
+    throw new Error('Failed to fetch saved internships');
+  }
+  return response.json();
+}
+
+export async function saveInternship(internshipId) {
+  const token = localStorage.getItem('token');
+  const response = await fetch(`${API_BASE_URL}/api/saved-internships/${internshipId}`, {
+    method: "POST",
+    headers: {
+      ...(token && { "Authorization": `Bearer ${token}` })
+    }
+  });
+  if (!response.ok) {
+    if (response.status === 409) {
+      return; // Already saved
+    }
+    throw new Error('Failed to save internship');
+  }
+  return response.json();
+}
+
+export async function unsaveInternship(internshipId) {
+  const token = localStorage.getItem('token');
+  const response = await fetch(`${API_BASE_URL}/api/saved-internships/${internshipId}`, {
+    method: "DELETE",
+    headers: {
+      ...(token && { "Authorization": `Bearer ${token}` })
+    }
+  });
+  if (!response.ok) {
+    throw new Error('Failed to unsave internship');
+  }
+  return true;
+}

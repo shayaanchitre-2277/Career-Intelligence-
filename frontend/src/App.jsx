@@ -16,6 +16,7 @@ import GitHubIntelligencePage from './pages/GitHubIntelligencePage';
 import InternshipDiscoveryPage from './pages/InternshipDiscoveryPage';
 import InternshipDetailsPage from './pages/InternshipDetailsPage';
 import RecommendationsPage from './pages/RecommendationsPage';
+import SavedInternshipsPage from './pages/SavedInternshipsPage';
 import SkillGapAnalysisPage from './pages/SkillGapAnalysisPage';
 import CareerRoadmapPage from './pages/CareerRoadmapPage';
 import AccountSettingsPage from './pages/AccountSettingsPage';
@@ -43,6 +44,7 @@ function App() {
         <Route path="/github" element={<GitHubIntelligencePage />} />
         <Route path="/internships" element={<InternshipDiscoveryPage />} />
         <Route path="/internships/:id" element={<InternshipDetailsPage />} />
+        <Route path="/saved-internships" element={<SavedInternshipsPage />} />
         <Route path="/recommendations" element={<RecommendationsPage />} />
         <Route path="/skill-gaps" element={<SkillGapAnalysisPage />} />
         <Route path="/career-roadmap" element={<CareerRoadmapPage />} />

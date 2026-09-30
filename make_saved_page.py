@@ -1,0 +1,178 @@
+import base64
+
+content = '''import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getSavedInternships, unsaveInternship } from '../services/api';
+import Card from '../components/common/Card';
+import Button from '../components/common/Button';
+import Chip from '../components/common/Chip';
+
+const SavedInternshipsPage = () => {
+  const navigate = useNavigate();
+  const [savedItems, setSavedItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isProcessingSave, setIsProcessingSave] = useState(new Set());
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function fetchSaved() {
+      try {
+        setLoading(true);
+        setError(null);
+        const data = await getSavedInternships();
+        if (!cancelled) {
+          setSavedItems(data || []);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError('Failed to load saved internships. Please try again.');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    fetchSaved();
+    return () => { cancelled = true; };
+  }, []);
+
+  const handleUnsave = async (e, internshipId) => {
+    e.stopPropagation();
+    if (isProcessingSave.has(internshipId)) return;
+    
+    setIsProcessingSave(prev => {
+      const next = new Set(prev);
+      next.add(internshipId);
+      return next;
+    });
+
+    try {
+      await unsaveInternship(internshipId);
+      setSavedItems(prev => prev.filter(item => item.internship.id !== internshipId));
+    } catch (err) {
+      console.error("Failed to unsave internship:", err);
+    } finally {
+      setIsProcessingSave(prev => {
+        const next = new Set(prev);
+        next.delete(internshipId);
+        return next;
+      });
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-space-lg">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-headline-lg text-text-primary">Saved Internships</h1>
+          <p className="font-body-md text-text-secondary">Your saved internship opportunities.</p>
+        </div>
+        <div className="flex flex-col items-center justify-center p-16 gap-4">
+          <span className="material-symbols-outlined text-[32px] text-text-tertiary animate-spin">progress_activity</span>
+          <span className="font-body-md text-text-secondary">Loading saved internships...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col gap-space-lg">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-headline-lg text-text-primary">Saved Internships</h1>
+          <p className="font-body-md text-text-secondary">Your saved internship opportunities.</p>
+        </div>
+        <Card className="flex flex-col items-center justify-center py-12 gap-space-md text-center">
+          <span className="material-symbols-outlined text-[32px] text-semantic-red">cloud_off</span>
+          <p className="font-body-md text-text-secondary max-w-md">{error}</p>
+          <Button variant="secondary" onClick={() => window.location.reload()}>
+            Retry
+          </Button>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-space-lg">
+      <div className="flex flex-col gap-2">
+        <h1 className="font-headline-lg text-text-primary">Saved Internships</h1>
+        <p className="font-body-md text-text-secondary">Your saved internship opportunities.</p>
+      </div>
+
+      {savedItems.length === 0 ? (
+        <Card className="flex flex-col items-center justify-center py-16 gap-space-md text-center">
+          <span className="material-symbols-outlined text-[48px] text-text-tertiary">bookmark_border</span>
+          <div className="flex flex-col gap-1 mb-2">
+            <h3 className="font-title-lg text-text-primary">No saved internships yet</h3>
+            <p className="font-body-md text-text-secondary">Save internships you're interested in and they'll appear here.</p>
+          </div>
+          <Button variant="primary" onClick={() => navigate('/internships')}>
+            Browse Internships
+          </Button>
+        </Card>
+      ) : (
+        <div className="flex flex-col gap-space-md">
+          {savedItems.map(item => {
+            const internship = item.internship;
+            // The stipend format logic
+            let formattedStipend = 'Stipend not listed';
+            if (internship.stipend) {
+              formattedStipend = \u20B9/mo;
+            } else if (typeof internship.stipend === 'string') {
+              formattedStipend = internship.stipend;
+            }
+
+            return (
+              <Card key={item.id} className="hover:border-border-strong cursor-pointer transition-colors" onClick={() => navigate(/internships/)}>
+                <div className="flex justify-between items-start">
+                  <div className="flex items-center gap-space-md mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-title-md text-primary-container flex-shrink-0">
+                      {internship.company ? internship.company.charAt(0) : ''}
+                    </div>
+                    <div>
+                      <h3 className="font-title-md text-text-primary">{internship.title}</h3>
+                      <p className="font-body-sm text-text-secondary">{internship.company} &bull; {internship.location || 'Remote'}</p>
+                    </div>
+                  </div>
+                  <button 
+                    className={p-2 rounded-full transition-colors text-primary hover:bg-surface-container}
+                    onClick={(e) => handleUnsave(e, internship.id)}
+                    disabled={isProcessingSave.has(internship.id)}
+                    title="Unsave Internship"
+                  >
+                    <span className="material-symbols-outlined text-[24px]">bookmark</span>
+                  </button>
+                </div>
+                
+                <div className="flex flex-wrap gap-x-6 gap-y-2 mb-4 font-body-sm text-text-secondary">
+                  <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span> {formattedStipend}</span>
+                  <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">schedule</span> {internship.duration || 'Duration not specified'}</span>
+                  {internship.deadline && (
+                    <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">timer</span> {internship.deadline}</span>
+                  )}
+                </div>
+
+                {internship.required_skills && internship.required_skills.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-3 border-t border-border-subtle">
+                    {internship.required_skills.map(s => <Chip key={s}>{s}</Chip>)}
+                  </div>
+                )}
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default SavedInternshipsPage;
+'''
+
+import os
+path = 'frontend/src/pages/SavedInternshipsPage.jsx'
+with open(path, 'w', encoding='utf-8') as f:
+    f.write(content)

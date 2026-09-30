@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { getInternshipById } from '../services/api';
+import { getInternshipById, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
@@ -14,6 +14,8 @@ const InternshipDetailsPage = () => {
   const [internship, setInternship] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isSaved, setIsSaved] = useState(false);
+  const [isProcessingSave, setIsProcessingSave] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -22,7 +24,10 @@ const InternshipDetailsPage = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await getInternshipById(id);
+        const [data, savedData] = await Promise.all([
+          getInternshipById(id),
+          getSavedInternships().catch(() => [])
+        ]);
         if (!cancelled) {
           setInternship({
             id: data.id,
@@ -37,6 +42,8 @@ const InternshipDetailsPage = () => {
             description: data.description || '',
             required_skills: data.required_skills || [],
           });
+          const isInternshipSaved = savedData.some(s => String(s.internship_id) === String(id));
+          setIsSaved(isInternshipSaved);
         }
       } catch (err) {
         if (!cancelled) {
@@ -50,6 +57,24 @@ const InternshipDetailsPage = () => {
     fetchInternship();
     return () => { cancelled = true; };
   }, [id]);
+
+  const toggleSave = async () => {
+    if (isProcessingSave || !internship) return;
+    setIsProcessingSave(true);
+    try {
+      if (isSaved) {
+        await unsaveInternship(internship.id);
+        setIsSaved(false);
+      } else {
+        await saveInternship(internship.id);
+        setIsSaved(true);
+      }
+    } catch (err) {
+      console.error("Failed to toggle save:", err);
+    } finally {
+      setIsProcessingSave(false);
+    }
+  };
 
   // ---- Loading ----
   if (loading) {
@@ -109,7 +134,19 @@ const InternshipDetailsPage = () => {
               <p className="font-body-lg text-on-primary-container mt-1">{internship.company} • {internship.location}</p>
             </div>
           </div>
-          <Button variant="secondary">Apply Now</Button>
+          <div className="flex items-center gap-2">
+            <button 
+              className={`p-2 rounded-full hover:bg-primary-container hover:text-on-primary-container transition-colors ${isSaved ? 'text-surface' : 'text-on-primary'}`}
+              onClick={toggleSave}
+              disabled={isProcessingSave}
+              title={isSaved ? "Unsave Internship" : "Save Internship"}
+            >
+              <span className="material-symbols-outlined text-[28px]">
+                {isSaved ? 'bookmark' : 'bookmark_border'}
+              </span>
+            </button>
+            <Button variant="secondary">Apply Now</Button>
+          </div>
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-4 mt-8 pt-4 border-t border-primary-container text-on-primary-container font-body-sm">
           {internship.stipend && (

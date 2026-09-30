@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
-from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume, github, projects, auth
+from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume, github, projects, auth, saved_internships
 
 # ---------------------------------------------------------------------------
 # Create all database tables (runs once at startup if tables don't exist)
@@ -58,6 +58,7 @@ app.include_router(career_roadmap.router)
 app.include_router(resume.router)
 app.include_router(github.router)
 app.include_router(projects.router)
+app.include_router(saved_internships.router)
 
 
 
@@ -83,3 +84,4 @@ def root():
         "docs": "/docs",
         "health": "/api/health"
     }
+

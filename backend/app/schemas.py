@@ -108,3 +108,19 @@ class ProjectResponse(ProjectBase):
 
     class Config:
         from_attributes = True
+
+# ---------------------------------------------------------------------------
+# Saved Internship schemas
+# ---------------------------------------------------------------------------
+from datetime import datetime
+
+class SavedInternshipBase(BaseModel):
+    internship_id: int
+
+class SavedInternship(SavedInternshipBase):
+    id: int
+    created_at: datetime
+    internship: Internship
+
+    class Config:
+        from_attributes = True

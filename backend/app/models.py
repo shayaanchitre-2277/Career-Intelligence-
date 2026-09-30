@@ -1,5 +1,6 @@
 import json
-from sqlalchemy import Column, Integer, String, Text, Float, ForeignKey
+from datetime import datetime
+from sqlalchemy import Column, Integer, String, Text, Float, ForeignKey, DateTime, UniqueConstraint
 from sqlalchemy.orm import relationship
 from app.database import Base
 
@@ -22,6 +23,7 @@ class Student(Base):
     
     skills = relationship("StudentSkill", back_populates="student", cascade="all, delete-orphan")
     projects = relationship("Project", back_populates="student", cascade="all, delete-orphan")
+    saved_internships = relationship("SavedInternship", back_populates="student", cascade="all, delete-orphan")
 
 
 class StudentSkill(Base):
@@ -75,6 +77,8 @@ class Internship(Base):
     # Stored as a JSON string for simplicity; parsed on read
     required_skills = Column(Text, nullable=True)
 
+    saved_internships = relationship("SavedInternship", back_populates="internship", cascade="all, delete-orphan")
+
     def get_skills_list(self) -> list[str]:
         """Return required_skills as a Python list."""
         if not self.required_skills:
@@ -83,3 +87,14 @@ class Internship(Base):
             return json.loads(self.required_skills)
         except (json.JSONDecodeError, TypeError):
             return []
+
+
+class SavedInternship(Base):
+    __tablename__ = "saved_internships"
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(Integer, ForeignKey("students.id", ondelete="CASCADE"), nullable=False, index=True)
+    internship_id = Column(Integer, ForeignKey("internships.id", ondelete="CASCADE"), nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    __table_args__ = (UniqueConstraint('student_id', 'internship_id', name='uq_saved_internship_student'),)
+    student = relationship("Student", back_populates="saved_internships")
+    internship = relationship("Internship", back_populates="saved_internships")

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getStudent, getRecommendations } from '../services/api';
+import { getStudent, getRecommendations, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 const RecommendationsPage = () => {
@@ -11,19 +11,22 @@ const RecommendationsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+
   useEffect(() => {
     let cancelled = false;
 
     async function loadData() {
       try {
         setLoading(true);
-        const [studentData, recData] = await Promise.all([
+        const [studentData, recData, savedData] = await Promise.all([
           getStudent(user.student_id),
-          getRecommendations(user.student_id)
+          getRecommendations(user.student_id),
+          getSavedInternships().catch(() => [])
         ]);
         if (!cancelled) {
           setStudent(studentData);
           setRecommendations(recData.recommendations || []);
+          setSavedIds(new Set(savedData.map(s => s.internship_id)));
         }
       } catch (err) {
         if (!cancelled) {
@@ -37,6 +40,44 @@ const RecommendationsPage = () => {
     loadData();
     return () => { cancelled = true; };
   }, []);
+
+  const toggleSave = async (e, id) => {
+    e.stopPropagation();
+    if (isProcessingSave.has(id)) return;
+    
+    setIsProcessingSave(prev => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+
+    const isSaved = savedIds.has(id);
+    try {
+      if (isSaved) {
+        await unsaveInternship(id);
+        setSavedIds(prev => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+      } else {
+        await saveInternship(id);
+        setSavedIds(prev => {
+          const next = new Set(prev);
+          next.add(id);
+          return next;
+        });
+      }
+    } catch (err) {
+      console.error("Failed to toggle save:", err);
+    } finally {
+      setIsProcessingSave(prev => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }
+  };
 
   if (loading) {
     return (
@@ -311,8 +352,15 @@ const RecommendationsPage = () => {
                     </span>
                     <span className="font-label-sm text-label-sm text-text-tertiary mt-0.5">Calculated Profile Score</span>
                   </div>
-                  <button className="p-2 rounded-lg text-text-tertiary hover:text-text-primary transition-colors" title="Bookmark Opportunity">
-                    <span className="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <button 
+                    className={`p-2 rounded-lg transition-colors ${savedIds.has(rec.internship_id) ? 'text-primary' : 'text-text-tertiary hover:text-text-primary'}`}
+                    title={savedIds.has(rec.internship_id) ? "Unsave Internship" : "Save Internship"}
+                    onClick={(e) => toggleSave(e, rec.internship_id)}
+                    disabled={isProcessingSave.has(rec.internship_id)}
+                  >
+                    <span className="material-symbols-outlined text-[20px]">
+                      {savedIds.has(rec.internship_id) ? 'bookmark' : 'bookmark_border'}
+                    </span>
                   </button>
                 </div>
               </div>

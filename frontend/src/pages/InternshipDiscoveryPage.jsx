@@ -1,73 +1,114 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getInternships } from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
-import Badge from '../components/common/Badge';
-import Chip from '../components/common/Chip';
+import { getInternships, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
 
-/**
- * Map a backend internship object into the shape the card UI expects.
- */
-function normalizeInternship(apiItem) {
-  return {
-    id: apiItem.id,
-    company: apiItem.company,
-    role: apiItem.title,
-    location: [apiItem.location, apiItem.work_mode].filter(Boolean).join(', '),
-    rawLocation: apiItem.location || '',
-    rawWorkMode: apiItem.work_mode || '',
-    rawStipend: apiItem.stipend || 0,
-    stipend: apiItem.stipend
-      ? `\u20B9${apiItem.stipend.toLocaleString('en-IN')}/mo`
-      : 'Stipend not listed',
-    duration: apiItem.duration || 'Duration not specified',
-    deadline: apiItem.deadline,
-    description: apiItem.description || '',
-    work_mode: apiItem.work_mode || '',
-    required_skills: apiItem.required_skills || [],
-  };
-}
+const Chip = ({ children, onClose }) => (
+  <span className="inline-flex items-center gap-1 px-3 py-1 bg-surface text-text-primary rounded-full font-body-sm whitespace-nowrap border border-border-subtle">
+    {children}
+    {onClose && (
+      <button onClick={onClose} className="hover:text-semantic-red flex items-center justify-center">
+        <span className="material-symbols-outlined text-[16px]">close</span>
+      </button>
+    )}
+  </span>
+);
 
 const InternshipDiscoveryPage = () => {
   const navigate = useNavigate();
-
-  // ---- API state ----
   const [internships, setInternships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // ---- Filter state ----
   const [searchTerm, setSearchTerm] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
+  
+  // Saved Internships state
+  const [savedIds, setSavedIds] = useState(new Set());
+  const [isProcessingSave, setIsProcessingSave] = useState(new Set());
+
+  // Filter states
   const [filterLocation, setFilterLocation] = useState('');
   const [filterWorkMode, setFilterWorkMode] = useState('All');
   const [filterMinStipend, setFilterMinStipend] = useState(0);
+  const [showFilters, setShowFilters] = useState(false);
 
-  // ---- Fetch internships from FastAPI on mount ----
   useEffect(() => {
-    let cancelled = false;
-
-    async function fetchData() {
+    async function loadData() {
       try {
-        setLoading(true);
-        setError(null);
-        const data = await getInternships();
-        if (!cancelled) {
-          setInternships(data.map(normalizeInternship));
-        }
+        const [data, savedData] = await Promise.all([
+          getInternships(),
+          getSavedInternships().catch(() => []) // gracefully handle auth/missing errors
+        ]);
+        
+        // Map backend API keys to frontend component keys if necessary
+        // API returns title, but UI expects role
+        const mapped = data.map(apiItem => ({
+          ...apiItem,
+          role: apiItem.title,
+          location: [apiItem.location, apiItem.work_mode].filter(Boolean).join(', '),
+          rawLocation: apiItem.location || '',
+          rawWorkMode: apiItem.work_mode || '',
+          rawStipend: apiItem.stipend || 0,
+          stipend: apiItem.stipend
+            ? `\u20B9${apiItem.stipend.toLocaleString('en-IN')}/mo`
+            : 'Stipend not listed',
+          duration: apiItem.duration || 'Duration not specified',
+          description: apiItem.description || '',
+          required_skills: apiItem.required_skills || [],
+        }));
+        setInternships(mapped);
+        
+        // Set up saved IDs
+        const ids = new Set(savedData.map(s => s.internship_id));
+        setSavedIds(ids);
       } catch (err) {
-        if (!cancelled) {
-          setError('Unable to load internships. Please make sure the backend server is running.');
-        }
+        setError(err.message || 'Failed to load internships');
       } finally {
-        if (!cancelled) setLoading(false);
+        setLoading(false);
       }
     }
-
-    fetchData();
-    return () => { cancelled = true; };
+    loadData();
   }, []);
+
+  const toggleSave = async (e, id) => {
+    e.stopPropagation();
+    if (isProcessingSave.has(id)) return;
+    
+    // Optimistic guard
+    setIsProcessingSave(prev => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+
+    const isSaved = savedIds.has(id);
+    try {
+      if (isSaved) {
+        await unsaveInternship(id);
+        setSavedIds(prev => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+      } else {
+        await saveInternship(id);
+        setSavedIds(prev => {
+          const next = new Set(prev);
+          next.add(id);
+          return next;
+        });
+      }
+    } catch (err) {
+      console.error("Failed to toggle save:", err);
+      // No toast requested, silently failing but we preserve state
+    } finally {
+      setIsProcessingSave(prev => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }
+  };
 
   // ---- Client-side search / filter ----
   const filtered = useMemo(() => {
@@ -242,9 +283,19 @@ const InternshipDiscoveryPage = () => {
                   </div>
                   <div>
                     <h3 className="font-title-md text-text-primary">{internship.role}</h3>
-                    <p className="font-body-sm text-text-secondary">{internship.company} • {internship.location}</p>
+                    <p className="font-body-sm text-text-secondary">{internship.company} &bull; {internship.location}</p>
                   </div>
                 </div>
+                <button 
+                  className={`p-2 rounded-full hover:bg-surface-container transition-colors ${savedIds.has(internship.id) ? 'text-primary' : 'text-text-tertiary'}`}
+                  onClick={(e) => toggleSave(e, internship.id)}
+                  disabled={isProcessingSave.has(internship.id)}
+                  title={savedIds.has(internship.id) ? "Unsave Internship" : "Save Internship"}
+                >
+                  <span className="material-symbols-outlined text-[24px]">
+                    {savedIds.has(internship.id) ? 'bookmark' : 'bookmark_border'}
+                  </span>
+                </button>
               </div>
               
               <div className="flex flex-wrap gap-x-6 gap-y-2 mb-4 font-body-sm text-text-secondary">
