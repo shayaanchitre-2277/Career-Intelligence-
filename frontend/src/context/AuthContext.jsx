@@ -9,9 +9,9 @@ export const AuthProvider = ({ children }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check local storage for existing session
-    const token = localStorage.getItem('token');
-    const student_id = localStorage.getItem('student_id');
+    // Check local storage and session storage for existing session
+    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+    const student_id = localStorage.getItem('student_id') || sessionStorage.getItem('student_id');
     
     if (token && student_id) {
       setUser({ token, student_id: parseInt(student_id) });
@@ -19,9 +19,18 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  const login = (token, student_id) => {
-    localStorage.setItem('token', token);
-    localStorage.setItem('student_id', student_id);
+  const login = (token, student_id, rememberMe = false) => {
+    if (rememberMe) {
+      localStorage.setItem('token', token);
+      localStorage.setItem('student_id', student_id);
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('student_id');
+    } else {
+      sessionStorage.setItem('token', token);
+      sessionStorage.setItem('student_id', student_id);
+      localStorage.removeItem('token');
+      localStorage.removeItem('student_id');
+    }
     setUser({ token, student_id: parseInt(student_id) });
     navigate('/dashboard');
   };
@@ -29,6 +38,8 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('student_id');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('student_id');
     setUser(null);
     navigate('/sign-in');
   };

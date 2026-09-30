@@ -12,6 +12,7 @@ const SignInPage = () => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -26,7 +27,7 @@ const SignInPage = () => {
     setError('');
     try {
       const response = await loginStudent(email, password);
-      login(response.access_token, response.student_id);
+      login(response.access_token, response.student_id, rememberMe);
     } catch (err) {
       setError(err.message || "Failed to login. Please check credentials.");
     } finally {
@@ -66,7 +67,7 @@ const SignInPage = () => {
           
           <div className="flex items-center justify-between mt-2">
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" className="rounded text-primary-container focus:ring-primary-container border-border-subtle" />
+              <input type="checkbox" className="rounded text-primary-container focus:ring-primary-container border-border-subtle" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
               <span className="font-body-sm text-text-secondary">Remember me</span>
             </label>
             <a href="#" className="font-body-sm text-primary hover:underline">Forgot password?</a>

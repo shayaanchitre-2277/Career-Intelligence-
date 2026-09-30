@@ -9,7 +9,7 @@ const API_BASE_URL = "http://localhost:8000";
 
 function getHeaders() {
   const headers = { "Content-Type": "application/json" };
-  const token = localStorage.getItem('token');
+  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
@@ -24,7 +24,7 @@ function getHeaders() {
 async function get(path) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     headers: {
-      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
     }
   });
   if (!response.ok) {
@@ -172,7 +172,7 @@ export async function deleteProject(projectId) {
   const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`, {
     method: "DELETE",
     headers: {
-      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
     }
   });
   if (!response.ok) {
@@ -208,7 +208,7 @@ export async function analyzeResume(studentId, file) {
   const response = await fetch(`${API_BASE_URL}/api/resume/analyze/${studentId}`, {
     method: 'POST',
     headers: {
-      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
     },
     body: formData,
   });
@@ -227,7 +227,7 @@ export async function analyzeAndUpdateResume(studentId, file) {
   const response = await fetch(`${API_BASE_URL}/api/resume/analyze-and-update/${studentId}`, {
     method: 'POST',
     headers: {
-      ...(localStorage.getItem('token') && { "Authorization": `Bearer ${localStorage.getItem('token')}` })
+      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
     },
     body: formData,
   });
@@ -277,7 +277,7 @@ export { API_BASE_URL };
 // ---------------------------------------------------------------------------
 
 export async function getSavedInternships() {
-  const token = localStorage.getItem('token');
+  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
   const response = await fetch(`${API_BASE_URL}/api/saved-internships/`, {
     headers: {
       ...(token && { "Authorization": `Bearer ${token}` })
@@ -290,7 +290,7 @@ export async function getSavedInternships() {
 }
 
 export async function saveInternship(internshipId) {
-  const token = localStorage.getItem('token');
+  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
   const response = await fetch(`${API_BASE_URL}/api/saved-internships/${internshipId}`, {
     method: "POST",
     headers: {
@@ -307,7 +307,7 @@ export async function saveInternship(internshipId) {
 }
 
 export async function unsaveInternship(internshipId) {
-  const token = localStorage.getItem('token');
+  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
   const response = await fetch(`${API_BASE_URL}/api/saved-internships/${internshipId}`, {
     method: "DELETE",
     headers: {
