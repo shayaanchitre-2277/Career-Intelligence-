@@ -1,6 +1,7 @@
 import requests
 import urllib3
 import base64
+import os
 from typing import Dict, Any
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -15,6 +16,10 @@ def fetch_github_intelligence(username: str) -> Dict[str, Any]:
     headers = {
         "Accept": "application/vnd.github.v3+json"
     }
+    
+    github_token = os.getenv("GITHUB_TOKEN")
+    if github_token:
+        headers["Authorization"] = f"Bearer {github_token}"
     
     # 1. Fetch user profile
     user_resp = requests.get(

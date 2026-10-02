@@ -6,6 +6,9 @@ Start server: uvicorn app.main:app --reload
 """
 
 from fastapi import FastAPI
+from dotenv import load_dotenv
+
+load_dotenv()
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
