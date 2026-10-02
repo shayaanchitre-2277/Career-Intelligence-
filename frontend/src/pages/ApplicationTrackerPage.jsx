@@ -80,7 +80,32 @@ const ApplicationTrackerPage = () => {
   };
 
   const getUpcomingInterviews = () => {
-    return applications.filter(app => app.status === 'Interview' && app.interview_date);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const upcoming = applications.filter(app => {
+      if (app.status !== 'Interview' || !app.interview_date) return false;
+      const [year, month, day] = app.interview_date.split('-');
+      const interviewDate = new Date(year, month - 1, day);
+      interviewDate.setHours(0, 0, 0, 0);
+      return interviewDate >= today;
+    });
+
+    upcoming.sort((a, b) => {
+      const [yA, mA, dA] = a.interview_date.split('-');
+      const dateA = new Date(yA, mA - 1, dA);
+      const [yB, mB, dB] = b.interview_date.split('-');
+      const dateB = new Date(yB, mB - 1, dB);
+
+      if (dateA.getTime() === dateB.getTime()) {
+         const timeA = a.interview_time || "23:59";
+         const timeB = b.interview_time || "23:59";
+         return timeA.localeCompare(timeB);
+      }
+      return dateA - dateB;
+    });
+
+    return upcoming;
   };
 
   const getFilteredApplications = () => {
@@ -105,20 +130,50 @@ const ApplicationTrackerPage = () => {
     return counts;
   };
 
-  const renderReminderLabel = (dateStr) => {
-    if (!dateStr) return null;
+  const renderReminderLabel = (app) => {
+    if (!app.interview_date) return null;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const interviewDate = new Date(dateStr);
+
+    const [year, month, day] = app.interview_date.split('-');
+    const interviewDate = new Date(year, month - 1, day);
     interviewDate.setHours(0, 0, 0, 0);
     
     const diffTime = interviewDate - today;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
     
-    if (diffDays === 0) return <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-medium">Today</span>;
-    if (diffDays === 1) return <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-medium">Tomorrow</span>;
-    if (diffDays > 1) return <span className="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded-full font-medium">In {diffDays} days</span>;
-    return <span className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full font-medium">Past</span>;
+    if (diffDays < 0) {
+      return <span className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full font-medium w-fit inline-block">Interview Passed</span>;
+    }
+    if (diffDays === 0) {
+      return (
+        <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1 w-fit">
+          <span>🔔</span> {app.interview_time ? `Today at ${app.interview_time}` : 'Interview Today'}
+        </span>
+      );
+    }
+    if (diffDays === 1) {
+      return (
+        <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1 w-fit">
+          <span>🔔</span> {app.interview_time ? `Tomorrow at ${app.interview_time}` : 'Tomorrow'}
+        </span>
+      );
+    }
+    if (diffDays <= 7) {
+      return (
+        <span className="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full font-medium w-fit inline-block">
+          {app.interview_time ? `In ${diffDays} days · ${app.interview_time}` : `In ${diffDays} days`}
+        </span>
+      );
+    }
+
+    const options = { day: 'numeric', month: 'short', year: 'numeric' };
+    const dateFormatted = interviewDate.toLocaleDateString('en-GB', options);
+    return (
+      <span className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full font-medium w-fit inline-block">
+        {app.interview_time ? `${dateFormatted} · ${app.interview_time}` : dateFormatted}
+      </span>
+    );
   };
 
   const getStatusBadge = (status) => {
@@ -197,44 +252,51 @@ const ApplicationTrackerPage = () => {
         ))}
       </div>
 
-      {upcomingInterviews.length > 0 && (
-        <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-slate-900">Upcoming Interviews</h2>
+      <div className="space-y-4">
+        <h2 className="text-lg font-semibold text-slate-900">Upcoming Interviews</h2>
+        {upcomingInterviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {upcomingInterviews.map(app => (
-              <div key={app.id} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex justify-between items-start mb-3">
+            {upcomingInterviews.map(app => {
+              const [y, m, d] = app.interview_date.split('-');
+              const iDate = new Date(y, m - 1, d);
+              const dateFmt = iDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+              return (
+                <div key={app.id} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
                   <div>
                     <h3 className="font-semibold text-slate-900 leading-tight mb-1 line-clamp-1">{app.internship.title}</h3>
-                    <p className="text-sm text-slate-500">{app.internship.company}</p>
+                    <p className="text-sm text-slate-500 mb-4">{app.internship.company}</p>
+                    
+                    <div className="text-sm text-slate-600 mb-4">
+                      <div className="font-medium mb-1">Interview:</div>
+                      <div>
+                        {dateFmt}
+                        {app.interview_time && ` · ${app.interview_time}`}
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-end gap-2">
-                    {renderReminderLabel(app.interview_date)}
+                
+                  <div className="flex justify-between items-center mt-2">
+                    <div>
+                      {renderReminderLabel(app)}
+                    </div>
                     <button
                       onClick={() => handleEdit(app)}
-                      className="p-1 text-slate-400 hover:text-indigo-600 rounded-md hover:bg-slate-100 transition-colors"
-                      title="Edit Application"
+                      className="text-indigo-600 hover:text-indigo-800 text-sm font-medium"
                     >
-                      <span className="material-symbols-outlined text-[16px]">edit</span>
+                      Edit
                     </button>
                   </div>
                 </div>
-                <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-sm text-slate-700">
-                  <span className="material-symbols-outlined text-[18px] text-slate-400">calendar_today</span>
-                  <span>{new Date(app.interview_date).toLocaleDateString()}</span>
-                  {app.interview_time && (
-                    <>
-                      <span className="mx-1 text-slate-300">•</span>
-                      <span className="material-symbols-outlined text-[18px] text-slate-400">schedule</span>
-                      <span>{app.interview_time}</span>
-                    </>
-                  )}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="bg-white rounded-xl border border-slate-200 p-8 text-center shadow-sm">
+            <h3 className="text-slate-900 font-medium mb-1">No upcoming interviews</h3>
+            <p className="text-slate-500 text-sm">Interview dates you add to your applications will appear here.</p>
+          </div>
+        )}
+      </div>
 
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

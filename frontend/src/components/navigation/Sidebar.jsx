@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { mainNav, settingsNav } from '../../data/navConfig';
-import { mockUser } from '../../data/mockUser';
 import { useAuth } from '../../context/AuthContext';
 
 const Sidebar = () => {
