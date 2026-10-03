@@ -32,6 +32,16 @@ const InternshipDiscoveryPage = () => {
   const [filterMinStipend, setFilterMinStipend] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
 
+  // Toast state
+  const [toastMsg, setToastMsg] = useState(null);
+  const [toastType, setToastType] = useState('success');
+
+  const showToast = (msg, type = 'success') => {
+    setToastMsg(msg);
+    setToastType(type);
+    setTimeout(() => setToastMsg(null), 3000);
+  };
+
   useEffect(() => {
     async function loadData() {
       try {
@@ -73,15 +83,15 @@ const InternshipDiscoveryPage = () => {
   const toggleSave = async (e, id) => {
     e.stopPropagation();
     if (isProcessingSave.has(id)) return;
-    
-    // Optimistic guard
+
+    const isSaved = savedIds.has(id);
+
     setIsProcessingSave(prev => {
       const next = new Set(prev);
       next.add(id);
       return next;
     });
 
-    const isSaved = savedIds.has(id);
     try {
       if (isSaved) {
         await unsaveInternship(id);
@@ -90,6 +100,7 @@ const InternshipDiscoveryPage = () => {
           next.delete(id);
           return next;
         });
+        showToast("Internship unsaved", "success");
       } else {
         await saveInternship(id);
         setSavedIds(prev => {
@@ -97,10 +108,11 @@ const InternshipDiscoveryPage = () => {
           next.add(id);
           return next;
         });
+        showToast("Internship saved successfully", "success");
       }
     } catch (err) {
-      console.error("Failed to toggle save:", err);
-      // No toast requested, silently failing but we preserve state
+      console.error("Failed to save/unsave internship:", err);
+      showToast("Could not update saved internship", "error");
     } finally {
       setIsProcessingSave(prev => {
         const next = new Set(prev);
@@ -186,8 +198,8 @@ const InternshipDiscoveryPage = () => {
       </div>
 
       {/* Search bar + filter button */}
-      <div className="flex gap-space-md mb-2">
-        <div className="relative flex-1">
+      <div className="flex flex-wrap gap-space-md mb-2">
+        <div className="relative flex-1 min-w-[200px]">
           <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary">search</span>
           <input 
             type="text" 
@@ -197,13 +209,22 @@ const InternshipDiscoveryPage = () => {
             onChange={e => setSearchTerm(e.target.value)}
           />
         </div>
-        <Button 
-          variant={showFilters ? "primary" : "secondary"} 
-          icon="filter_list" 
-          onClick={() => setShowFilters(!showFilters)}
-        >
-          Filters
-        </Button>
+        <div className="flex flex-wrap gap-space-md flex-shrink-0">
+          <Button
+            variant={showFilters ? "primary" : "secondary"}
+            icon="filter_list"
+            onClick={() => setShowFilters(!showFilters)}
+          >
+            Filters
+          </Button>
+          <Button
+            variant="secondary"
+            icon="bookmark"
+            onClick={() => navigate('/saved-internships')}
+          >
+            Saved Internships
+          </Button>
+        </div>
       </div>
 
       {/* Filter Controls Panel */}
@@ -311,6 +332,16 @@ const InternshipDiscoveryPage = () => {
               </div>
             </Card>
           ))}
+        </div>
+      )}
+
+      {/* Toast Notification */}
+      {toastMsg && (
+        <div className="fixed bottom-6 right-6 flex items-center gap-2 bg-surface border border-border-subtle shadow-lg px-4 py-3 rounded-xl z-50 transition-opacity">
+          {toastType === 'success' && <span className="material-symbols-outlined text-semantic-green">check_circle</span>}
+          {toastType === 'info' && <span className="material-symbols-outlined text-primary">info</span>}
+          {toastType === 'error' && <span className="material-symbols-outlined text-semantic-red">error</span>}
+          <span className="font-body-md text-text-primary">{toastMsg}</span>
         </div>
       )}
     </div>

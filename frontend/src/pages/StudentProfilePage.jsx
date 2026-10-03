@@ -287,7 +287,7 @@ const StudentProfilePage = () => {
             ) : (
               <>
                 <Button variant="secondary" icon="edit" onClick={() => setIsEditing(true)}>Edit Profile</Button>
-                <Button variant="ghost" icon="download">Export PDF</Button>
+                <Button variant="ghost" icon="download" onClick={() => window.print()}>Export PDF</Button>
               </>
             )}
           </div>

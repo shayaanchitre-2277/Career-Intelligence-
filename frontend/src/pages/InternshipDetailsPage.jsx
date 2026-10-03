@@ -44,6 +44,7 @@ const InternshipDetailsPage = () => {
             deadline: data.deadline,
             description: data.description || '',
             required_skills: data.required_skills || [],
+            apply_url: data.apply_url,
           });
           const isInternshipSaved = savedData.some(s => String(s.internship_id) === String(id));
           setIsSaved(isInternshipSaved);
@@ -165,7 +166,15 @@ const InternshipDetailsPage = () => {
             <Button variant={isTracked ? "ghost" : "secondary"} onClick={handleTrackApplication} disabled={isProcessingTrack || isTracked}>
               {isTracked ? 'Application Tracked' : (isProcessingTrack ? 'Tracking...' : 'Track Application')}
             </Button>
-            <Button variant="secondary">Apply Now</Button>
+            {internship.apply_url ? (
+              <Button variant="secondary" onClick={() => window.open(internship.apply_url, '_blank', 'noopener,noreferrer')}>
+                Apply Now
+              </Button>
+            ) : (
+              <Button variant="secondary" disabled title="No application URL provided">
+                Apply Now
+              </Button>
+            )}
           </div>
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-4 mt-8 pt-4 border-t border-primary-container text-on-primary-container font-body-sm">

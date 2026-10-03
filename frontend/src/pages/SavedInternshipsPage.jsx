@@ -14,6 +14,16 @@ const SavedInternshipsPage = () => {
   const [trackedItems, setTrackedItems] = useState(new Set());
   const [isProcessingTrack, setIsProcessingTrack] = useState(new Set());
 
+  // Toast state
+  const [toastMsg, setToastMsg] = useState(null);
+  const [toastType, setToastType] = useState('success');
+
+  const showToast = (msg, type = 'success') => {
+    setToastMsg(msg);
+    setToastType(type);
+    setTimeout(() => setToastMsg(null), 3000);
+  };
+
   useEffect(() => {
     let cancelled = false;
 
@@ -55,8 +65,10 @@ const SavedInternshipsPage = () => {
     try {
       await unsaveInternship(internshipId);
       setSavedItems(prev => prev.filter(item => item.internship.id !== internshipId));
+      showToast("Internship unsaved", "success");
     } catch (err) {
       console.error("Failed to unsave internship:", err);
+      showToast("Could not update saved internship", "error");
     } finally {
       setIsProcessingSave(prev => {
         const next = new Set(prev);
@@ -130,6 +142,14 @@ const SavedInternshipsPage = () => {
   return (
     <div className="flex flex-col gap-space-lg">
       <div className="flex flex-col gap-2">
+        <Button
+          variant="ghost"
+          className="self-start mb-2 px-0 text-text-secondary hover:text-primary"
+          onClick={() => navigate('/internships')}
+        >
+          <span className="material-symbols-outlined mr-1">arrow_back</span>
+          Back to Internships
+        </Button>
         <h1 className="font-headline-lg text-text-primary">Saved Internships</h1>
         <p className="font-body-md text-text-secondary">Your saved internship opportunities.</p>
       </div>
@@ -158,7 +178,7 @@ const SavedInternshipsPage = () => {
             }
 
             return (
-              <Card key={item.id} className="hover:border-border-strong cursor-pointer transition-colors" onClick={() => navigate(/internships/)}>
+              <Card key={item.id} className="hover:border-border-strong cursor-pointer transition-colors" onClick={() => navigate(`/internships/${internship.id}`)}>
                 <div className="flex justify-between items-start">
                   <div className="flex items-center gap-space-md mb-4">
                     <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-title-md text-primary-container flex-shrink-0">
@@ -205,6 +225,16 @@ const SavedInternshipsPage = () => {
               </Card>
             );
           })}
+        </div>
+      )}
+
+      {/* Toast Notification */}
+      {toastMsg && (
+        <div className="fixed bottom-6 right-6 flex items-center gap-2 bg-surface border border-border-subtle shadow-lg px-4 py-3 rounded-xl z-50 transition-opacity">
+          {toastType === 'success' && <span className="material-symbols-outlined text-semantic-green">check_circle</span>}
+          {toastType === 'info' && <span className="material-symbols-outlined text-primary">info</span>}
+          {toastType === 'error' && <span className="material-symbols-outlined text-semantic-red">error</span>}
+          <span className="font-body-md text-text-primary">{toastMsg}</span>
         </div>
       )}
     </div>

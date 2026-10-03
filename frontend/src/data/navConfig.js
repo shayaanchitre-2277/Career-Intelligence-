@@ -4,7 +4,6 @@ export const mainNav = [
   { path: "/resume", icon: "document_scanner", label: "Resume Analysis" },
   { path: "/github", icon: "code_blocks", label: "GitHub Intelligence" },
   { path: "/internships", icon: "work", label: "Internships" },
-  { path: "/saved-internships", icon: "bookmark", label: "Saved Internships" },
   { path: "/applications", icon: "fact_check", label: "Application Tracker" },
   { path: "/recommendations", icon: "psychology_alt", label: "Recommendations" },
   { path: "/skill-gaps", icon: "rule", label: "Skill Gaps" },

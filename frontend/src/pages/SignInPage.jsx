@@ -70,7 +70,7 @@ const SignInPage = () => {
               <input type="checkbox" className="rounded text-primary-container focus:ring-primary-container border-border-subtle" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
               <span className="font-body-sm text-text-secondary">Remember me</span>
             </label>
-            <a href="#" className="font-body-sm text-primary hover:underline">Forgot password?</a>
+            <button type="button" onClick={(e) => { e.preventDefault(); e.currentTarget.textContent = 'Please contact support'; e.currentTarget.disabled = true; }} className="font-body-sm text-primary hover:underline cursor-pointer bg-transparent border-0">Forgot password?</button>
           </div>
 
           <Button type="submit" className="w-full mt-4" disabled={loading}>

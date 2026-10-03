@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { getStudent, getRecommendations, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 const RecommendationsPage = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [student, setStudent] = useState(null);
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -99,8 +100,19 @@ const RecommendationsPage = () => {
     );
   }
 
-  const featured = recommendations.length > 0 ? recommendations[0] : null;
-  const others = recommendations.slice(1);
+  const filterType = location.state?.filter || 'all';
+  let displayRecommendations = [...recommendations];
+  if (filterType === 'remote') {
+    displayRecommendations = displayRecommendations.filter(rec => rec.work_mode && rec.work_mode.toLowerCase().includes('remote'));
+  } else if (filterType === 'highest_alignment') {
+    displayRecommendations.sort((a, b) => b.match_score - a.match_score);
+    if (displayRecommendations.length > 0 && displayRecommendations[0].match_score >= 80) {
+      displayRecommendations = displayRecommendations.filter(rec => rec.match_score >= 80);
+    }
+  }
+
+  const featured = displayRecommendations.length > 0 ? displayRecommendations[0] : null;
+  const others = displayRecommendations.slice(1);
 
   return (
     <div className="flex flex-col w-full gap-space-lg">
@@ -155,7 +167,7 @@ const RecommendationsPage = () => {
           <div className="flex flex-col min-w-0">
             <span className="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Opportunity Pool</span>
             <span className="font-title-sm text-title-sm text-text-primary">
-              <strong className="font-semibold text-semantic-teal-dark">{recommendations.length} identified</strong>
+              <strong className="font-semibold text-semantic-teal-dark">{displayRecommendations.length} identified</strong>
               <span className="text-text-secondary font-normal text-body-sm"> based on API matches</span>
             </span>
           </div>

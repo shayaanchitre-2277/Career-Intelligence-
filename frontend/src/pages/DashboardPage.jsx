@@ -88,10 +88,10 @@ const DashboardPage = () => {
             <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Current Career Goal</span>
             <span className="font-title-sm text-title-sm text-text-primary">{dashboardData.career_goal}</span>
           </div>
-          <button className="ml-2 font-label-md text-label-md text-primary hover:underline flex items-center gap-0.5">
+          <Link to="/profile" className="ml-2 font-label-md text-label-md text-primary hover:underline flex items-center gap-0.5">
             <span>Edit Goal</span>
             <span className="material-symbols-outlined text-[14px]">edit</span>
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -198,9 +198,9 @@ const DashboardPage = () => {
             <p className="font-body-sm text-body-sm text-text-secondary mt-1">Opportunities selected based on your verified skills, projects, and career goal.</p>
           </div>
           <div className="flex items-center gap-1 p-1 bg-surface-card border border-border-subtle rounded-lg self-start md:self-auto">
-            <button className="px-3 py-1 rounded text-primary-container bg-surface-container-high font-label-md text-label-md font-semibold transition-colors">All Matches ({(dashboardData.recommended_internships || []).length})</button>
-            <button className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Remote Only (2)</button>
-            <button className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Highest Alignment</button>
+            <Link to="/recommendations" state={{ filter: 'all' }} className="px-3 py-1 rounded text-primary-container bg-surface-container-high font-label-md text-label-md font-semibold transition-colors">All Matches ({(dashboardData.recommended_internships || []).length})</Link>
+            <Link to="/recommendations" state={{ filter: 'remote' }} className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Remote Only</Link>
+            <Link to="/recommendations" state={{ filter: 'highest_alignment' }} className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Highest Alignment</Link>
           </div>
         </div>
 
@@ -268,7 +268,23 @@ const DashboardPage = () => {
               <div className="flex flex-wrap items-center justify-between pt-space-sm border-t border-border-subtle gap-2">
                 <span className="font-label-sm text-label-sm text-text-tertiary">Available</span>
                 <div className="flex items-center gap-space-sm">
-                  <button className="px-space-md py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors">
+                  <button
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      const btn = e.currentTarget;
+                      const originalText = btn.textContent;
+                      try {
+                        btn.textContent = 'Saving...';
+                        btn.disabled = true;
+                        const { saveInternship } = await import('../services/api');
+                        await saveInternship(intern.internship_id);
+                        btn.textContent = 'Saved!';
+                      } catch (err) {
+                        btn.textContent = 'Already Saved / Error';
+                        setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 2000);
+                      }
+                    }}
+                    className="px-space-md py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors">
                     Save Opportunity
                   </button>
                   <Link to={`/internships/${intern.internship_id}`} state={{ recommendationContext: intern }} className="px-space-md py-1.5 rounded-lg bg-primary hover:bg-on-surface text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1">
