@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app import models, schemas
+from app.services.lever_sync_service import sync_lever_internships
 
 router = APIRouter(prefix="/api/internships", tags=["Internships"])
 
@@ -55,7 +56,7 @@ def list_internships(
     """
     _seed_internships_if_empty(db)
 
-    query = db.query(models.Internship)
+    query = db.query(models.Internship).filter(models.Internship.is_active == True)
 
     if search:
         term = f"%{search.lower()}%"
@@ -86,7 +87,9 @@ def list_internships(
             stipend=row.stipend,
             duration=row.duration,
             description=row.description,
-            required_skills=row.get_skills_list()
+            required_skills=row.get_skills_list(),
+            apply_url=row.apply_url,
+            is_active=row.is_active
         )
         result.append(item)
 
@@ -113,5 +116,20 @@ def get_internship(internship_id: int, db: Session = Depends(get_db)):
         stipend=row.stipend,
         duration=row.duration,
         description=row.description,
-        required_skills=row.get_skills_list()
+        required_skills=row.get_skills_list(),
+        apply_url=row.apply_url,
+        is_active=row.is_active
     )
+
+@router.post("/sync")
+def trigger_lever_sync(db: Session = Depends(get_db)):
+    """
+    Manually trigger the Lever internship synchronization.
+    For development/mini-project use only.
+    """
+    try:
+        sync_lever_internships(db)
+        return {"status": "success", "message": "Lever synchronization completed successfully."}
+    except Exception as e:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=500, detail=f"Synchronization failed: {str(e)}")

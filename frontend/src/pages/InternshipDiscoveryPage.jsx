@@ -49,9 +49,9 @@ const InternshipDiscoveryPage = () => {
           rawLocation: apiItem.location || '',
           rawWorkMode: apiItem.work_mode || '',
           rawStipend: apiItem.stipend || 0,
-          stipend: apiItem.stipend
+          stipend: typeof apiItem.stipend === 'number'
             ? `\u20B9${apiItem.stipend.toLocaleString('en-IN')}/mo`
-            : 'Stipend not listed',
+            : apiItem.stipend ? apiItem.stipend : 'Stipend not listed',
           duration: apiItem.duration || 'Duration not specified',
           description: apiItem.description || '',
           required_skills: apiItem.required_skills || [],

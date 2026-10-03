@@ -1,6 +1,6 @@
 import json
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Text, Float, ForeignKey, DateTime, UniqueConstraint
+from sqlalchemy import Column, Integer, String, Text, Float, ForeignKey, DateTime, UniqueConstraint, Boolean
 from sqlalchemy.orm import relationship
 from app.database import Base
 
@@ -72,11 +72,15 @@ class Internship(Base):
     company = Column(String(150), nullable=False, index=True)
     location = Column(String(100), nullable=True)
     work_mode = Column(String(50), nullable=True)   # Remote / Hybrid / On-site
-    stipend = Column(Integer, nullable=True)         # Monthly stipend in INR
+    stipend = Column(String(100), nullable=True)     # Changed to String to accommodate text compensation
     duration = Column(String(50), nullable=True)     # e.g., "3 months"
     description = Column(Text, nullable=True)
     # Stored as a JSON string for simplicity; parsed on read
     required_skills = Column(Text, nullable=True)
+
+    external_id = Column(String(200), unique=True, index=True, nullable=True)
+    is_active = Column(Boolean, default=True)
+    apply_url = Column(String(500), nullable=True)
 
     saved_internships = relationship("SavedInternship", back_populates="internship", cascade="all, delete-orphan")
     applications = relationship("InternshipApplication", back_populates="internship", cascade="all, delete-orphan")

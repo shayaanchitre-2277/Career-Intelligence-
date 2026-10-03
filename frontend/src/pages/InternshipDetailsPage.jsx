@@ -37,9 +37,9 @@ const InternshipDetailsPage = () => {
             company: data.company,
             title: data.title,
             location: [data.location, data.work_mode].filter(Boolean).join(', '),
-            stipend: data.stipend
+            stipend: typeof data.stipend === 'number'
               ? `\u20B9${data.stipend.toLocaleString('en-IN')}/mo`
-              : 'Stipend not listed',
+              : data.stipend ? data.stipend : 'Stipend not listed',
             duration: data.duration || 'Duration not specified',
             deadline: data.deadline,
             description: data.description || '',

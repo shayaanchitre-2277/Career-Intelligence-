@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Union
 from pydantic import BaseModel, EmailStr, Field
 
 
@@ -59,10 +59,12 @@ class InternshipBase(BaseModel):
     company: str = Field(..., min_length=1, max_length=150)
     location: Optional[str] = None
     work_mode: Optional[str] = None
-    stipend: Optional[int] = Field(default=None, ge=0)
+    stipend: Union[int, str, None] = None
     duration: Optional[str] = None
     description: Optional[str] = None
     required_skills: List[str] = Field(default_factory=list)
+    apply_url: Optional[str] = None
+    is_active: bool = True
 
 
 class InternshipCreate(InternshipBase):

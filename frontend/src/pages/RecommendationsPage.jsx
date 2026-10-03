@@ -192,7 +192,7 @@ const RecommendationsPage = () => {
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-[16px] text-text-tertiary">payments</span>
-                      ₹{featured.stipend?.toLocaleString() || "N/A"} / month
+                      {typeof featured.stipend === 'number' ? `₹${featured.stipend.toLocaleString()} / month` : featured.stipend ? featured.stipend : "N/A"}
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-[16px] text-text-tertiary">schedule</span>
@@ -343,7 +343,7 @@ const RecommendationsPage = () => {
                       <span>·</span>
                       <span>{rec.duration}</span>
                       <span>·</span>
-                      <span className="font-medium text-text-primary">₹{rec.stipend?.toLocaleString() || "N/A"} / mo</span>
+                      <span className="font-medium text-text-primary">{typeof rec.stipend === 'number' ? `₹${rec.stipend.toLocaleString()} / mo` : rec.stipend ? rec.stipend : "N/A"}</span>
                     </div>
                   </div>
                 </div>

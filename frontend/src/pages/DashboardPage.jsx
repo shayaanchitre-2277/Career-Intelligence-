@@ -220,7 +220,7 @@ const DashboardPage = () => {
                     </div>
                     <div className="flex flex-wrap items-center gap-space-md mt-1 text-text-secondary font-body-sm text-body-sm">
                       <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">location_on</span>{intern.location} {intern.work_mode ? `(${intern.work_mode})` : ''}</span>
-                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span>{intern.duration || 'N/A'} · {intern.stipend ? `₹${intern.stipend.toLocaleString('en-IN')}/mo` : 'Unpaid'}</span>
+                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span>{intern.duration || 'N/A'} · {typeof intern.stipend === 'number' ? `₹${intern.stipend.toLocaleString('en-IN')}/mo` : intern.stipend ? intern.stipend : 'Unpaid'}</span>
                     </div>
                   </div>
                 </div>
