@@ -3,6 +3,38 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: oklch(0.965 0.014 85);
+    --foreground: oklch(0.24 0.06 250);
+    --card: oklch(0.99 0.006 85);
+    --card-foreground: oklch(0.24 0.06 250);
+    --popover: oklch(0.99 0.006 85);
+    --popover-foreground: oklch(0.24 0.06 250);
+    --primary: oklch(0.42 0.1 245);
+    --primary-foreground: oklch(0.97 0.014 85);
+    --secondary: oklch(0.92 0.02 85);
+    --secondary-foreground: oklch(0.24 0.06 250);
+    --muted: oklch(0.93 0.016 85);
+    --muted-foreground: oklch(0.45 0.035 250);
+    --accent: oklch(0.64 0.16 33);
+    --accent-foreground: oklch(0.99 0.006 85);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.86 0.022 85);
+    --input: oklch(0.86 0.022 85);
+    --ring: oklch(0.42 0.1 245);
+    --ink: oklch(0.27 0.07 248);
+    --ink-foreground: oklch(0.96 0.016 85);
+    --radius: 0.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  * {
+    border-color: var(--border);
+  }
+
   html, body {
     margin: 0;
     padding: 0;
@@ -15,6 +47,25 @@
   }
   main > :last-child {
     margin-bottom: 0 !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 

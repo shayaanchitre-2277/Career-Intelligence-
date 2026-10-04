@@ -1,9 +1,20 @@
 import React, { useState, useRef } from 'react';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
-import Badge from '../components/common/Badge';
 import { analyzeResume, analyzeAndUpdateResume } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+
+const Chip = ({ children, variant = 'neutral' }) => {
+  const base = "inline-flex items-center gap-2 px-3 py-1 rounded-sm font-label-sm uppercase tracking-widest text-[10px] whitespace-nowrap";
+  const variants = {
+    neutral: "bg-surface-container-low text-text-primary border border-border-strong",
+  };
+  return (
+    <span className={`${base} ${variants[variant] || variants.neutral}`}>
+      {children}
+    </span>
+  );
+};
 
 const ResumeIntelligencePage = () => {
   const { user } = useAuth();
@@ -65,32 +76,30 @@ const ResumeIntelligencePage = () => {
   };
 
   return (
-    <div className="flex flex-col gap-space-lg">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h1 className="font-headline-lg text-text-primary">Resume Intelligence</h1>
-          <p className="font-body-md text-text-secondary mt-1">Upload your resume to extract text and detect technical skills.</p>
-        </div>
+    <div className="flex flex-col gap-10 font-sans pb-12">
+      <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Resume Intelligence</h1>
+        <p className="font-body-lg text-text-secondary tracking-wide">Upload your resume to extract text and detect technical skills.</p>
       </div>
 
-      <Card className="mb-4">
-        <div className="flex flex-col gap-space-md">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-md border-b border-border-subtle pb-space-md">
-            <div className="flex items-center gap-space-md">
-              <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
-                <span className="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+      <Card className="border-border-strong rounded-sm bg-surface p-8 md:p-12">
+        <div className="flex flex-col gap-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-border-subtle">
+            <div className="flex items-center gap-6">
+              <div className="w-16 h-16 rounded-sm bg-surface-container-low border border-border-strong flex items-center justify-center text-text-primary">
+                <span className="material-symbols-outlined text-[32px]">picture_as_pdf</span>
               </div>
-              <div>
-                <h3 className="font-title-md text-text-primary">
+              <div className="flex flex-col gap-1">
+                <h3 className="font-display-sm text-[24px] text-text-primary m-0">
                   {selectedFile ? selectedFile.name : 'No file selected'}
                 </h3>
-                <p className="font-body-sm text-text-secondary mt-1">
+                <p className="font-body-sm text-text-secondary tracking-wide">
                   {selectedFile ? `${(selectedFile.size / 1024).toFixed(1)} KB` : 'Please select a PDF file to analyze.'}
                 </p>
               </div>
             </div>
             
-            <div className="flex items-center gap-space-sm">
+            <div className="flex flex-col sm:flex-row items-center gap-4">
               <input
                 type="file"
                 accept="application/pdf"
@@ -102,6 +111,7 @@ const ResumeIntelligencePage = () => {
                 variant="secondary" 
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isAnalyzing || isAdding}
+                className="w-full sm:w-auto uppercase tracking-widest text-xs h-[50px]"
               >
                 Select PDF
               </Button>
@@ -109,23 +119,28 @@ const ResumeIntelligencePage = () => {
                 variant="primary" 
                 onClick={handleAnalyzeClick}
                 disabled={!selectedFile || isAnalyzing || isAdding}
-                icon={isAnalyzing ? 'sync' : 'auto_awesome'}
+                className="w-full sm:w-auto uppercase tracking-widest text-xs h-[50px] flex items-center gap-2"
               >
+                {isAnalyzing ? (
+                   <span className="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>
+                ) : (
+                   <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
+                )}
                 {isAnalyzing ? 'Analyzing...' : 'Analyze Resume'}
               </Button>
             </div>
           </div>
           
           {error && (
-            <div className="p-space-sm bg-semantic-red-light/30 border border-semantic-red-dark/20 text-semantic-red-dark font-body-sm rounded-lg flex items-start gap-2">
-              <span className="material-symbols-outlined text-[18px]">error</span>
+            <div className="p-4 border border-error/30 bg-error/5 text-error font-body-md tracking-wide rounded-sm flex items-start gap-3">
+              <span className="material-symbols-outlined text-[20px] mt-0.5">error</span>
               {error}
             </div>
           )}
           
           {success && (
-            <div className="p-space-sm bg-semantic-teal-light/30 border border-semantic-teal-dark/20 text-semantic-teal-dark font-body-sm rounded-lg flex items-start gap-2">
-              <span className="material-symbols-outlined text-[18px]">check_circle</span>
+            <div className="p-4 border border-primary/30 bg-primary/5 text-primary font-body-md tracking-wide rounded-sm flex items-start gap-3">
+              <span className="material-symbols-outlined text-[20px] mt-0.5">check_circle</span>
               {success}
             </div>
           )}
@@ -133,49 +148,55 @@ const ResumeIntelligencePage = () => {
       </Card>
 
       {analysisResult && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-          <Card title="Analysis Result">
-            <div className="space-y-4 mt-4">
-              <div>
-                <h4 className="font-title-sm text-text-secondary mb-2">Resume</h4>
-                <p className="font-body-md text-text-primary">{analysisResult.filename}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <Card className="border-border-strong rounded-sm bg-surface p-8">
+            <h2 className="font-display-sm text-[24px] text-text-primary mb-6 pb-4 border-b border-border-strong">Analysis Result</h2>
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-1">
+                <h4 className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Document</h4>
+                <p className="font-body-md text-text-primary tracking-wide">{analysisResult.filename}</p>
               </div>
-              <div>
-                <h4 className="font-title-sm text-text-secondary mb-2">Text Extracted</h4>
-                <p className="font-body-md text-text-primary">{analysisResult.text_length.toLocaleString()} characters</p>
+              <div className="flex flex-col gap-1">
+                <h4 className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Text Extracted</h4>
+                <p className="font-display-md text-[32px] text-text-primary">{analysisResult.text_length.toLocaleString()} <span className="font-body-sm text-text-secondary tracking-wide ml-1">characters</span></p>
               </div>
             </div>
           </Card>
 
-          <Card title="Detected Technical Skills">
-            <div className="flex flex-col h-full justify-between">
-              <div className="flex flex-wrap gap-2 mt-4 mb-6">
-                {analysisResult.detected_skills && analysisResult.detected_skills.length > 0 ? (
-                  analysisResult.detected_skills.map((skill, i) => (
-                    <Badge key={i} variant="teal">{skill}</Badge>
-                  ))
-                ) : (
-                  <span className="font-body-sm text-text-tertiary">No recognizable technical skills detected in the text.</span>
-                )}
-              </div>
-              
-              {!success && analysisResult.detected_skills && analysisResult.detected_skills.length > 0 && (
-                <div className="mt-auto pt-space-md border-t border-border-subtle flex flex-col gap-2">
-                  <p className="font-label-sm text-text-secondary">
-                    Add these skills to your profile to improve your recommendations and skill gap analysis. This will merge with your existing skills without deleting them.
-                  </p>
-                  <Button 
-                    variant="primary" 
-                    className="w-full justify-center"
-                    onClick={handleAddSkillsClick}
-                    disabled={isAdding}
-                    icon={isAdding ? 'sync' : 'add_circle'}
-                  >
-                    {isAdding ? 'Adding...' : 'Add Detected Skills to Profile'}
-                  </Button>
-                </div>
-              )}
+          <Card className="border-border-strong rounded-sm bg-surface p-8 flex flex-col h-full justify-between">
+            <div>
+               <h2 className="font-display-sm text-[24px] text-text-primary mb-6 pb-4 border-b border-border-strong">Detected Technical Skills</h2>
+               <div className="flex flex-wrap gap-3 mt-4 mb-8">
+                 {analysisResult.detected_skills && analysisResult.detected_skills.length > 0 ? (
+                   analysisResult.detected_skills.map((skill, i) => (
+                     <Chip key={i}>{skill}</Chip>
+                   ))
+                 ) : (
+                   <span className="font-body-sm text-text-tertiary tracking-wide italic">No recognizable technical skills detected in the text.</span>
+                 )}
+               </div>
             </div>
+            
+            {!success && analysisResult.detected_skills && analysisResult.detected_skills.length > 0 && (
+              <div className="mt-auto pt-6 border-t border-border-subtle flex flex-col gap-6">
+                <p className="font-body-sm text-text-secondary tracking-wide leading-relaxed">
+                  Add these skills to your profile to improve your recommendations and skill gap analysis. This will merge with your existing skills without deleting them.
+                </p>
+                <Button 
+                  variant="primary" 
+                  className="w-full justify-center uppercase tracking-widest text-xs h-[50px] flex items-center gap-2"
+                  onClick={handleAddSkillsClick}
+                  disabled={isAdding}
+                >
+                  {isAdding ? (
+                     <span className="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>
+                  ) : (
+                     <span className="material-symbols-outlined text-[16px]">add_circle</span>
+                  )}
+                  {isAdding ? 'Adding...' : 'Add Detected Skills to Profile'}
+                </Button>
+              </div>
+            )}
           </Card>
         </div>
       )}

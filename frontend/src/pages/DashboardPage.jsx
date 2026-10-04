@@ -33,17 +33,17 @@ const DashboardPage = () => {
 
     fetchDashboard();
     return () => { cancelled = true; };
-  }, []);
+  }, [user.student_id]);
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-space-lg w-full">
-        <section className="flex flex-col gap-space-xs pb-space-lg">
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Career Intelligence</span>
-          <h1 className="font-headline-lg text-headline-lg text-text-primary tracking-tight">Loading Dashboard...</h1>
+      <div className="flex flex-col gap-8 w-full font-sans">
+        <section className="flex flex-col gap-2 pb-8">
+          <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Career Intelligence</span>
+          <h1 className="font-display-lg text-[40px] text-text-primary tracking-tight leading-tight">Loading Dashboard...</h1>
         </section>
-        <div className="flex flex-col items-center justify-center py-16 gap-space-md">
-          <span className="material-symbols-outlined text-[32px] text-text-tertiary animate-spin">progress_activity</span>
+        <div className="flex flex-col items-center justify-center py-20 gap-6">
+          <span className="material-symbols-outlined text-[40px] text-text-tertiary animate-spin">progress_activity</span>
         </div>
       </div>
     );
@@ -51,15 +51,15 @@ const DashboardPage = () => {
 
   if (error || !dashboardData) {
     return (
-      <div className="flex flex-col gap-space-lg w-full">
-        <section className="flex flex-col gap-space-xs pb-space-lg">
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Career Intelligence</span>
-          <h1 className="font-headline-lg text-headline-lg text-text-primary tracking-tight">Dashboard</h1>
+      <div className="flex flex-col gap-8 w-full font-sans">
+        <section className="flex flex-col gap-2 pb-8">
+          <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Career Intelligence</span>
+          <h1 className="font-display-lg text-[40px] text-text-primary tracking-tight leading-tight">Dashboard</h1>
         </section>
-        <Card className="flex flex-col items-center justify-center py-12 gap-space-md text-center">
-          <span className="material-symbols-outlined text-[32px] text-semantic-red">cloud_off</span>
-          <p className="font-body-md text-text-secondary max-w-md">{error}</p>
-          <Button variant="secondary" onClick={() => window.location.reload()}>
+        <Card className="flex flex-col items-center justify-center py-16 gap-6 text-center border-border-strong">
+          <span className="material-symbols-outlined text-[40px] text-error">cloud_off</span>
+          <p className="font-body-md text-text-secondary max-w-lg tracking-wide">{error}</p>
+          <Button variant="secondary" onClick={() => window.location.reload()} className="mt-4 uppercase tracking-widest text-sm">
             Retry
           </Button>
         </Card>
@@ -68,92 +68,91 @@ const DashboardPage = () => {
   }
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full font-sans">
       {/* DASHBOARD TOP BAR / HERO BANNER */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pb-space-lg">
-        <div className="flex flex-col gap-space-xs">
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12">
+        <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Career Intelligence</span>
+            <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Career Intelligence</span>
           </div>
-          <h1 className="font-headline-lg text-headline-lg text-text-primary tracking-tight">Good morning, {dashboardData.name}</h1>
-          <p className="font-body-md text-body-md text-text-secondary">Here's your current career intelligence overview and recommended next steps.</p>
+          <h1 className="font-display-lg text-[40px] text-text-primary tracking-tight leading-tight m-0">Good morning, {dashboardData.name}</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Here's your current career intelligence overview and recommended next steps.</p>
         </div>
         
         {/* Inline Goal Badge */}
-        <div className="flex items-center gap-space-sm p-space-sm bg-surface-card rounded-xl border border-border-subtle shadow-sm self-start lg:self-auto">
-          <div className="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary-container flex-shrink-0">
+        <div className="flex items-center gap-4 p-4 bg-surface rounded-sm border border-border-strong shadow-sm self-start lg:self-auto min-w-[300px]">
+          <div className="w-10 h-10 rounded-sm bg-surface-container-low flex items-center justify-center text-primary flex-shrink-0">
             <span className="material-symbols-outlined text-[20px]">psychology_alt</span>
           </div>
-          <div className="flex flex-col pr-space-xs">
-            <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Current Career Goal</span>
-            <span className="font-title-sm text-title-sm text-text-primary">{dashboardData.career_goal}</span>
+          <div className="flex flex-col flex-1 pr-2">
+            <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Current Career Goal</span>
+            <span className="font-label-md text-text-primary mt-1 tracking-wide">{dashboardData.career_goal}</span>
           </div>
-          <Link to="/profile" className="ml-2 font-label-md text-label-md text-primary hover:underline flex items-center gap-0.5">
-            <span>Edit Goal</span>
-            <span className="material-symbols-outlined text-[14px]">edit</span>
+          <Link to="/profile" className="font-label-sm text-primary hover:text-text-secondary transition-colors flex items-center gap-1 border-b border-primary hover:border-text-secondary pb-0.5 uppercase tracking-widest">
+            <span>Edit</span>
           </Link>
         </div>
       </section>
 
       {/* SECTION 1: CAREER OVERVIEW (TOP 3 METRICS) */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-xl">
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
         {/* Metric 1: Career Readiness */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg flex flex-col justify-between shadow-sm">
-          <div className="flex items-start justify-between gap-space-sm mb-space-md">
-            <div className="flex flex-col">
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Project Indicator</span>
-              <h2 className="font-title-md text-title-md text-text-primary">Career Readiness</h2>
+        <div className="bg-surface rounded-sm border border-border-strong p-8 flex flex-col justify-between shadow-sm">
+          <div className="flex items-start justify-between gap-4 mb-6">
+            <div className="flex flex-col gap-1">
+              <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Project Indicator</span>
+              <h2 className="font-display-sm text-[24px] text-text-primary leading-tight m-0">Career Readiness</h2>
             </div>
-            <span className="p-1 rounded bg-surface-container text-text-secondary font-label-sm text-label-sm font-semibold">System Metric</span>
+            <span className="px-2 py-1 rounded-sm bg-surface-container text-text-secondary font-label-sm uppercase tracking-widest text-[10px]">System Metric</span>
           </div>
-          <div className="flex items-center gap-space-lg my-space-xs">
-            <div className="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
-              <svg className="w-20 h-20 -rotate-90" viewBox="0 0 36 36">
-                <path className="text-border-subtle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3"></path>
-                <path className="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeDasharray={`${dashboardData.career_readiness}, 100`} strokeLinecap="round" strokeWidth="3.2"></path>
+          <div className="flex items-center gap-6 my-4">
+            <div className="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+              <svg className="w-24 h-24 -rotate-90" viewBox="0 0 36 36">
+                <path className="text-border-subtle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="2"></path>
+                <path className="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeDasharray={`${dashboardData.career_readiness}, 100`} strokeLinecap="round" strokeWidth="2.5"></path>
               </svg>
-              <span className="absolute font-headline-md text-headline-md text-text-primary font-code-metric">{dashboardData.career_readiness}</span>
+              <span className="absolute font-display-md text-text-primary text-[28px]">{dashboardData.career_readiness}</span>
             </div>
-            <div className="flex flex-col">
-              <div className="flex items-baseline gap-1">
-                <span className="font-display-lg text-headline-lg text-text-primary">{dashboardData.career_readiness}</span>
-                <span className="font-title-sm text-title-sm text-text-tertiary">/ 100</span>
+            <div className="flex flex-col gap-1">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display-md text-[32px] text-text-primary">{dashboardData.career_readiness}</span>
+                <span className="font-label-md text-text-tertiary">/ 100</span>
               </div>
-              <span className="font-label-sm text-label-sm text-text-secondary">Readiness Score</span>
+              <span className="font-label-sm text-text-secondary uppercase tracking-widest">Readiness Score</span>
             </div>
           </div>
-          <div className="mt-space-md pt-space-sm border-t border-border-subtle flex flex-col gap-space-xs">
-            <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">System-calculated indicator based on profile completion, skill coverage, projects, and career goal definition.</p>
-            <Link to="/profile" className="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline mt-1">
-              <span>View readiness breakdown</span>
+          <div className="mt-8 pt-6 border-t border-border-subtle flex flex-col gap-4">
+            <p className="font-body-sm text-text-secondary leading-relaxed tracking-wide">System-calculated indicator based on profile completion, skill coverage, projects, and career goal definition.</p>
+            <Link to="/profile" className="inline-flex items-center gap-2 font-label-sm text-primary hover:text-text-secondary transition-colors tracking-widest uppercase self-start border-b border-primary hover:border-text-secondary pb-0.5">
+              <span>View breakdown</span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </Link>
           </div>
         </div>
 
         {/* Metric 2: Profile Completion */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg flex flex-col justify-between shadow-sm">
-          <div className="flex items-start justify-between gap-space-sm mb-space-md">
-            <div className="flex flex-col">
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">CAREER Profile</span>
-              <h2 className="font-title-md text-title-md text-text-primary">Profile Completion</h2>
+        <div className="bg-surface rounded-sm border border-border-strong p-8 flex flex-col justify-between shadow-sm">
+          <div className="flex items-start justify-between gap-4 mb-6">
+            <div className="flex flex-col gap-1">
+              <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Career Profile</span>
+              <h2 className="font-display-sm text-[24px] text-text-primary leading-tight m-0">Profile Completion</h2>
             </div>
-            <span className="p-1 rounded bg-semantic-amber-light text-semantic-amber-dark font-label-sm text-label-sm font-semibold">Action Needed</span>
+            <span className="px-2 py-1 rounded-sm bg-error-container text-on-error-container font-label-sm uppercase tracking-widest text-[10px]">Action Needed</span>
           </div>
-          <div className="flex flex-col my-space-xs">
-            <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-display-lg text-headline-lg text-text-primary font-code-metric">{dashboardData.profile_completion}%</span>
-              <span className="font-label-sm text-label-sm text-text-secondary">4 of 5 anchors verified</span>
+          <div className="flex flex-col my-4 gap-3">
+            <div className="flex items-baseline justify-between">
+              <span className="font-display-md text-[32px] text-text-primary">{dashboardData.profile_completion}%</span>
+              <span className="font-label-sm tracking-widest text-text-secondary uppercase text-[10px]">4 of 5 verified</span>
             </div>
-            <div className="w-full h-2 bg-canvas-bg rounded-full overflow-hidden border border-border-subtle">
-              <div className="h-full bg-semantic-teal-dark rounded-full" style={{ width: `${dashboardData.profile_completion}%` }}></div>
+            <div className="w-full h-1 bg-surface-container rounded-none overflow-hidden">
+              <div className="h-full bg-primary" style={{ width: `${dashboardData.profile_completion}%` }}></div>
             </div>
           </div>
-          <div className="mt-space-md pt-space-sm border-t border-border-subtle flex flex-col gap-space-sm">
-            <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+          <div className="mt-8 pt-6 border-t border-border-subtle flex flex-col gap-6">
+            <p className="font-body-sm text-text-secondary leading-relaxed tracking-wide">
               Add GitHub project architecture write-ups and 1 certification to unlock maximum precision matching.
             </p>
-            <Link to="/profile" className="w-full py-1.5 px-space-sm rounded-lg border border-border-strong bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors flex items-center justify-center gap-1.5">
+            <Link to="/profile" className="w-full py-2.5 px-4 rounded-sm border border-border-strong bg-surface hover:bg-surface-container-low text-text-primary font-label-md uppercase tracking-widest transition-colors flex items-center justify-center gap-2 text-xs">
               <span className="material-symbols-outlined text-[16px]">check_circle</span>
               <span>Complete Profile</span>
             </Link>
@@ -161,26 +160,26 @@ const DashboardPage = () => {
         </div>
 
         {/* Metric 3: Target Career Goal */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg flex flex-col justify-between shadow-sm">
-          <div className="flex items-start justify-between gap-space-sm mb-space-md">
-            <div className="flex flex-col">
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Specialization</span>
-              <h2 className="font-title-md text-title-md text-text-primary">Target Career Goal</h2>
+        <div className="bg-surface rounded-sm border border-border-strong p-8 flex flex-col justify-between shadow-sm">
+          <div className="flex items-start justify-between gap-4 mb-6">
+            <div className="flex flex-col gap-1">
+              <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Specialization</span>
+              <h2 className="font-display-sm text-[24px] text-text-primary leading-tight m-0">Target Goal</h2>
             </div>
-            <span className="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">Primary</span>
+            <span className="px-2 py-1 rounded-sm bg-surface-container text-text-secondary font-label-sm uppercase tracking-widest text-[10px]">Primary</span>
           </div>
-          <div className="flex flex-col my-space-xs">
-            <span className="font-headline-sm text-headline-sm text-text-primary truncate">{dashboardData.career_goal}</span>
-            <span className="font-label-md text-label-md text-text-secondary mt-0.5">Level: Early Career / Graduate Intern</span>
-            <div className="flex items-center gap-1.5 mt-2 text-secondary font-label-sm text-label-sm">
+          <div className="flex flex-col my-4 gap-2">
+            <span className="font-display-xs text-[20px] text-text-primary truncate">{dashboardData.career_goal}</span>
+            <span className="font-body-sm text-text-secondary tracking-wide">Level: Early Career / Graduate Intern</span>
+            <div className="flex items-center gap-2 mt-4 text-secondary font-label-sm tracking-wide">
               <span className="material-symbols-outlined text-[16px]">verified</span>
-              <span>{dashboardData.matching_internships} active matching internships found</span>
+              <span>{dashboardData.matching_internships} active matches</span>
             </div>
           </div>
-          <div className="mt-space-md pt-space-sm border-t border-border-subtle flex flex-col gap-space-xs">
-            <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">Recommendations calibrated for {dashboardData.career_goal} roles across leading tech hubs.</p>
-            <Link to="/recommendations" className="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline mt-1">
-              <span>Adjust goal parameters</span>
+          <div className="mt-8 pt-6 border-t border-border-subtle flex flex-col gap-4">
+            <p className="font-body-sm text-text-secondary leading-relaxed tracking-wide">Recommendations calibrated for {dashboardData.career_goal} roles across leading tech hubs.</p>
+            <Link to="/recommendations" className="inline-flex items-center gap-2 font-label-sm text-primary hover:text-text-secondary transition-colors tracking-widest uppercase self-start border-b border-primary hover:border-text-secondary pb-0.5">
+              <span>Adjust parameters</span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </Link>
           </div>
@@ -188,106 +187,106 @@ const DashboardPage = () => {
       </section>
 
       {/* SECTION 2: RECOMMENDED INTERNSHIPS */}
-      <section className="flex flex-col mb-space-xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-md">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-headline-md text-headline-md text-text-primary tracking-tight">Recommended Internships</h2>
-              <span className="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary font-label-sm text-label-sm font-semibold">{dashboardData.matching_internships} Found</span>
+      <section className="flex flex-col mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 border-b border-border-strong pb-6">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <h2 className="font-display-md text-[32px] text-text-primary m-0 leading-tight">Recommended Internships</h2>
+              <span className="px-2.5 py-1 rounded-sm bg-surface-container text-text-secondary font-label-sm uppercase tracking-widest text-[10px]">{dashboardData.matching_internships} Found</span>
             </div>
-            <p className="font-body-sm text-body-sm text-text-secondary mt-1">Opportunities selected based on your verified skills, projects, and career goal.</p>
+            <p className="font-body-md text-text-secondary tracking-wide">Opportunities selected based on your verified skills, projects, and career goal.</p>
           </div>
-          <div className="flex items-center gap-1 p-1 bg-surface-card border border-border-subtle rounded-lg self-start md:self-auto">
-            <Link to="/recommendations" state={{ filter: 'all' }} className="px-3 py-1 rounded text-primary-container bg-surface-container-high font-label-md text-label-md font-semibold transition-colors">All Matches ({(dashboardData.recommended_internships || []).length})</Link>
-            <Link to="/recommendations" state={{ filter: 'remote' }} className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Remote Only</Link>
-            <Link to="/recommendations" state={{ filter: 'highest_alignment' }} className="px-3 py-1 rounded text-text-secondary hover:text-text-primary font-label-md text-label-md transition-colors">Highest Alignment</Link>
+          <div className="flex items-center gap-1 p-1 bg-surface border border-border-strong rounded-sm self-start lg:self-auto">
+            <Link to="/recommendations" state={{ filter: 'all' }} className="px-4 py-1.5 rounded-sm bg-text-primary text-surface font-label-sm uppercase tracking-widest text-xs transition-colors">All Matches ({(dashboardData.recommended_internships || []).length})</Link>
+            <Link to="/recommendations" state={{ filter: 'remote' }} className="px-4 py-1.5 rounded-sm text-text-secondary hover:text-text-primary font-label-sm uppercase tracking-widest text-xs transition-colors">Remote Only</Link>
+            <Link to="/recommendations" state={{ filter: 'highest_alignment' }} className="px-4 py-1.5 rounded-sm text-text-secondary hover:text-text-primary font-label-sm uppercase tracking-widest text-xs transition-colors">Highest Alignment</Link>
           </div>
         </div>
 
-        <div className="flex flex-col gap-space-md">
+        <div className="flex flex-col gap-6">
           {(dashboardData.recommended_internships || []).map(intern => (
-            <div key={intern.internship_id} className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm hover:border-border-strong transition-colors flex flex-col justify-between">
-              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-space-md pb-space-md border-b border-border-subtle">
-                <div className="flex items-start gap-space-md">
-                  <div className="w-12 h-12 rounded-xl bg-canvas-bg border border-border-subtle flex items-center justify-center font-headline-sm text-primary font-bold">
+            <div key={intern.internship_id} className="bg-surface rounded-sm border border-border-strong p-8 shadow-sm hover:border-text-tertiary transition-colors flex flex-col justify-between">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-border-subtle">
+                <div className="flex items-start gap-6">
+                  <div className="w-14 h-14 rounded-sm bg-surface-container-low border border-border-strong flex items-center justify-center font-display-sm text-[24px] text-primary">
                     {intern.company ? intern.company.charAt(0).toUpperCase() : 'R'}
                   </div>
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-title-md text-title-md text-text-primary font-semibold">{intern.title}</span>
-                      <span className="text-text-tertiary">•</span>
-                      <span className="font-title-sm text-title-sm text-text-secondary">{intern.company}</span>
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-baseline gap-3 flex-wrap">
+                      <span className="font-display-sm text-[24px] text-text-primary leading-tight">{intern.title}</span>
+                      <span className="text-border-strong font-label-lg">/</span>
+                      <span className="font-label-lg text-text-secondary tracking-wide">{intern.company}</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-space-md mt-1 text-text-secondary font-body-sm text-body-sm">
-                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">location_on</span>{intern.location} {intern.work_mode ? `(${intern.work_mode})` : ''}</span>
-                      <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span>{intern.duration || 'N/A'} · {typeof intern.stipend === 'number' ? `₹${intern.stipend.toLocaleString('en-IN')}/mo` : intern.stipend ? intern.stipend : 'Unpaid'}</span>
+                    <div className="flex flex-wrap items-center gap-4 mt-2 text-text-secondary font-body-sm tracking-wide">
+                      <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[16px]">location_on</span>{intern.location} {intern.work_mode ? `(${intern.work_mode})` : ''}</span>
+                      <span className="flex items-center gap-1.5"><span className="material-symbols-outlined text-[16px]">payments</span>{intern.duration || 'N/A'} · {typeof intern.stipend === 'number' ? `₹${intern.stipend.toLocaleString('en-IN')}/mo` : intern.stipend ? intern.stipend : 'Unpaid'}</span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-space-sm self-start">
-                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-semantic-teal-light border border-secondary-container">
-                    <span className="w-2 h-2 rounded-full bg-semantic-teal-dark"></span>
-                    <span className="font-title-sm text-title-sm text-semantic-teal-dark font-code-metric">{intern.match_score}% Match</span>
+                <div className="flex items-center gap-3 self-start">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-sm bg-surface-container border border-border-strong">
+                    <span className="w-2 h-2 rounded-full bg-secondary"></span>
+                    <span className="font-label-sm uppercase tracking-widest text-text-primary text-xs">{intern.match_score}% Match</span>
                   </div>
                 </div>
               </div>
               
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md py-space-md">
-                <div className="lg:col-span-6 flex flex-col gap-space-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-8">
+                <div className="lg:col-span-6 flex flex-col gap-6">
                   <div>
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1.5">Matched Competencies</span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary block mb-3 text-xs">Matched Competencies</span>
+                    <div className="flex flex-wrap gap-2">
                       {intern.matching_skills?.length > 0 ? intern.matching_skills.slice(0, 5).map(skill => (
-                        <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-teal-light border border-secondary-container text-semantic-teal-dark font-label-md text-label-md flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[14px]">check</span> {skill}
+                        <span key={skill} className="px-3 py-1 rounded-sm bg-surface border border-border-strong text-text-primary font-body-sm tracking-wide flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[14px] text-secondary">check</span> {skill}
                         </span>
-                      )) : <span className="font-body-sm text-text-secondary italic">No matching skills found.</span>}
+                      )) : <span className="font-body-sm text-text-tertiary italic">No matching skills found.</span>}
                     </div>
                   </div>
                   <div>
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1.5">Skills to Improve</span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary block mb-3 text-xs">Skills to Improve</span>
+                    <div className="flex flex-wrap gap-2">
                       {intern.missing_skills?.length > 0 ? intern.missing_skills.slice(0, 5).map(skill => (
-                        <span key={skill} className="px-2 py-0.5 rounded-full bg-semantic-amber-light border border-on-tertiary-container/30 text-semantic-amber-dark font-label-md text-label-md flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[14px]">warning</span> {skill}
+                        <span key={skill} className="px-3 py-1 rounded-sm bg-error-container/20 border border-error/30 text-text-primary font-body-sm tracking-wide flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[14px] text-error">warning</span> {skill}
                         </span>
-                      )) : <span className="font-body-sm text-text-secondary italic">No skills missing.</span>}
+                      )) : <span className="font-body-sm text-text-tertiary italic">No skills missing.</span>}
                     </div>
                   </div>
                 </div>
-                <div className="lg:col-span-6 bg-canvas-bg rounded-lg p-space-sm border border-border-subtle flex flex-col justify-between">
-                  <div>
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary flex items-center gap-1 mb-1">
-                      <span className="material-symbols-outlined text-[15px] text-text-tertiary">analytics</span> Why this matches you
+                <div className="lg:col-span-6 bg-surface-container-low rounded-sm p-6 border border-border-strong flex flex-col justify-between">
+                  <div className="flex flex-col gap-3">
+                    <span className="font-label-sm uppercase tracking-widest text-text-secondary flex items-center gap-2 text-xs">
+                      <span className="material-symbols-outlined text-[16px]">analytics</span> Why this matches you
                     </span>
-                    <p className="font-body-sm text-body-sm text-text-secondary leading-relaxed">{intern.why_recommended}</p>
+                    <p className="font-body-md text-text-secondary leading-relaxed tracking-wide">{intern.why_recommended}</p>
                   </div>
                 </div>
               </div>
               
-              <div className="flex flex-wrap items-center justify-between pt-space-sm border-t border-border-subtle gap-2">
-                <span className="font-label-sm text-label-sm text-text-tertiary">Available</span>
-                <div className="flex items-center gap-space-sm">
+              <div className="flex flex-wrap items-center justify-between pt-6 border-t border-border-subtle gap-4">
+                <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Available Now</span>
+                <div className="flex items-center gap-4">
                   <button
                     onClick={async (e) => {
                       e.preventDefault();
                       const btn = e.currentTarget;
                       const originalText = btn.textContent;
                       try {
-                        btn.textContent = 'Saving...';
+                        btn.textContent = 'SAVING...';
                         btn.disabled = true;
                         const { saveInternship } = await import('../services/api');
                         await saveInternship(intern.internship_id);
-                        btn.textContent = 'Saved!';
+                        btn.textContent = 'SAVED!';
                       } catch (err) {
-                        btn.textContent = 'Already Saved / Error';
+                        btn.textContent = 'ALREADY SAVED';
                         setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 2000);
                       }
                     }}
-                    className="px-space-md py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-canvas-bg text-text-primary font-title-sm text-title-sm transition-colors">
+                    className="px-6 py-2 rounded-sm border border-border-strong bg-surface hover:bg-surface-container-low text-text-primary font-label-md uppercase tracking-widest transition-colors text-xs">
                     Save Opportunity
                   </button>
-                  <Link to={`/internships/${intern.internship_id}`} state={{ recommendationContext: intern }} className="px-space-md py-1.5 rounded-lg bg-primary hover:bg-on-surface text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1">
+                  <Link to={`/internships/${intern.internship_id}`} state={{ recommendationContext: intern }} className="px-6 py-2 rounded-sm bg-primary hover:bg-secondary text-on-primary font-label-md uppercase tracking-widest transition-colors flex items-center gap-2 text-xs">
                     <span>View Details</span>
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </Link>
@@ -297,8 +296,8 @@ const DashboardPage = () => {
           ))}
         </div>
 
-        <div className="pt-space-md flex justify-center">
-          <Link to="/recommendations" className="font-title-sm text-title-sm text-primary hover:underline flex items-center gap-1">
+        <div className="pt-10 flex justify-center">
+          <Link to="/recommendations" className="font-label-md text-primary hover:text-text-secondary transition-colors tracking-widest uppercase border-b border-primary hover:border-text-secondary pb-0.5 flex items-center gap-2">
             <span>View all {dashboardData.matching_internships} recommendations</span>
             <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
           </Link>
@@ -306,195 +305,197 @@ const DashboardPage = () => {
       </section>
 
       {/* SECTION 3 & 4: SKILL STRENGTHS & SKILL GAPS */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-xl">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
         {/* Column A: Your Skill Strengths */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm flex flex-col justify-between">
+        <div className="bg-surface rounded-sm border border-border-strong p-8 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-space-sm">
-              <div>
-                <h2 className="font-headline-sm text-headline-sm text-text-primary">Your Skill Strengths</h2>
-                <p className="font-body-sm text-body-sm text-text-secondary">Verified technical proficiencies extracted from projects and resume.</p>
+            <div className="flex flex-col gap-2 mb-8 pb-6 border-b border-border-strong">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display-sm text-[28px] text-text-primary leading-tight m-0">Your Skill Strengths</h2>
+                <span className="px-2 py-1 rounded-sm bg-surface-container border border-border-strong text-text-primary font-label-sm uppercase tracking-widest text-[10px]">{dashboardData.skill_strengths.length} Verified</span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-semantic-teal-light text-semantic-teal-dark font-label-sm text-label-sm font-semibold">{dashboardData.skill_strengths.length} Verified</span>
+              <p className="font-body-md text-text-secondary tracking-wide">Verified technical proficiencies extracted from projects and resume.</p>
             </div>
             
-            <div className="flex flex-col gap-space-md mt-space-md">
-              <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap gap-3">
                 {(dashboardData.skill_strengths || []).slice(0, 8).map((skill) => (
-                  <span key={skill} className="px-3 py-1.5 rounded-full bg-semantic-teal-light border border-secondary-container text-semantic-teal-dark font-title-sm text-title-sm flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px]">verified</span> {skill}
+                  <span key={skill} className="px-4 py-2 rounded-sm bg-surface border border-border-strong text-text-primary font-body-sm tracking-wide flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[16px] text-secondary">verified</span> {skill}
                   </span>
                 ))}
               </div>
             </div>
           </div>
-          <div className="pt-space-md border-t border-border-subtle mt-space-md">
-            <Link to="/profile" className="font-title-sm text-title-sm text-primary hover:underline flex items-center gap-1">
-              <span>View all {dashboardData.skill_strengths.length} verified skills</span>
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          <div className="pt-8 mt-8 border-t border-border-subtle">
+            <Link to="/profile" className="font-label-sm text-primary hover:text-text-secondary transition-colors tracking-widest uppercase border-b border-primary hover:border-text-secondary pb-0.5 flex items-center gap-2 self-start inline-flex">
+              <span>View all {dashboardData.skill_strengths.length} skills</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </Link>
           </div>
         </div>
 
         {/* Column B: Top Skill Gaps */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm flex flex-col justify-between">
+        <div className="bg-surface rounded-sm border border-border-strong p-8 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-space-sm">
-              <div>
-                <h2 className="font-headline-sm text-headline-sm text-text-primary">Top Skill Gaps</h2>
-                <p className="font-body-sm text-body-sm text-text-secondary">High-impact skills missing from your profile that impact internship qualification.</p>
+            <div className="flex flex-col gap-2 mb-8 pb-6 border-b border-border-strong">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display-sm text-[28px] text-text-primary leading-tight m-0">Top Skill Gaps</h2>
+                <span className="px-2 py-1 rounded-sm bg-error-container text-on-error-container font-label-sm uppercase tracking-widest text-[10px]">Priority Focus</span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-semantic-amber-light text-semantic-amber-dark font-label-sm text-label-sm font-semibold">Priority Focus</span>
+              <p className="font-body-md text-text-secondary tracking-wide">High-impact skills missing from your profile that impact qualification.</p>
             </div>
-            <div className="flex flex-col gap-space-sm mt-space-md">
+            
+            <div className="flex flex-col gap-4">
               {(dashboardData.skill_gaps || []).slice(0, 3).map((gap) => (
-                <div key={gap.skill} className="p-space-sm rounded-lg border border-border-subtle bg-canvas-bg flex flex-wrap items-center justify-between gap-space-sm">
-                  <div className="flex items-start gap-space-sm">
-                    <div className="flex flex-col">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-title-sm text-title-sm text-text-primary">{gap.skill}</span>
-                        <span className={`px-1.5 py-0.5 rounded font-label-sm text-label-sm font-medium ${
+                <div key={gap.skill} className="p-4 rounded-sm border border-border-strong bg-surface-container-low flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="flex flex-col gap-1">
+                      <div className="flex flex-wrap items-baseline gap-3">
+                        <span className="font-label-lg text-text-primary tracking-wide">{gap.skill}</span>
+                        <span className={`px-2 py-0.5 rounded-sm font-label-sm uppercase tracking-widest text-[10px] ${
                           gap.priority === 'HIGH' 
-                            ? 'bg-semantic-amber-light text-semantic-amber-dark'
+                            ? 'bg-error-container text-on-error-container'
                             : 'bg-surface-container text-text-secondary'
                         }`}>
-                          {gap.priority} Priority
+                          {gap.priority}
                         </span>
                       </div>
-                      <span className="font-body-sm text-body-sm text-text-secondary mt-0.5">Required by {gap.frequency} recommended internships</span>
+                      <span className="font-body-sm text-text-secondary">Required by {gap.frequency} recommended internships</span>
                     </div>
                   </div>
-                  <button className="px-2.5 py-1 rounded bg-surface-card border border-border-subtle hover:bg-canvas-bg text-primary font-title-sm text-title-sm flex-shrink-0">
-                    Add to roadmap +
+                  <button className="px-3 py-1.5 rounded-sm bg-surface border border-border-strong hover:bg-surface-container text-primary font-label-sm uppercase tracking-widest text-xs flex-shrink-0 transition-colors">
+                    Add +
                   </button>
                 </div>
               ))}
             </div>
             
             {dashboardData.skill_gaps.length > 0 && (
-              <div className="mt-space-md p-space-sm rounded-lg bg-surface-container-low border border-border-subtle flex items-start gap-2">
-                <p className="font-body-sm text-body-sm text-text-secondary leading-snug">Adding <strong className="text-text-primary">{dashboardData.skill_gaps[0].skill}</strong> to your skillset would improve your match for several recommended internships.</p>
+              <div className="mt-6 p-4 rounded-sm bg-surface border border-border-strong flex items-start gap-3">
+                <span className="material-symbols-outlined text-[18px] text-primary mt-0.5">info</span>
+                <p className="font-body-sm text-text-secondary leading-relaxed tracking-wide">Adding <strong className="text-text-primary font-medium">{dashboardData.skill_gaps[0].skill}</strong> to your skillset would improve your match for several recommended internships.</p>
               </div>
             )}
           </div>
-          <div className="pt-space-md border-t border-border-subtle mt-space-md">
-            <Link to="/skill-gaps" className="font-title-sm text-title-sm text-primary hover:underline flex items-center gap-1">
+          <div className="pt-8 mt-8 border-t border-border-subtle">
+            <Link to="/skill-gaps" className="font-label-sm text-primary hover:text-text-secondary transition-colors tracking-widest uppercase border-b border-primary hover:border-text-secondary pb-0.5 flex items-center gap-2 self-start inline-flex">
               <span>Explore full gap analysis</span>
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </Link>
           </div>
         </div>
       </section>
 
       {/* SECTION 5 & 6: GITHUB INTELLIGENCE & CAREER ROADMAP */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-xl">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
         {/* Column A: GitHub Intelligence */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm flex flex-col justify-between">
+        <div className="bg-surface rounded-sm border border-border-strong p-8 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-space-sm">
-              <div className="flex items-center gap-space-sm">
-                <div className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[18px]">code_blocks</span>
+            <div className="flex flex-col gap-2 mb-8 pb-6 border-b border-border-strong">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[20px]">code_blocks</span>
                 </div>
-                <div>
-                  <h2 className="font-headline-sm text-headline-sm text-text-primary">Coding Intelligence</h2>
-                  <p className="font-body-sm text-body-sm text-text-secondary">GitHub & Codeforces insights.</p>
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-display-sm text-[28px] text-text-primary leading-tight m-0">Coding Intelligence</h2>
+                  <p className="font-body-md text-text-secondary tracking-wide">GitHub & Codeforces insights.</p>
                 </div>
               </div>
             </div>
             
             {dashboardData.github ? (
               <>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-sm mt-space-md">
-                  <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Repos Analyzed</span>
-                    <span className="block font-headline-sm text-headline-sm text-text-primary mt-1">{dashboardData.github.profile.public_repos_count || 0}</span>
-                    <span className="font-label-sm text-label-sm text-text-secondary">Public repositories</span>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-sm bg-surface-container-low border border-border-strong flex flex-col gap-1">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-[10px]">Repos Analyzed</span>
+                    <span className="font-display-sm text-[24px] text-text-primary">{dashboardData.github.profile.public_repos_count || 0}</span>
+                    <span className="font-body-sm text-text-secondary tracking-wide">Public repos</span>
                   </div>
-                  <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Followers</span>
-                    <span className="block font-headline-sm text-headline-sm text-text-primary mt-1 font-code-metric">{dashboardData.github.profile.followers || 0}</span>
-                    <span className="font-label-sm text-label-sm text-semantic-teal-dark font-medium">Network reach</span>
+                  <div className="p-4 rounded-sm bg-surface-container-low border border-border-strong flex flex-col gap-1">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-[10px]">Followers</span>
+                    <span className="font-display-sm text-[24px] text-text-primary">{dashboardData.github.profile.followers || 0}</span>
+                    <span className="font-body-sm text-secondary tracking-wide">Network reach</span>
                   </div>
-                  <div className="p-space-sm rounded-lg bg-canvas-bg border border-border-subtle">
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary">Recent Activity</span>
-                    <span className="block font-headline-sm text-headline-sm text-text-primary mt-1 font-code-metric">{dashboardData.github.activity?.recent_activity_count || 0}</span>
-                    <span className="font-label-sm text-label-sm text-text-secondary">Public events</span>
+                  <div className="p-4 rounded-sm bg-surface-container-low border border-border-strong flex flex-col gap-1">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-[10px]">Recent Activity</span>
+                    <span className="font-display-sm text-[24px] text-text-primary">{dashboardData.github.activity?.recent_activity_count || 0}</span>
+                    <span className="font-body-sm text-text-secondary tracking-wide">Events</span>
                   </div>
                 </div>
                 
-                <div className="mt-space-md flex flex-col gap-2">
-                  <div className="flex items-center justify-between text-body-sm border-b border-border-subtle pb-2">
-                    <span className="text-text-secondary">Primary Languages</span>
-                    <span className="font-title-sm text-title-sm text-text-primary">
+                <div className="mt-6 flex flex-col gap-0 border border-border-strong rounded-sm overflow-hidden">
+                  <div className="flex items-center justify-between p-4 bg-surface border-b border-border-subtle">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Primary Languages</span>
+                    <span className="font-body-md text-text-primary tracking-wide">
                       {dashboardData.github.languages ? Object.entries(dashboardData.github.languages).slice(0, 3).map(([lang, pct]) => `${lang} (${pct}%)`).join(' · ') : 'None'}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-body-sm border-b border-border-subtle pb-2">
-                    <span className="text-text-secondary">Observed Technologies</span>
-                    <span className="font-title-sm text-title-sm text-text-primary">
+                  <div className="flex items-center justify-between p-4 bg-surface">
+                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Technologies</span>
+                    <span className="font-body-md text-text-primary tracking-wide">
                       {dashboardData.github.detected_technologies?.slice(0, 4).map(t => t.technology).join(', ') || 'None detected'}
                     </span>
                   </div>
                 </div>
               </>
             ) : (
-              <div className="flex flex-col items-center justify-center py-space-xl text-center bg-canvas-bg rounded-lg border border-border-subtle mt-space-md">
-                <span className="material-symbols-outlined text-[32px] text-text-tertiary mb-2">account_circle_off</span>
-                <p className="font-body-md text-text-secondary">No GitHub account linked</p>
-                <Link to="/profile" className="font-label-md text-label-md text-primary hover:underline mt-1">Connect GitHub</Link>
+              <div className="flex flex-col items-center justify-center py-12 text-center bg-surface-container-low rounded-sm border border-border-strong">
+                <span className="material-symbols-outlined text-[32px] text-text-tertiary mb-3">account_circle_off</span>
+                <p className="font-body-md text-text-secondary tracking-wide">No GitHub account linked</p>
+                <Link to="/profile" className="font-label-sm text-primary hover:text-text-secondary tracking-widest uppercase border-b border-primary hover:border-text-secondary pb-0.5 mt-3 transition-colors">Connect GitHub</Link>
               </div>
             )}
-            <p className="font-body-sm text-body-sm text-text-tertiary mt-space-md italic">GitHub project insights are used as supporting signals alongside your coursework and project portfolio.</p>
+            <p className="font-body-sm text-text-tertiary mt-6 italic tracking-wide">Coding insights are used as supporting signals alongside your portfolio.</p>
           </div>
-          <div className="pt-space-md border-t border-border-subtle mt-space-md">
-            <Link to="/github" className="font-title-sm text-title-sm text-primary hover:underline flex items-center gap-1">
-              <span>View full coding intelligence</span>
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          <div className="pt-8 mt-8 border-t border-border-subtle">
+            <Link to="/github" className="font-label-sm text-primary hover:text-text-secondary transition-colors tracking-widest uppercase border-b border-primary hover:border-text-secondary pb-0.5 flex items-center gap-2 self-start inline-flex">
+              <span>View full intelligence</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </Link>
           </div>
         </div>
 
         {/* Column B: Personalized Career Roadmap */}
-        <div className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm flex flex-col justify-between">
+        <div className="bg-surface rounded-sm border border-border-strong p-8 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-space-sm">
-              <div>
-                <h2 className="font-headline-sm text-headline-sm text-text-primary">Personalized Career Roadmap</h2>
-                <span className="font-title-sm text-title-sm text-text-secondary mt-0.5 block">Learning Plan based on Skill Gaps</span>
+            <div className="flex flex-col gap-2 mb-8 pb-6 border-b border-border-strong">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display-sm text-[28px] text-text-primary leading-tight m-0">Career Roadmap</h2>
               </div>
+              <p className="font-body-md text-text-secondary tracking-wide">Learning Plan based on Skill Gaps</p>
             </div>
             
-            <div className="flex flex-col gap-space-sm mt-space-md">
+            <div className="flex flex-col gap-4">
               {dashboardData.career_roadmap && dashboardData.career_roadmap.length > 0 ? (
                 dashboardData.career_roadmap.slice(0, 3).map((item, index) => (
-                  <div key={index} className="flex items-start gap-space-sm p-space-xs bg-canvas-bg rounded-lg border border-border-subtle">
-                    <div className="w-6 h-6 rounded-full bg-surface-container text-text-secondary flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div key={index} className="flex items-start gap-4 p-4 bg-surface-container-low rounded-sm border border-border-strong">
+                    <div className="w-8 h-8 rounded-sm bg-surface border border-border-strong text-text-secondary flex items-center justify-center flex-shrink-0">
                       <span className="material-symbols-outlined text-[16px]">map</span>
                     </div>
-                    <div className="flex flex-col flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="font-title-sm text-title-sm text-text-primary font-semibold">{item.skill}</span>
-                        <span className="font-label-sm text-label-sm text-text-tertiary font-medium">Est: {item.estimated_days} days</span>
+                    <div className="flex flex-col flex-1 gap-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-label-lg text-text-primary tracking-wide">{item.skill}</span>
+                        <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Est: {item.estimated_days} days</span>
                       </div>
-                      <span className="font-body-sm text-body-sm text-text-tertiary mt-1">{item.learning_objective}</span>
+                      <span className="font-body-sm text-text-secondary tracking-wide leading-relaxed">{item.learning_objective}</span>
                       <div className="flex items-center gap-2 mt-2">
-                        <span className="font-label-sm text-label-sm text-text-secondary">{item.status || "Not Started"}</span>
+                        <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-[10px] bg-surface px-2 py-1 rounded-sm border border-border-strong">{item.status || "Not Started"}</span>
                       </div>
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="flex flex-col items-center justify-center py-space-xl text-center bg-canvas-bg rounded-lg border border-border-subtle">
-                  <span className="material-symbols-outlined text-[32px] text-text-tertiary mb-2">done_all</span>
-                  <p className="font-body-md text-text-secondary">No current skill gaps</p>
-                  <p className="font-body-sm text-text-tertiary mt-1">Your roadmap is fully complete based on current goals.</p>
+                <div className="flex flex-col items-center justify-center py-12 text-center bg-surface-container-low rounded-sm border border-border-strong">
+                  <span className="material-symbols-outlined text-[32px] text-text-tertiary mb-3">done_all</span>
+                  <p className="font-body-md text-text-secondary tracking-wide">No current skill gaps</p>
+                  <p className="font-body-sm text-text-tertiary mt-2 tracking-wide">Your roadmap is fully complete based on current goals.</p>
                 </div>
               )}
             </div>
           </div>
-          <div className="pt-space-md border-t border-border-subtle mt-space-md">
-            <Link to="/career-roadmap" className="w-full py-2 px-space-md rounded-lg bg-primary hover:bg-on-surface text-on-primary font-title-sm text-title-sm transition-colors flex items-center justify-center gap-1.5">
+          <div className="pt-8 mt-8 border-t border-border-subtle">
+            <Link to="/career-roadmap" className="w-full py-3 px-4 rounded-sm bg-primary hover:bg-secondary text-on-primary font-label-md uppercase tracking-widest transition-colors flex items-center justify-center gap-2 text-xs">
               <span>Continue Current Roadmap</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
@@ -503,32 +504,32 @@ const DashboardPage = () => {
       </section>
 
       {/* SECTION 7: RECENT ACTIVITY TIMELINE */}
-      <section className="bg-surface-card rounded-xl border border-border-subtle p-space-lg shadow-sm">
-        <div className="flex items-center justify-between mb-space-md">
-          <div className="flex items-center gap-space-sm">
-            <span className="material-symbols-outlined text-text-secondary text-[20px]">history</span>
-            <h2 className="font-headline-sm text-headline-sm text-text-primary">Recent Activity</h2>
+      <section className="bg-surface rounded-sm border border-border-strong p-8 shadow-sm">
+        <div className="flex items-center justify-between mb-8 pb-6 border-b border-border-strong">
+          <div className="flex items-center gap-3">
+            <span className="material-symbols-outlined text-text-secondary text-[24px]">history</span>
+            <h2 className="font-display-sm text-[28px] text-text-primary m-0 leading-tight">Recent Activity</h2>
           </div>
-          <span className="font-label-sm text-label-sm text-text-tertiary">Updated today</span>
+          <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Updated today</span>
         </div>
         
-        <div className="relative pl-6 space-y-space-md before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-border-subtle">
+        <div className="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-border-strong">
           {dashboardData.recent_activity && dashboardData.recent_activity.length > 0 ? (
             dashboardData.recent_activity.map((activity, index) => (
-              <div key={index} className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <span className={`absolute -left-6 top-1.5 w-2 h-2 rounded-full ${index === 0 ? 'bg-semantic-teal-dark' : 'bg-text-tertiary'}`}></span>
-                <div className="flex flex-col">
-                  <span className="font-title-sm text-title-sm text-text-primary">{activity.event}</span>
-                  <span className="font-body-sm text-body-sm text-text-secondary">{activity.detail}</span>
+              <div key={index} className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span className={`absolute -left-[35px] top-1.5 w-2 h-2 rounded-full ${index === 0 ? 'bg-primary' : 'bg-border-strong'}`}></span>
+                <div className="flex flex-col gap-1">
+                  <span className="font-label-lg text-text-primary tracking-wide">{activity.event}</span>
+                  <span className="font-body-sm text-text-secondary tracking-wide">{activity.detail}</span>
                 </div>
-                <span className="font-label-sm text-label-sm text-text-tertiary sm:text-right flex-shrink-0">{activity.timestamp}</span>
+                <span className="font-label-sm uppercase tracking-widest text-text-tertiary sm:text-right flex-shrink-0 text-[10px]">{activity.timestamp}</span>
               </div>
             ))
           ) : (
-            <div className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <span className="absolute -left-6 top-1.5 w-2 h-2 rounded-full bg-text-tertiary"></span>
+            <div className="relative flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span className="absolute -left-[35px] top-1.5 w-2 h-2 rounded-full bg-border-strong"></span>
               <div className="flex flex-col py-2">
-                <span className="font-body-sm text-body-sm text-text-secondary">Recent activity will appear here as you update your profile, projects, and career data.</span>
+                <span className="font-body-sm text-text-secondary tracking-wide">Recent activity will appear here as you update your profile, projects, and career data.</span>
               </div>
             </div>
           )}

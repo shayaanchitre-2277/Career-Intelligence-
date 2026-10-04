@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getStudent, getRecommendations, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import Card from '../components/common/Card';
+import Button from '../components/common/Button';
 
 const RecommendationsPage = () => {
   const { user } = useAuth();
@@ -84,18 +86,33 @@ const RecommendationsPage = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 gap-4">
-        <span className="material-symbols-outlined text-[32px] text-text-tertiary animate-spin">progress_activity</span>
-        <span className="font-body-md text-text-secondary">Analyzing Profile & Calculating Matches...</span>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Recommended for You</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Internship opportunities selected based on your skills, projects, experience, and career goal.</p>
+        </div>
+        <div className="flex flex-col items-center justify-center py-20 gap-6">
+          <span className="material-symbols-outlined text-[40px] text-text-tertiary animate-spin">progress_activity</span>
+          <span className="font-body-md text-text-secondary tracking-wide">Analyzing Profile & Calculating Matches...</span>
+        </div>
       </div>
     );
   }
 
   if (error || !student) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 gap-4 text-center">
-        <span className="material-symbols-outlined text-[32px] text-semantic-red">cloud_off</span>
-        <p className="font-body-md text-text-secondary">{error}</p>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Recommended for You</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Internship opportunities selected based on your skills, projects, experience, and career goal.</p>
+        </div>
+        <Card className="flex flex-col items-center justify-center py-16 gap-6 text-center border-border-strong">
+          <span className="material-symbols-outlined text-[40px] text-error">cloud_off</span>
+          <p className="font-body-md text-text-secondary max-w-lg tracking-wide">{error}</p>
+          <Button variant="secondary" onClick={() => window.location.reload()} className="mt-4 uppercase tracking-widest text-sm">
+            Retry
+          </Button>
+        </Card>
       </div>
     );
   }
@@ -115,99 +132,90 @@ const RecommendationsPage = () => {
   const others = displayRecommendations.slice(1);
 
   return (
-    <div className="flex flex-col w-full gap-space-lg">
+    <div className="flex flex-col gap-8 font-sans">
       
       {/* Interactive State Controller & Breadcrumb Toolbar */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-space-xs font-label-sm text-label-sm text-text-tertiary">
-            <span>Portal</span>
-            <span>/</span>
-            <span className="text-text-primary font-medium">Recommendations</span>
-          </div>
-          <h1 className="font-headline-lg text-headline-lg text-text-primary tracking-tight mt-0.5">Recommended for You</h1>
-          <p className="font-body-md text-body-md text-text-secondary">
-            Internship opportunities selected based on your skills, projects, experience, and career goal.
-          </p>
+      <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+        <div className="flex items-center gap-2 font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mb-2">
+          <span>Portal</span>
+          <span>/</span>
+          <span className="text-text-primary">Recommendations</span>
         </div>
+        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Recommended for You</h1>
+        <p className="font-body-lg text-text-secondary tracking-wide">
+          Internship opportunities selected based on your skills, projects, experience, and career goal.
+        </p>
       </div>
 
       {/* Telemetry & Diagnostic Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md p-space-md bg-surface-card rounded-xl shadow-sm">
-        <div className="flex items-center gap-space-sm">
-          <div className="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
-            <span className="material-symbols-outlined text-[20px]">target</span>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 border border-border-strong rounded-sm bg-surface-container-low">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px] text-primary">target</span>
+            <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Target Objective</span>
           </div>
-          <div className="flex flex-col min-w-0">
-            <span className="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Target Objective</span>
-            <div className="flex items-center gap-1.5">
-              <span className="font-title-sm text-title-sm text-text-primary font-semibold truncate">{student.career_goal || "Not Set"}</span>
-              <button className="text-text-tertiary hover:text-primary transition-colors inline-flex" title="Change target goal">
-                <span className="material-symbols-outlined text-[16px]">swap_horiz</span>
-              </button>
-            </div>
+          <div className="flex items-center justify-between">
+            <span className="font-display-sm text-[20px] text-text-primary truncate">{student.career_goal || "Not Set"}</span>
+            <button className="text-text-tertiary hover:text-primary transition-colors flex items-center justify-center p-1" title="Change target goal">
+              <span className="material-symbols-outlined text-[16px]">swap_horiz</span>
+            </button>
           </div>
         </div>
-        <div className="flex items-center gap-space-sm">
-          <div className="w-9 h-9 rounded-lg bg-semantic-teal-light flex items-center justify-center text-semantic-teal-dark flex-shrink-0">
-            <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+        
+        <div className="flex flex-col gap-2 md:border-l border-border-strong md:pl-6">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px] text-secondary">verified</span>
+            <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Telemetry Calibration</span>
           </div>
-          <div className="flex flex-col min-w-0">
-            <span className="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Telemetry Calibration</span>
-            <div className="flex items-center gap-1.5">
-              <span className="font-title-sm text-title-sm text-text-primary font-medium">Profile Calibrated</span>
-              <span className="font-code-metric text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-text-secondary">Sync: Just now</span>
-            </div>
+          <div className="flex items-baseline gap-2">
+            <span className="font-display-sm text-[20px] text-text-primary">Profile Calibrated</span>
+            <span className="font-label-sm uppercase tracking-widest text-[9px] text-text-tertiary">Sync: Just now</span>
           </div>
         </div>
-        <div className="flex items-center gap-space-sm">
-          <div className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container flex-shrink-0">
-            <span className="material-symbols-outlined text-[20px]">analytics</span>
+
+        <div className="flex flex-col gap-2 md:border-l border-border-strong md:pl-6">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px] text-primary-container">analytics</span>
+            <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Opportunity Pool</span>
           </div>
-          <div className="flex flex-col min-w-0">
-            <span className="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Opportunity Pool</span>
-            <span className="font-title-sm text-title-sm text-text-primary">
-              <strong className="font-semibold text-semantic-teal-dark">{displayRecommendations.length} identified</strong>
-              <span className="text-text-secondary font-normal text-body-sm"> based on API matches</span>
-            </span>
+          <div className="flex items-baseline gap-2">
+            <strong className="font-display-sm text-[20px] text-text-primary">{displayRecommendations.length} identified</strong>
+            <span className="text-text-secondary font-body-sm tracking-wide"> matches</span>
           </div>
         </div>
       </div>
 
       {/* VIEW: ACTIVE RECOMMENDATIONS */}
-      <div className="flex flex-col gap-space-lg" id="view-active">
+      <div className="flex flex-col gap-8" id="view-active">
         
         {/* Featured Top Match */}
         {featured && (
-          <div className="bg-surface-card rounded-xl p-space-lg shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-1.5 h-full bg-semantic-teal-dark"></div>
-            
+          <div className="border border-border-strong rounded-sm p-8 relative overflow-hidden bg-surface">
             {/* Top Header & Match Gauge */}
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-space-md pb-space-md">
-              <div className="flex items-start gap-space-md">
-                <div className="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-headline-md text-headline-md font-semibold flex-shrink-0">
-                  {featured.company[0]}
+            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-border-strong">
+              <div className="flex items-start gap-6">
+                <div className="w-14 h-14 rounded-sm bg-surface-container-low border border-border-strong flex items-center justify-center font-display-sm text-[24px] text-primary flex-shrink-0">
+                  {featured.company[0].toUpperCase()}
                 </div>
-                <div className="flex flex-col">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-semibold tracking-wider">
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-label-sm uppercase tracking-widest text-[10px] px-2 py-1 border border-secondary text-secondary">
                       Rank #1 High Confidence
                     </span>
-                    <span className="font-label-sm text-label-sm text-text-tertiary">·</span>
-                    <span className="font-label-md text-label-md text-text-secondary">{featured.company}</span>
+                    <span className="font-label-lg text-text-secondary">{featured.company}</span>
                   </div>
-                  <h2 className="font-headline-md text-headline-md text-text-primary tracking-tight">{featured.title}</h2>
-                  <div className="flex flex-wrap items-center gap-x-space-md gap-y-1 mt-1 font-body-sm text-body-sm text-text-secondary">
-                    <span className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[16px] text-text-tertiary">location_on</span>
+                  <h2 className="font-display-sm text-[28px] text-text-primary leading-tight m-0">{featured.title}</h2>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2 font-body-sm text-text-secondary tracking-wide">
+                    <span className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-[18px]">location_on</span>
                       {featured.location} · {featured.work_mode}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[16px] text-text-tertiary">payments</span>
+                    <span className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-[18px]">payments</span>
                       {typeof featured.stipend === 'number' ? `₹${featured.stipend.toLocaleString()} / month` : featured.stipend ? featured.stipend : "N/A"}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[16px] text-text-tertiary">schedule</span>
+                    <span className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-[18px]">schedule</span>
                       {featured.duration}
                     </span>
                   </div>
@@ -215,48 +223,48 @@ const RecommendationsPage = () => {
               </div>
               
               {/* Match Pill Indicator */}
-              <div className="flex items-center lg:items-end flex-col bg-semantic-teal-light p-space-sm rounded-xl flex-shrink-0">
-                <div className="flex items-baseline gap-1">
-                  <span className="font-headline-lg text-headline-lg font-bold text-semantic-teal-dark font-code-metric">{featured.match_score}%</span>
-                  <span className="font-label-md text-label-md font-semibold text-semantic-teal-dark">Match</span>
+              <div className="flex items-end flex-col bg-surface-container-low border border-border-strong p-4 rounded-sm flex-shrink-0">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display-md text-[40px] text-primary leading-none">{featured.match_score}%</span>
+                  <span className="font-label-md uppercase tracking-widest text-xs text-text-secondary">Match</span>
                 </div>
-                <span className="font-label-sm text-label-sm text-semantic-teal-dark opacity-90">Based on Skills, Goal & Location</span>
+                <span className="font-label-sm uppercase tracking-widest text-[9px] text-text-tertiary mt-2">Based on Skills, Goal & Location</span>
               </div>
             </div>
 
             {/* Quick Telemetry Metric Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-space-sm rounded-lg bg-canvas-bg mb-space-md font-label-md text-label-md">
-              <div className="flex flex-col">
-                <span className="text-text-tertiary text-[11px] uppercase">Goal Alignment</span>
-                <span className="font-semibold text-semantic-teal-dark">High</span>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 py-6 border-b border-border-strong">
+              <div className="flex flex-col gap-1">
+                <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Goal Alignment</span>
+                <span className="font-body-md text-text-primary">High</span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-text-tertiary text-[11px] uppercase">Location Match</span>
-                <span className="font-semibold text-semantic-teal-dark">Strong</span>
+              <div className="flex flex-col gap-1">
+                <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Location Match</span>
+                <span className="font-body-md text-text-primary">Strong</span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-text-tertiary text-[11px] uppercase">Skill Match</span>
-                <span className="font-semibold text-semantic-teal-dark">{featured.matching_skills?.length || 0} of {(featured.matching_skills?.length || 0) + (featured.missing_skills?.length || 0)}</span>
+              <div className="flex flex-col gap-1">
+                <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Skill Match</span>
+                <span className="font-body-md text-text-primary">{featured.matching_skills?.length || 0} of {(featured.matching_skills?.length || 0) + (featured.missing_skills?.length || 0)}</span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-text-tertiary text-[11px] uppercase">Experience Scope</span>
-                <span className="font-semibold text-text-primary">Moderate</span>
+              <div className="flex flex-col gap-1">
+                <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Experience Scope</span>
+                <span className="font-body-md text-text-primary">Moderate</span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-text-tertiary text-[11px] uppercase">Growth Potential</span>
-                <span className="font-semibold text-semantic-teal-dark">Strong</span>
+              <div className="flex flex-col gap-1">
+                <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Growth Potential</span>
+                <span className="font-body-md text-text-primary">Strong</span>
               </div>
             </div>
 
             {/* Alignment Evidence Mapping */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md py-space-sm">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-b border-border-strong">
               {/* Matching Skills */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-semantic-teal-dark">check_circle</span>
-                  <span className="font-label-md text-label-md text-text-primary font-semibold">Matching Verified Skills</span>
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+                  <span className="font-label-md uppercase tracking-widest text-xs text-text-primary">Matching Verified Skills</span>
                 </div>
-                <div className="flex flex-wrap gap-x-2 gap-y-3">
+                <div className="flex flex-wrap gap-2">
                   {featured.matching_skills && featured.matching_skills.length > 0 ? (
                     featured.matching_skills.map((skill, idx) => {
                       const sources = featured.skill_evidence?.[skill.toLowerCase()];
@@ -269,9 +277,9 @@ const RecommendationsPage = () => {
                       
                       return (
                         <div key={idx} className="flex flex-col items-start gap-1">
-                          <span className="px-2 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-label-sm text-label-sm font-medium">{skill}</span>
+                          <span className="px-2 py-1 border border-border-strong rounded-sm bg-surface-container-low font-label-sm uppercase tracking-widest text-[10px] text-text-primary">{skill}</span>
                           {sourceLabel && (
-                            <span className="font-label-sm text-[10px] text-text-tertiary px-1 leading-none uppercase tracking-wider">
+                            <span className="font-label-sm text-[9px] text-text-tertiary px-1 uppercase tracking-widest">
                               {sourceLabel}
                             </span>
                           )}
@@ -285,26 +293,26 @@ const RecommendationsPage = () => {
               </div>
 
               {/* Project Alignment */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-semantic-teal-dark">code</span>
-                  <span className="font-label-md text-label-md text-text-primary font-semibold">Goal / Role Alignment</span>
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px] text-primary">code</span>
+                  <span className="font-label-md uppercase tracking-widest text-xs text-text-primary">Goal / Role Alignment</span>
                 </div>
-                <p className="font-body-sm text-body-sm text-text-secondary leading-snug">
+                <p className="font-body-sm text-text-secondary leading-relaxed tracking-wide">
                   {featured.why_recommended}
                 </p>
               </div>
 
               {/* Skills to Develop */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-semantic-amber-dark">trending_up</span>
-                  <span className="font-label-md text-label-md text-text-primary font-semibold">Skills Required</span>
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px] text-error">trending_up</span>
+                  <span className="font-label-md uppercase tracking-widest text-xs text-text-primary">Skills Required</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {featured.missing_skills && featured.missing_skills.length > 0 ? (
                     featured.missing_skills.map((skill, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded-full bg-semantic-amber-light text-semantic-amber-dark font-label-sm text-label-sm font-medium">{skill}</span>
+                      <span key={idx} className="px-2 py-1 border border-error/30 rounded-sm bg-error/5 font-label-sm uppercase tracking-widest text-[10px] text-error">{skill}</span>
                     ))
                   ) : (
                     <span className="font-body-sm text-text-secondary">None specified.</span>
@@ -314,95 +322,94 @@ const RecommendationsPage = () => {
             </div>
 
             {/* Action Footer */}
-            <div className="mt-space-md pt-space-md bg-canvas-bg -mx-space-lg -mb-space-lg px-space-lg py-space-md flex flex-wrap items-center justify-between gap-space-sm rounded-b-xl">
-              <span className="font-body-sm text-body-sm text-text-tertiary">
+            <div className="pt-6 flex flex-wrap items-center justify-between gap-4">
+              <span className="font-body-sm text-text-tertiary tracking-wide italic">
                 Calculated from profile evidence & team prerequisites.
               </span>
-              <div className="flex items-center gap-space-sm">
-                <button className="px-4 py-2 rounded-lg bg-surface-card hover:bg-surface-container text-text-primary font-title-sm text-title-sm transition-colors flex items-center gap-1.5">
+              <div className="flex items-center gap-4">
+                <Button variant="secondary" className="uppercase tracking-widest text-xs flex items-center gap-2">
                   <span className="material-symbols-outlined text-[18px]">psychology</span>
                   Why Recommended
-                </button>
-                <button 
+                </Button>
+                <Button 
                   onClick={() => navigate(`/internships/${featured.internship_id}`, { state: { recommendationContext: featured } })}
-                  className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-title-sm text-title-sm transition-colors flex items-center gap-1.5"
+                  className="uppercase tracking-widest text-xs flex items-center gap-2"
                 >
-                  <span>View Internship Details</span>
+                  View Details
                   <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                </button>
+                </Button>
               </div>
             </div>
           </div>
         )}
 
         {/* Recommendations Cards Grid */}
-        <div className="flex flex-col gap-space-md">
+        <div className="flex flex-col gap-4">
           {others.map((rec, index) => (
-            <div key={rec.internship_id} className="bg-surface-card rounded-xl p-space-md shadow-sm transition-all hover:bg-canvas-bg flex flex-col gap-space-md">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm">
-                <div className="flex items-start gap-space-md">
-                  <div className="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-headline-sm text-headline-sm font-semibold flex-shrink-0">
-                    {rec.company[0]}
+            <div key={rec.internship_id} className="border border-border-strong rounded-sm p-6 hover:border-text-tertiary transition-colors flex flex-col gap-6 bg-surface">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-sm bg-surface-container-low border border-border-strong text-primary flex items-center justify-center font-display-sm text-[20px] flex-shrink-0">
+                    {rec.company[0].toUpperCase()}
                   </div>
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-2">
-                      <span className="font-label-sm text-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container text-text-secondary font-semibold">Matched Role</span>
-                      <span className="font-label-md text-label-md text-text-secondary font-medium">{rec.company}</span>
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-3">
+                      <span className="font-label-sm uppercase tracking-widest text-[9px] px-2 py-0.5 border border-border-strong bg-surface-container text-text-primary">Matched Role</span>
+                      <span className="font-label-md text-text-secondary">{rec.company}</span>
                     </div>
-                    <h3 className="font-headline-sm text-headline-sm text-text-primary">{rec.title}</h3>
-                    <div className="flex flex-wrap items-center gap-x-space-md gap-y-0.5 font-body-sm text-body-sm text-text-secondary mt-0.5">
+                    <h3 className="font-display-sm text-[22px] text-text-primary m-0">{rec.title}</h3>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-body-sm text-text-secondary tracking-wide mt-1">
                       <span>{rec.location} · {rec.work_mode}</span>
-                      <span>·</span>
+                      <span className="text-border-strong">/</span>
                       <span>{rec.duration}</span>
-                      <span>·</span>
-                      <span className="font-medium text-text-primary">{typeof rec.stipend === 'number' ? `₹${rec.stipend.toLocaleString()} / mo` : rec.stipend ? rec.stipend : "N/A"}</span>
+                      <span className="text-border-strong">/</span>
+                      <span className="text-text-primary">{typeof rec.stipend === 'number' ? `₹${rec.stipend.toLocaleString()} / mo` : rec.stipend ? rec.stipend : "N/A"}</span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-space-md">
-                  <div className="flex flex-col items-end">
-                    <span className="px-2.5 py-0.5 rounded-full bg-semantic-teal-light text-semantic-teal-dark font-code-metric font-semibold text-title-sm">
-                      {rec.match_score}% Match
+                <div className="flex items-start gap-4">
+                  <div className="flex flex-col items-end border border-border-strong px-3 py-1.5 rounded-sm bg-surface-container-low">
+                    <span className="font-display-sm text-[20px] text-primary leading-none">
+                      {rec.match_score}%
                     </span>
-                    <span className="font-label-sm text-label-sm text-text-tertiary mt-0.5">Calculated Profile Score</span>
+                    <span className="font-label-sm uppercase tracking-widest text-[9px] text-text-tertiary mt-1">Match</span>
                   </div>
                   <button 
-                    className={`p-2 rounded-lg transition-colors ${savedIds.has(rec.internship_id) ? 'text-primary' : 'text-text-tertiary hover:text-text-primary'}`}
+                    className={`p-2 border border-transparent rounded-sm transition-colors ${savedIds.has(rec.internship_id) ? 'text-primary' : 'text-text-tertiary hover:border-border-strong'}`}
                     title={savedIds.has(rec.internship_id) ? "Unsave Internship" : "Save Internship"}
                     onClick={(e) => toggleSave(e, rec.internship_id)}
                     disabled={isProcessingSave.has(rec.internship_id)}
                   >
-                    <span className="material-symbols-outlined text-[20px]">
+                    <span className="material-symbols-outlined text-[24px]">
                       {savedIds.has(rec.internship_id) ? 'bookmark' : 'bookmark_border'}
                     </span>
                   </button>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pt-space-xs">
-                <div className="flex flex-wrap items-center gap-x-space-md gap-y-1 text-body-sm font-body-sm">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-label-sm text-label-sm text-text-tertiary uppercase">Reason:</span>
-                    <span className="text-text-primary font-medium">{rec.why_recommended}</span>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-6 border-t border-border-subtle">
+                <div className="flex flex-col gap-3 font-body-sm">
+                  <div className="flex items-start gap-2">
+                    <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mt-0.5">Reason:</span>
+                    <span className="text-text-secondary tracking-wide flex-1">{rec.why_recommended}</span>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-label-sm text-label-sm text-text-tertiary uppercase">Requires:</span>
-                    <div className="flex gap-1 flex-wrap">
+                  <div className="flex items-start gap-2">
+                    <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mt-0.5">Requires:</span>
+                    <div className="flex gap-2 flex-wrap">
                       {rec.missing_skills?.slice(0, 3).map(skill => (
-                        <span key={skill} className="text-text-secondary">• {skill}</span>
+                        <span key={skill} className="text-text-primary font-medium">{skill}</span>
                       ))}
                       {rec.missing_skills?.length > 3 && <span className="text-text-tertiary italic">+{rec.missing_skills.length - 3} more</span>}
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-space-sm">
-                  <button 
-                    onClick={() => navigate(`/internships/${rec.internship_id}`, { state: { recommendationContext: rec } })}
-                    className="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-title-sm text-title-sm transition-colors"
-                  >
-                    View Internship
-                  </button>
-                </div>
+                <Button 
+                  variant="secondary"
+                  onClick={() => navigate(`/internships/${rec.internship_id}`, { state: { recommendationContext: rec } })}
+                  className="uppercase tracking-widest text-xs whitespace-nowrap"
+                >
+                  View Details
+                </Button>
               </div>
             </div>
           ))}

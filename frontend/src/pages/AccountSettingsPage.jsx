@@ -2,35 +2,61 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
-import TextInput from '../components/forms/TextInput';
 
 const AccountSettingsPage = () => {
   const navigate = useNavigate();
   return (
-    <div className="flex flex-col gap-space-lg max-w-4xl mx-auto w-full">
-      <div className="flex items-center justify-between sticky top-16 bg-canvas-bg py-4 z-10 border-b border-border-subtle">
-        <h1 className="font-headline-lg text-text-primary">Account Settings</h1>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => navigate(-1)}>Discard</Button>
+    <div className="flex flex-col gap-10 font-sans pb-12 w-full max-w-4xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border-strong pb-8 sticky top-0 bg-canvas-bg z-10 pt-4">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Account Settings</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Manage your preferences and security settings.</p>
+        </div>
+        <div className="flex gap-4">
+          <Button variant="secondary" onClick={() => navigate(-1)} className="uppercase tracking-widest text-xs h-[40px]">Discard</Button>
           <Button onClick={(e) => {
             const btn = e.currentTarget;
-            btn.textContent = 'Saved!';
-            setTimeout(() => { btn.textContent = 'Save Changes'; }, 2000);
-          }}>Save Changes</Button>
+            btn.textContent = 'SAVED!';
+            setTimeout(() => { btn.textContent = 'SAVE CHANGES'; }, 2000);
+          }} className="uppercase tracking-widest text-xs h-[40px]">Save Changes</Button>
         </div>
       </div>
 
-      <Card title="Account & Security" id="account">
-        <div className="mt-4 space-y-4">
-          <TextInput label="Email Address" value="aditya.sharma@iiitb.ac.in" disabled />
-          <Button variant="secondary" className="w-fit" onClick={(e) => { e.currentTarget.textContent = 'Check Email to Reset'; e.currentTarget.disabled = true; }}>Change Password</Button>
+      <Card className="border-border-strong rounded-sm bg-surface p-8 md:p-12" id="account">
+        <h2 className="font-display-sm text-[24px] text-text-primary mb-6 pb-4 border-b border-border-strong">Account & Security</h2>
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+             <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Email Address</label>
+             <input 
+               type="email"
+               value="aditya.sharma@iiitb.ac.in"
+               disabled
+               className="w-full max-w-md bg-surface-container-low border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-secondary cursor-not-allowed"
+             />
+             <p className="font-body-sm text-text-tertiary tracking-wide mt-1">Contact your institution administrator to change your email address.</p>
+          </div>
+          
+          <div className="flex flex-col gap-4 pt-8 border-t border-border-subtle">
+            <div className="flex flex-col gap-1">
+              <h3 className="font-label-md text-text-primary tracking-wide">Password</h3>
+              <p className="font-body-sm text-text-secondary tracking-wide">Update your password to keep your account secure.</p>
+            </div>
+            <Button variant="secondary" className="w-fit uppercase tracking-widest text-xs" onClick={(e) => { e.currentTarget.textContent = 'CHECK EMAIL TO RESET'; e.currentTarget.disabled = true; }}>
+               Change Password
+            </Button>
+          </div>
         </div>
       </Card>
 
-      <Card title="Danger Zone" className="border-semantic-red-light">
-        <div className="mt-4 space-y-4">
-          <p className="font-body-sm text-text-secondary">Permanently delete your account and all associated data.</p>
-          <Button variant="destructive" onClick={(e) => { e.currentTarget.textContent = 'Contact Support to Delete'; e.currentTarget.disabled = true; }}>Delete Account</Button>
+      <Card className="border-error/30 rounded-sm bg-surface p-8 md:p-12">
+        <h2 className="font-display-sm text-[24px] text-error mb-6 pb-4 border-b border-error/30">Danger Zone</h2>
+        <div className="flex flex-col gap-6">
+          <p className="font-body-md text-text-secondary tracking-wide">
+            Permanently delete your account and all associated data. This action cannot be undone and you will lose access to all your saved internships and career intelligence data.
+          </p>
+          <Button variant="secondary" className="w-fit uppercase tracking-widest text-xs border-error/50 text-error hover:bg-error/5" onClick={(e) => { e.currentTarget.textContent = 'CONTACT SUPPORT TO DELETE'; e.currentTarget.disabled = true; }}>
+             Delete Account
+          </Button>
         </div>
       </Card>
     </div>

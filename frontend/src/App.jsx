@@ -4,7 +4,7 @@ import PublicLayout from './layouts/PublicLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import OnboardingLayout from './layouts/OnboardingLayout';
 
-import LandingPage from './pages/LandingPage';
+import LandingPage from './landing/LandingPage';
 import SignInPage from './pages/SignInPage';
 import RegisterPage from './pages/RegisterPage';
 import OnboardingPage from './pages/OnboardingPage';

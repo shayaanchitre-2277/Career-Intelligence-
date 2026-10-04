@@ -13,11 +13,11 @@ const DashboardLayout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-canvas-bg">
+    <div className="min-h-screen bg-background font-sans">
       <Sidebar />
       <Header />
-      <main className="ml-[250px] pt-24 min-h-screen px-space-lg pb-space-lg">
-        <div className="flex flex-col w-full">
+      <main className="ml-[220px] lg:ml-[260px] pt-[120px] min-h-screen px-4 lg:px-10 pb-16 transition-all">
+        <div className="flex flex-col w-full max-w-[1400px] mx-auto">
           <Outlet />
         </div>
       </main>

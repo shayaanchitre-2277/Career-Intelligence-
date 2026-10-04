@@ -6,32 +6,29 @@ import { useAuth } from '../../context/AuthContext';
 const Sidebar = () => {
   const { logout } = useAuth();
   return (
-    <aside className="fixed left-0 top-0 h-full w-[250px] bg-primary border-r border-border-subtle z-50 flex flex-col justify-between select-none">
+    <aside className="fixed left-0 top-0 h-full w-[220px] lg:w-[260px] bg-surface-container-low border-r border-border-strong z-50 flex flex-col justify-between select-none font-sans overflow-y-auto overflow-x-hidden transition-all">
       <div className="flex flex-col flex-1 min-h-0">
-        <div className="h-16 flex items-center px-space-md border-b border-primary-container gap-space-sm">
-          <div className="w-7 h-7 rounded-xl bg-surface-card flex items-center justify-center text-primary font-headline-sm text-headline-sm font-semibold">
-            <span className="material-symbols-outlined text-[16px]">terminal</span>
+        <div className="min-h-20 flex items-center px-4 lg:px-6 border-b border-border-strong gap-2 lg:gap-3">
+          <div className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-on-primary">
+            <span className="material-symbols-outlined text-[18px]">terminal</span>
           </div>
           <div className="flex flex-col">
-            <div className="flex items-center gap-space-xs">
-              <span className="font-headline-sm text-title-sm tracking-tight text-on-primary">Career Intelligence</span>
-            </div>
-            <div className="flex items-center">
-              <span className="inline-block font-label-sm text-[10px] uppercase px-1 py-0.5 rounded bg-primary-container text-on-primary-container font-semibold tracking-wider">SYSTEM</span>
-            </div>
+            <span className="font-headline-sm text-text-primary uppercase tracking-widest text-xs">Career Intelligence</span>
           </div>
         </div>
-        <div className="px-space-md pt-space-md pb-space-xs"></div>
-        <nav className="px-space-sm flex flex-col gap-0.5">
+        <div className="px-6 pt-8 pb-2">
+          <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Platform</span>
+        </div>
+        <nav className="px-3 flex flex-col gap-1">
           {mainNav.map((nav) => (
             <NavLink
               key={nav.path}
               to={nav.path}
               className={({ isActive }) =>
-                `flex items-center gap-space-sm px-space-sm py-2 transition-colors font-body-sm text-body-sm rounded-xl ${
+                `flex items-center gap-3 px-3 py-2.5 transition-colors font-body-sm text-sm rounded-sm ${
                   isActive
-                    ? 'bg-primary-container text-on-primary font-title-sm'
-                    : 'text-on-primary-container hover:bg-primary-container hover:text-on-primary'
+                    ? 'bg-secondary text-on-secondary font-medium tracking-wide'
+                    : 'text-text-secondary hover:bg-surface-container-high hover:text-text-primary tracking-wide'
                 }`
               }
             >
@@ -41,20 +38,20 @@ const Sidebar = () => {
           ))}
         </nav>
       </div>
-      <div className="flex flex-col border-t border-primary-container">
-        <div className="px-space-md pt-space-sm pb-space-xs">
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container">Settings & Support</span>
+      <div className="flex flex-col border-t border-border-strong pb-4">
+        <div className="px-6 pt-6 pb-2">
+          <span className="font-label-sm uppercase tracking-widest text-text-tertiary">Settings & Support</span>
         </div>
-        <nav className="px-space-sm flex flex-col gap-0.5">
+        <nav className="px-3 flex flex-col gap-1">
           {settingsNav.map((nav) => (
             <NavLink
               key={nav.path}
               to={nav.path}
               className={({ isActive }) =>
-                `flex items-center gap-space-sm px-space-sm py-2 transition-colors font-body-sm text-body-sm rounded-xl ${
+                `flex items-center gap-3 px-3 py-2.5 transition-colors font-body-sm text-sm rounded-sm ${
                   isActive
-                    ? 'bg-primary-container text-on-primary font-title-sm'
-                    : 'text-on-primary-container hover:bg-primary-container hover:text-on-primary'
+                    ? 'bg-secondary text-on-secondary font-medium tracking-wide'
+                    : 'text-text-secondary hover:bg-surface-container-high hover:text-text-primary tracking-wide'
                 }`
               }
             >
@@ -63,21 +60,20 @@ const Sidebar = () => {
             </NavLink>
           ))}
         </nav>
-        <div className="p-space-sm">
-          <div className="p-space-sm rounded-xl bg-primary-container flex items-center justify-between gap-space-xs">
-            <div className="flex items-center gap-space-sm min-w-0">
+        <div className="px-4 mt-6">
+          <div className="p-3 rounded-sm bg-surface-container flex items-center justify-between gap-2 border border-border-subtle">
+            <div className="flex items-center gap-3 min-w-0">
               <div className="relative flex-shrink-0">
-                <div className="w-8 h-8 rounded-full bg-surface-card flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary text-[18px]">person</span>
+                <div className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center">
+                  <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
                 </div>
-                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-semantic-teal-dark ring-2 ring-primary-container"></span>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-title-sm text-title-sm text-on-primary truncate">Student Account</span>
-                <span className="font-label-sm text-label-sm text-on-primary-container truncate">Online</span>
+                <span className="font-label-md text-text-primary truncate tracking-wide">Student Account</span>
+                <span className="font-label-sm text-text-secondary truncate tracking-wide">Online</span>
               </div>
             </div>
-            <button onClick={logout} className="text-on-primary-container hover:text-on-primary p-1" title="Logout">
+            <button onClick={logout} className="text-text-secondary hover:text-primary p-1 transition-colors" title="Logout">
               <span className="material-symbols-outlined text-[18px]">logout</span>
             </button>
           </div>

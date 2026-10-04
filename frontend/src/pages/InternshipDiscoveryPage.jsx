@@ -5,11 +5,11 @@ import Button from '../components/common/Button';
 import { getInternships, getSavedInternships, saveInternship, unsaveInternship } from '../services/api';
 
 const Chip = ({ children, onClose }) => (
-  <span className="inline-flex items-center gap-1 px-3 py-1 bg-surface text-text-primary rounded-full font-body-sm whitespace-nowrap border border-border-subtle">
+  <span className="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-low text-text-primary rounded-sm font-label-sm uppercase tracking-widest text-[10px] border border-border-strong whitespace-nowrap">
     {children}
     {onClose && (
-      <button onClick={onClose} className="hover:text-semantic-red flex items-center justify-center">
-        <span className="material-symbols-outlined text-[16px]">close</span>
+      <button onClick={onClose} className="hover:text-error flex items-center justify-center transition-colors">
+        <span className="material-symbols-outlined text-[14px]">close</span>
       </button>
     )}
   </span>
@@ -159,14 +159,14 @@ const InternshipDiscoveryPage = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-space-lg">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-headline-lg text-text-primary">Internship Discovery</h1>
-          <p className="font-body-md text-text-secondary">Explore roles matching your AI-analyzed skill profile.</p>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Internship Discovery</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Explore roles matching your AI-analyzed skill profile.</p>
         </div>
-        <div className="flex flex-col items-center justify-center py-16 gap-space-md">
-          <span className="material-symbols-outlined text-[32px] text-text-tertiary animate-spin">progress_activity</span>
-          <span className="font-body-md text-text-secondary">Loading internships...</span>
+        <div className="flex flex-col items-center justify-center py-20 gap-6">
+          <span className="material-symbols-outlined text-[40px] text-text-tertiary animate-spin">progress_activity</span>
+          <span className="font-body-md text-text-secondary tracking-wide">Loading internships...</span>
         </div>
       </div>
     );
@@ -174,15 +174,15 @@ const InternshipDiscoveryPage = () => {
 
   if (error) {
     return (
-      <div className="flex flex-col gap-space-lg">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-headline-lg text-text-primary">Internship Discovery</h1>
-          <p className="font-body-md text-text-secondary">Explore roles matching your AI-analyzed skill profile.</p>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Internship Discovery</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Explore roles matching your AI-analyzed skill profile.</p>
         </div>
-        <Card className="flex flex-col items-center justify-center py-12 gap-space-md text-center">
-          <span className="material-symbols-outlined text-[32px] text-semantic-red">cloud_off</span>
-          <p className="font-body-md text-text-secondary max-w-md">{error}</p>
-          <Button variant="secondary" onClick={() => window.location.reload()}>
+        <Card className="flex flex-col items-center justify-center py-16 gap-6 text-center border-border-strong">
+          <span className="material-symbols-outlined text-[40px] text-error">cloud_off</span>
+          <p className="font-body-md text-text-secondary max-w-lg tracking-wide">{error}</p>
+          <Button variant="secondary" onClick={() => window.location.reload()} className="mt-4 uppercase tracking-widest text-sm">
             Retry
           </Button>
         </Card>
@@ -191,80 +191,82 @@ const InternshipDiscoveryPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-headline-lg text-text-primary">Internship Discovery</h1>
-        <p className="font-body-md text-text-secondary">Explore roles matching your AI-analyzed skill profile.</p>
+    <div className="flex flex-col gap-8 font-sans">
+      <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Internship Discovery</h1>
+        <p className="font-body-lg text-text-secondary tracking-wide">Explore roles matching your AI-analyzed skill profile.</p>
       </div>
 
       {/* Search bar + filter button */}
-      <div className="flex flex-wrap gap-space-md mb-2">
-        <div className="relative flex-1 min-w-[200px]">
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-tertiary">search</span>
+      <div className="flex flex-wrap gap-4 mb-4">
+        <div className="relative flex-1 min-w-[300px]">
+          <span className="material-symbols-outlined absolute left-4 top-3 text-text-tertiary text-[20px]">search</span>
           <input 
             type="text" 
             placeholder="Search roles, companies, or skills..." 
-            className="w-full pl-10 pr-4 py-2 border border-border-subtle rounded-xl bg-surface-card focus:outline-none focus:border-primary-container"
+            className="w-full pl-12 pr-4 py-3 border border-border-strong rounded-sm bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md transition-colors"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="flex flex-wrap gap-space-md flex-shrink-0">
+        <div className="flex flex-wrap gap-4 flex-shrink-0">
           <Button
             variant={showFilters ? "primary" : "secondary"}
-            icon="filter_list"
             onClick={() => setShowFilters(!showFilters)}
+            className="uppercase tracking-widest text-sm py-3 px-6 h-full flex items-center justify-center gap-2"
           >
+            <span className="material-symbols-outlined text-[18px]">filter_list</span>
             Filters
           </Button>
           <Button
             variant="secondary"
-            icon="bookmark"
             onClick={() => navigate('/saved-internships')}
+            className="uppercase tracking-widest text-sm py-3 px-6 h-full flex items-center justify-center gap-2"
           >
-            Saved Internships
+            <span className="material-symbols-outlined text-[18px]">bookmark</span>
+            Saved
           </Button>
         </div>
       </div>
 
       {/* Filter Controls Panel */}
       {showFilters && (
-        <Card className="mb-2 p-4 bg-surface-card">
-          <div className="flex flex-wrap gap-4">
-            <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
-              <label className="font-label-sm uppercase text-text-tertiary">Location</label>
+        <Card className="mb-4 p-6 bg-surface-container-low border-border-strong rounded-sm">
+          <div className="flex flex-wrap gap-6">
+            <div className="flex flex-col gap-2 flex-1 min-w-[200px]">
+              <label className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Location</label>
               <input 
                 type="text" 
                 placeholder="e.g. Bengaluru" 
-                className="w-full px-3 py-1.5 border border-border-subtle rounded-lg bg-surface focus:outline-none focus:border-primary"
+                className="w-full px-4 py-2.5 border border-border-strong rounded-sm bg-surface focus:outline-none focus:border-primary font-body-sm transition-colors"
                 value={filterLocation}
                 onChange={e => setFilterLocation(e.target.value)}
               />
             </div>
-            <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
-              <label className="font-label-sm uppercase text-text-tertiary">Work Mode</label>
+            <div className="flex flex-col gap-2 flex-1 min-w-[200px]">
+              <label className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Work Mode</label>
               <select 
-                className="w-full px-3 py-1.5 border border-border-subtle rounded-lg bg-surface focus:outline-none focus:border-primary"
+                className="w-full px-4 py-2.5 border border-border-strong rounded-sm bg-surface focus:outline-none focus:border-primary font-body-sm transition-colors"
                 value={filterWorkMode}
                 onChange={e => setFilterWorkMode(e.target.value)}
               >
-                <option value="All">All</option>
+                <option value="All">All Modes</option>
                 <option value="Remote">Remote</option>
                 <option value="Hybrid">Hybrid</option>
                 <option value="On-site">On-site</option>
               </select>
             </div>
-            <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
-              <label className="font-label-sm uppercase text-text-tertiary">Min Stipend</label>
+            <div className="flex flex-col gap-2 flex-1 min-w-[200px]">
+              <label className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Minimum Stipend</label>
               <select 
-                className="w-full px-3 py-1.5 border border-border-subtle rounded-lg bg-surface focus:outline-none focus:border-primary"
+                className="w-full px-4 py-2.5 border border-border-strong rounded-sm bg-surface focus:outline-none focus:border-primary font-body-sm transition-colors"
                 value={filterMinStipend}
                 onChange={e => setFilterMinStipend(Number(e.target.value))}
               >
-                <option value={0}>Any</option>
-                <option value={20000}>₹20k/mo</option>
-                <option value={40000}>₹40k/mo</option>
-                <option value={60000}>₹60k/mo</option>
+                <option value={0}>Any Amount</option>
+                <option value={20000}>₹20,000/mo</option>
+                <option value={40000}>₹40,000/mo</option>
+                <option value={60000}>₹60,000/mo</option>
               </select>
             </div>
           </div>
@@ -273,7 +275,7 @@ const InternshipDiscoveryPage = () => {
 
       {/* Active Filter Chips */}
       {(filterLocation || filterWorkMode !== 'All' || filterMinStipend > 0) && (
-        <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+        <div className="flex flex-wrap gap-3 mb-6 border-b border-border-subtle pb-6">
           {filterLocation && (
             <Chip onClose={() => setFilterLocation('')}>Location: {filterLocation}</Chip>
           )}
@@ -288,27 +290,30 @@ const InternshipDiscoveryPage = () => {
 
       {/* ---- Empty state ---- */}
       {filtered.length === 0 ? (
-        <Card className="flex flex-col items-center justify-center py-12 gap-space-md text-center">
-          <span className="material-symbols-outlined text-[32px] text-text-tertiary">search_off</span>
-          <p className="font-body-md text-text-secondary">No internships found. Try adjusting your search or filters.</p>
+        <Card className="flex flex-col items-center justify-center py-20 gap-6 text-center border-border-strong rounded-sm mt-4">
+          <span className="material-symbols-outlined text-[40px] text-text-tertiary">search_off</span>
+          <p className="font-body-lg text-text-secondary tracking-wide">No internships found. Try adjusting your search or filters.</p>
         </Card>
       ) : (
         /* ---- Internship cards ---- */
-        <div className="flex flex-col gap-space-md">
+        <div className="flex flex-col gap-6">
           {filtered.map(internship => (
-            <Card key={internship.id} className="hover:border-border-strong cursor-pointer transition-colors" onClick={() => navigate(`/internships/${internship.id}`)}>
+            <Card key={internship.id} className="hover:border-text-tertiary cursor-pointer transition-colors p-8 rounded-sm border-border-strong" onClick={() => navigate(`/internships/${internship.id}`)}>
               <div className="flex justify-between items-start">
-                <div className="flex items-center gap-space-md mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center font-title-md text-primary-container">
-                    {internship.company ? internship.company.charAt(0) : ''}
+                <div className="flex items-start gap-6 mb-6">
+                  <div className="w-14 h-14 rounded-sm bg-surface-container-low border border-border-strong flex items-center justify-center font-display-sm text-[24px] text-primary">
+                    {internship.company ? internship.company.charAt(0).toUpperCase() : ''}
                   </div>
-                  <div>
-                    <h3 className="font-title-md text-text-primary">{internship.role}</h3>
-                    <p className="font-body-sm text-text-secondary">{internship.company} &bull; {internship.location}</p>
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-baseline gap-3 flex-wrap">
+                      <h3 className="font-display-sm text-[24px] text-text-primary leading-tight m-0">{internship.role}</h3>
+                      <span className="text-border-strong font-label-lg">/</span>
+                      <p className="font-label-lg text-text-secondary tracking-wide m-0">{internship.company}</p>
+                    </div>
                   </div>
                 </div>
                 <button 
-                  className={`p-2 rounded-full hover:bg-surface-container transition-colors ${savedIds.has(internship.id) ? 'text-primary' : 'text-text-tertiary'}`}
+                  className={`p-2 rounded-sm hover:bg-surface-container transition-colors ${savedIds.has(internship.id) ? 'text-primary' : 'text-text-tertiary'}`}
                   onClick={(e) => toggleSave(e, internship.id)}
                   disabled={isProcessingSave.has(internship.id)}
                   title={savedIds.has(internship.id) ? "Unsave Internship" : "Save Internship"}
@@ -319,16 +324,20 @@ const InternshipDiscoveryPage = () => {
                 </button>
               </div>
               
-              <div className="flex flex-wrap gap-x-6 gap-y-2 mb-4 font-body-sm text-text-secondary">
-                <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">payments</span> {internship.stipend}</span>
-                <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">schedule</span> {internship.duration}</span>
+              <div className="flex flex-wrap gap-x-8 gap-y-3 mb-8 font-body-sm text-text-secondary tracking-wide">
+                <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">location_on</span> {internship.location}</span>
+                <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">payments</span> {internship.stipend}</span>
+                <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">schedule</span> {internship.duration}</span>
                 {internship.deadline && (
-                  <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[16px]">timer</span> {internship.deadline}</span>
+                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">timer</span> {internship.deadline}</span>
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-3 border-t border-border-subtle">
-                {internship.required_skills.map(s => <Chip key={s}>{s}</Chip>)}
+              <div className="flex flex-col gap-3 pt-6 border-t border-border-subtle">
+                <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-[10px]">Required Skills</span>
+                <div className="flex flex-wrap gap-2">
+                  {internship.required_skills.map(s => <Chip key={s}>{s}</Chip>)}
+                </div>
               </div>
             </Card>
           ))}
@@ -337,11 +346,11 @@ const InternshipDiscoveryPage = () => {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 flex items-center gap-2 bg-surface border border-border-subtle shadow-lg px-4 py-3 rounded-xl z-50 transition-opacity">
-          {toastType === 'success' && <span className="material-symbols-outlined text-semantic-green">check_circle</span>}
-          {toastType === 'info' && <span className="material-symbols-outlined text-primary">info</span>}
-          {toastType === 'error' && <span className="material-symbols-outlined text-semantic-red">error</span>}
-          <span className="font-body-md text-text-primary">{toastMsg}</span>
+        <div className="fixed bottom-8 right-8 flex items-center gap-3 bg-text-primary text-surface shadow-md px-6 py-4 rounded-sm z-50 transition-opacity">
+          {toastType === 'success' && <span className="material-symbols-outlined text-secondary">check_circle</span>}
+          {toastType === 'info' && <span className="material-symbols-outlined text-primary-container">info</span>}
+          {toastType === 'error' && <span className="material-symbols-outlined text-error">error</span>}
+          <span className="font-label-md uppercase tracking-widest text-xs">{toastMsg}</span>
         </div>
       )}
     </div>

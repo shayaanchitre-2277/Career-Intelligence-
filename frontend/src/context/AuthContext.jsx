@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('student_id');
     setUser(null);
-    navigate('/sign-in');
+    navigate('/');
   };
 
   return (

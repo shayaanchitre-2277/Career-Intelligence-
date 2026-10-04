@@ -1,6 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getApplications, updateApplication, deleteApplication } from '../services/api';
+import Card from '../components/common/Card';
+import Button from '../components/common/Button';
+
+const Chip = ({ children, variant = 'neutral' }) => {
+  const base = "inline-flex items-center gap-2 px-3 py-1 rounded-sm font-label-sm uppercase tracking-widest text-[10px] whitespace-nowrap";
+  const variants = {
+    neutral: "bg-surface-container-low text-text-primary border border-border-strong",
+    amber: "bg-secondary/10 text-secondary border border-secondary/30",
+    red: "bg-error/10 text-error border border-error/30",
+    teal: "bg-text-primary text-surface border border-text-primary",
+    blue: "bg-primary-container text-on-primary-container border border-primary/20",
+    emerald: "bg-emerald-100 text-emerald-800 border border-emerald-300",
+  };
+  return (
+    <span className={`${base} ${variants[variant] || variants.neutral}`}>
+      {children}
+    </span>
+  );
+};
 
 const ApplicationTrackerPage = () => {
   const navigate = useNavigate();
@@ -16,6 +35,18 @@ const ApplicationTrackerPage = () => {
     fetchApplications();
   }, []);
 
+  const fetchApplications = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await getApplications();
+      setApplications(data);
+    } catch (err) {
+      setError('Failed to load applications. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleEdit = (app, overrideStatus = null) => {
     setEditingApp(app);
@@ -63,19 +94,6 @@ const ApplicationTrackerPage = () => {
       }
     } catch (err) {
       alert("Failed to delete application");
-    }
-  };
-
-  const fetchApplications = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const data = await getApplications();
-      setApplications(data);
-    } catch (err) {
-      setError('Failed to load applications. Please try again later.');
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -143,90 +161,99 @@ const ApplicationTrackerPage = () => {
     const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
     
     if (diffDays < 0) {
-      return <span className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full font-medium w-fit inline-block">Interview Passed</span>;
+      return <Chip variant="neutral">Interview Passed</Chip>;
     }
     if (diffDays === 0) {
       return (
-        <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1 w-fit">
+        <Chip variant="amber">
           <span>🔔</span> {app.interview_time ? `Today at ${app.interview_time}` : 'Interview Today'}
-        </span>
+        </Chip>
       );
     }
     if (diffDays === 1) {
       return (
-        <span className="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1 w-fit">
+        <Chip variant="amber">
           <span>🔔</span> {app.interview_time ? `Tomorrow at ${app.interview_time}` : 'Tomorrow'}
-        </span>
+        </Chip>
       );
     }
     if (diffDays <= 7) {
       return (
-        <span className="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full font-medium w-fit inline-block">
+        <Chip variant="teal">
           {app.interview_time ? `In ${diffDays} days · ${app.interview_time}` : `In ${diffDays} days`}
-        </span>
+        </Chip>
       );
     }
 
     const options = { day: 'numeric', month: 'short', year: 'numeric' };
     const dateFormatted = interviewDate.toLocaleDateString('en-GB', options);
     return (
-      <span className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full font-medium w-fit inline-block">
+      <Chip variant="neutral">
         {app.interview_time ? `${dateFormatted} · ${app.interview_time}` : dateFormatted}
-      </span>
+      </Chip>
     );
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusVariant = (status) => {
     switch (status) {
-      case 'Selected': return 'bg-emerald-100 text-emerald-800';
-      case 'Interview': return 'bg-amber-100 text-amber-800';
-      case 'Applied': return 'bg-blue-100 text-blue-800';
-      case 'Rejected': return 'bg-rose-100 text-rose-800';
-      default: return 'bg-slate-100 text-slate-800'; // Saved
+      case 'Selected': return 'emerald';
+      case 'Interview': return 'amber';
+      case 'Applied': return 'blue';
+      case 'Rejected': return 'red';
+      default: return 'neutral'; // Saved
     }
   };
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Application Tracker</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Track your internship applications and interview progress.</p>
+        </div>
+        <div className="flex flex-col items-center justify-center py-20 gap-6">
+          <span className="material-symbols-outlined text-[40px] text-text-tertiary animate-spin">progress_activity</span>
+          <span className="font-body-md text-text-secondary tracking-wide">Loading applications...</span>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-rose-50 text-rose-800 p-4 rounded-lg">
-        {error}
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Application Tracker</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Track your internship applications and interview progress.</p>
+        </div>
+        <Card className="flex flex-col items-center justify-center py-16 gap-6 text-center border-border-strong rounded-sm bg-surface">
+          <span className="material-symbols-outlined text-[40px] text-error">cloud_off</span>
+          <p className="font-body-md text-text-secondary max-w-lg tracking-wide">{error}</p>
+          <Button variant="secondary" onClick={fetchApplications} className="uppercase tracking-widest text-xs mt-2">
+            Retry
+          </Button>
+        </Card>
       </div>
     );
   }
 
   if (applications.length === 0) {
     return (
-      <div className="space-y-6 max-w-5xl mx-auto">
-        <div className="flex justify-between items-end">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900 mb-1">Application Tracker</h1>
-            <p className="text-slate-600">Track your internship applications and interview progress.</p>
-          </div>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Application Tracker</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Track your internship applications and interview progress.</p>
         </div>
-        
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-sm">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 text-slate-400 mb-4">
-            <span className="material-symbols-outlined text-3xl">fact_check</span>
+        <Card className="flex flex-col items-center justify-center py-20 gap-6 text-center border-border-strong rounded-sm bg-surface">
+          <span className="material-symbols-outlined text-[48px] text-text-tertiary">fact_check</span>
+          <div className="flex flex-col gap-2 mb-4">
+            <h3 className="font-display-sm text-[24px] text-text-primary m-0">No applications yet</h3>
+            <p className="font-body-md text-text-secondary max-w-lg tracking-wide">You haven't tracked any applications. Save or apply to internships to see them here.</p>
           </div>
-          <h3 className="text-lg font-medium text-slate-900 mb-2">No applications yet.</h3>
-          <p className="text-slate-500 mb-6 max-w-md mx-auto">
-            You haven't tracked any applications. Save or apply to internships to see them here.
-          </p>
-          <button 
-            onClick={() => navigate('/internships')}
-            className="px-6 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-sm"
-          >
+          <Button variant="primary" onClick={() => navigate('/internships')} className="uppercase tracking-widest text-xs">
             Browse Internships
-          </button>
-        </div>
+          </Button>
+        </Card>
       </div>
     );
   }
@@ -237,79 +264,79 @@ const ApplicationTrackerPage = () => {
   const filterOptions = ['All', 'Saved', 'Applied', 'Interview', 'Selected', 'Rejected'];
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-12">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 mb-1">Application Tracker</h1>
-        <p className="text-slate-600">Track your internship applications and interview progress.</p>
+    <div className="flex flex-col gap-10 font-sans pb-12 relative">
+      <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Application Tracker</h1>
+        <p className="font-body-lg text-text-secondary tracking-wide">Track your internship applications and interview progress.</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {Object.entries(counts).map(([label, count]) => (
-          <div key={label} className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm text-center">
-            <div className="text-2xl font-bold text-slate-900 mb-1">{count}</div>
-            <div className="text-sm font-medium text-slate-500">{label}</div>
-          </div>
+          <Card key={label} className="p-6 border-border-strong rounded-sm bg-surface text-center flex flex-col items-center gap-2">
+            <span className="font-display-md text-[32px] text-text-primary leading-none m-0">{count}</span>
+            <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">{label}</span>
+          </Card>
         ))}
       </div>
 
-      <div className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-900">Upcoming Interviews</h2>
+      <div className="flex flex-col gap-6">
+        <h2 className="font-display-sm text-[24px] text-text-primary m-0">Upcoming Interviews</h2>
         {upcomingInterviews.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {upcomingInterviews.map(app => {
               const [y, m, d] = app.interview_date.split('-');
               const iDate = new Date(y, m - 1, d);
               const dateFmt = iDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
               return (
-                <div key={app.id} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                <Card key={app.id} className="p-6 border-border-strong rounded-sm bg-surface flex flex-col justify-between">
                   <div>
-                    <h3 className="font-semibold text-slate-900 leading-tight mb-1 line-clamp-1">{app.internship.title}</h3>
-                    <p className="text-sm text-slate-500 mb-4">{app.internship.company}</p>
+                    <h3 className="font-display-sm text-[20px] text-text-primary leading-tight m-0 line-clamp-1">{app.internship.title}</h3>
+                    <p className="font-label-md text-text-secondary mt-1 mb-4 uppercase tracking-widest text-[10px]">{app.internship.company}</p>
                     
-                    <div className="text-sm text-slate-600 mb-4">
-                      <div className="font-medium mb-1">Interview:</div>
-                      <div>
+                    <div className="flex flex-col gap-1 font-body-sm text-text-secondary tracking-wide mb-6">
+                      <span className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Interview Schedule</span>
+                      <span>
                         {dateFmt}
                         {app.interview_time && ` · ${app.interview_time}`}
-                      </div>
+                      </span>
                     </div>
                   </div>
                 
-                  <div className="flex justify-between items-center mt-2">
+                  <div className="flex justify-between items-end mt-4 pt-4 border-t border-border-subtle">
                     <div>
                       {renderReminderLabel(app)}
                     </div>
                     <button
                       onClick={() => handleEdit(app)}
-                      className="text-indigo-600 hover:text-indigo-800 text-sm font-medium"
+                      className="font-label-md uppercase tracking-widest text-[10px] text-primary hover:text-text-primary transition-colors"
                     >
                       Edit
                     </button>
                   </div>
-                </div>
+                </Card>
               );
             })}
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-slate-200 p-8 text-center shadow-sm">
-            <h3 className="text-slate-900 font-medium mb-1">No upcoming interviews</h3>
-            <p className="text-slate-500 text-sm">Interview dates you add to your applications will appear here.</p>
-          </div>
+          <Card className="p-8 border-border-strong rounded-sm bg-surface text-center flex flex-col items-center justify-center gap-2">
+            <span className="font-body-md text-text-primary tracking-wide">No upcoming interviews</span>
+            <span className="font-body-sm text-text-secondary tracking-wide">Interview dates you add to your applications will appear here.</span>
+          </Card>
         )}
       </div>
 
-      <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold text-slate-900">Applications</h2>
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 className="font-display-sm text-[24px] text-text-primary m-0">All Applications</h2>
           <div className="flex flex-wrap gap-2">
             {filterOptions.map(option => (
               <button
                 key={option}
                 onClick={() => setFilter(option)}
-                className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
+                className={`px-4 py-2 font-label-md uppercase tracking-widest text-[10px] border transition-colors ${
                   filter === option 
-                    ? 'bg-slate-800 text-white shadow-sm' 
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-text-primary text-surface border-text-primary' 
+                    : 'bg-transparent text-text-secondary border-border-strong hover:bg-surface-container-low hover:text-text-primary'
                 }`}
               >
                 {option}
@@ -318,63 +345,65 @@ const ApplicationTrackerPage = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <Card className="border-border-strong rounded-sm bg-surface overflow-hidden p-0">
           {filteredApps.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-500 uppercase tracking-wider">
-                    <th className="px-6 py-4">Internship</th>
-                    <th className="px-6 py-4">Company</th>
-                    <th className="px-6 py-4">Status</th>
-                    <th className="px-6 py-4">Applied On</th>
-                    <th className="px-6 py-4">Interview</th>
-                    <th className="px-6 py-4 text-right">Actions</th>
+                  <tr className="bg-surface-container-low border-b border-border-strong font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">
+                    <th className="px-6 py-4 font-normal">Internship</th>
+                    <th className="px-6 py-4 font-normal">Company</th>
+                    <th className="px-6 py-4 font-normal">Status</th>
+                    <th className="px-6 py-4 font-normal">Applied On</th>
+                    <th className="px-6 py-4 font-normal">Interview</th>
+                    <th className="px-6 py-4 font-normal text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border-subtle">
                   {filteredApps.map(app => (
-                    <tr key={app.id} className="hover:bg-slate-50/50 transition-colors">
+                    <tr key={app.id} className="hover:bg-surface-container-low transition-colors group">
                       <td className="px-6 py-4">
-                        <div className="font-medium text-slate-900">{app.internship.title}</div>
+                        <div className="font-body-md text-text-primary tracking-wide">{app.internship.title}</div>
                       </td>
-                      <td className="px-6 py-4 text-slate-600">{app.internship.company}</td>
+                      <td className="px-6 py-4 font-body-sm text-text-secondary tracking-wide">{app.internship.company}</td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium ${getStatusBadge(app.status)}`}>
+                        <Chip variant={getStatusVariant(app.status)}>
                           {app.status}
-                        </span>
+                        </Chip>
                       </td>
-                      <td className="px-6 py-4 text-slate-600 whitespace-nowrap">
+                      <td className="px-6 py-4 font-body-sm text-text-secondary tracking-wide whitespace-nowrap">
                         {app.status === 'Saved' || !app.applied_at 
                           ? '—' 
                           : new Date(app.applied_at).toLocaleDateString()}
                       </td>
-                      <td className="px-6 py-4 text-slate-600 whitespace-nowrap">
+                      <td className="px-6 py-4 font-body-sm text-text-secondary tracking-wide whitespace-nowrap">
                         {!app.interview_date
                           ? '—'
                           : (
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-col gap-0.5">
                               <span>{new Date(app.interview_date).toLocaleDateString()}</span>
-                              {app.interview_time && <span className="text-slate-400 text-sm">at {app.interview_time}</span>}
+                              {app.interview_time && <span className="text-text-tertiary text-xs">at {app.interview_time}</span>}
                             </div>
                           )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right">
-                        {app.status === 'Saved' ? (
+                        <div className="flex items-center justify-end gap-4">
+                          {app.status === 'Saved' ? (
+                            <button
+                              onClick={() => handleEdit(app, 'Applied')}
+                              className="font-label-sm uppercase tracking-widest text-[10px] text-primary hover:text-text-primary transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
+                            >
+                              Mark Applied
+                            </button>
+                          ) : null}
                           <button
-                            onClick={() => handleEdit(app, 'Applied')}
-                            className="text-indigo-600 hover:text-indigo-800 text-sm font-medium mr-4"
+                            onClick={() => handleEdit(app)}
+                            className="p-2 text-text-tertiary hover:text-primary transition-colors inline-flex"
+                            title="Edit Application"
                           >
-                            Mark as Applied
+                            <span className="material-symbols-outlined text-[20px]">edit</span>
                           </button>
-                        ) : null}
-                        <button
-                          onClick={() => handleEdit(app)}
-                          className="p-1.5 text-slate-400 hover:text-indigo-600 rounded-md hover:bg-slate-100 transition-colors inline-flex"
-                          title="Edit Application"
-                        >
-                          <span className="material-symbols-outlined text-[20px]">edit</span>
-                        </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -382,30 +411,30 @@ const ApplicationTrackerPage = () => {
               </table>
             </div>
           ) : (
-            <div className="p-8 text-center text-slate-500">
-              No applications match the "{filter}" filter.
+            <div className="p-12 text-center">
+              <span className="font-body-md text-text-secondary tracking-wide">No applications match the "{filter}" filter.</span>
             </div>
           )}
-        </div>
+        </Card>
       </div>
 
       {editingApp && (
-        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold text-slate-900">Edit Application</h3>
-              <button onClick={handleCloseModal} className="text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 bg-text-primary/20 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <Card className="max-w-md w-full p-8 border-border-strong rounded-sm bg-surface shadow-lg relative">
+            <div className="flex justify-between items-center mb-6 pb-4 border-b border-border-subtle">
+              <h3 className="font-display-sm text-[24px] text-text-primary m-0">Edit Application</h3>
+              <button onClick={handleCloseModal} className="text-text-tertiary hover:text-text-primary transition-colors">
                 <span className="material-symbols-outlined">close</span>
               </button>
             </div>
             
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Status</label>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <div className="flex flex-col gap-2">
+                <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Status</label>
                 <select 
                   value={formData.status} 
                   onChange={(e) => setFormData({...formData, status: e.target.value})}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors appearance-none"
                 >
                   <option value="Saved">Saved</option>
                   <option value="Applied">Applied</option>
@@ -416,84 +445,84 @@ const ApplicationTrackerPage = () => {
               </div>
               
               {['Applied', 'Interview', 'Selected', 'Rejected'].includes(formData.status) && (
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Applied Date</label>
+                <div className="flex flex-col gap-2">
+                  <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Applied Date</label>
                   <input 
                     type="date" 
                     value={formData.applied_at} 
                     onChange={(e) => setFormData({...formData, applied_at: e.target.value})}
-                    className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors appearance-none"
                   />
                 </div>
               )}
               
               {['Interview', 'Selected', 'Rejected'].includes(formData.status) && (
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Interview Date</label>
+                  <div className="flex flex-col gap-2">
+                    <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Interview Date</label>
                     <input 
                       type="date" 
                       value={formData.interview_date} 
                       onChange={(e) => setFormData({...formData, interview_date: e.target.value})}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors appearance-none"
                     />
                   </div>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Interview Time</label>
+                  <div className="flex flex-col gap-2">
+                    <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Interview Time</label>
                     <input 
                       type="time" 
                       value={formData.interview_time} 
                       onChange={(e) => setFormData({...formData, interview_time: e.target.value})}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors appearance-none"
                     />
                   </div>
                 </div>
               )}
               
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+              <div className="flex flex-col gap-2">
+                <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Notes</label>
                 <textarea 
                   value={formData.notes} 
                   onChange={(e) => setFormData({...formData, notes: e.target.value})}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[80px]"
+                  className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors min-h-[100px] resize-y"
                   placeholder="Any additional notes..."
                 ></textarea>
               </div>
               
-              <div className="flex justify-between items-center pt-4 border-t border-slate-100">
+              <div className="flex justify-between items-center pt-6 mt-2 border-t border-border-subtle">
                 <button 
                   type="button" 
                   onClick={() => handleDelete(editingApp.internship.id)}
-                  className="text-rose-600 hover:text-rose-700 text-sm font-medium flex items-center gap-1"
+                  className="font-label-sm uppercase tracking-widest text-[10px] text-error hover:text-error/80 transition-colors flex items-center gap-1"
                 >
-                  <span className="material-symbols-outlined text-[18px]">delete</span>
+                  <span className="material-symbols-outlined text-[16px]">delete</span>
                   Remove
                 </button>
                 
-                <div className="flex gap-2">
-                  <button 
-                    type="button" 
+                <div className="flex gap-4">
+                  <Button 
+                    variant="ghost" 
                     onClick={handleCloseModal}
-                    className="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200"
+                    className="uppercase tracking-widest text-xs"
                   >
                     Cancel
-                  </button>
-                  <button 
+                  </Button>
+                  <Button 
+                    variant="primary" 
                     type="submit" 
                     disabled={isSaving}
-                    className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-70"
+                    className="uppercase tracking-widest text-xs"
                   >
                     {isSaving ? 'Saving...' : 'Save Changes'}
-                  </button>
+                  </Button>
                 </div>
               </div>
             </form>
-          </div>
+          </Card>
         </div>
       )}
     </div>
   );
 };
-
 
 export default ApplicationTrackerPage;

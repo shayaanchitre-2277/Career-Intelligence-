@@ -1,8 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { getCareerRoadmap } from '../services/api';
 import Card from '../components/common/Card';
-import Badge from '../components/common/Badge';
 import { useAuth } from '../context/AuthContext';
+
+const Chip = ({ children, variant = 'neutral' }) => {
+  const base = "inline-flex items-center gap-2 px-3 py-1 rounded-sm font-label-sm uppercase tracking-widest text-[10px] whitespace-nowrap";
+  const variants = {
+    neutral: "bg-surface-container-low text-text-primary border border-border-strong",
+    amber: "bg-secondary/10 text-secondary border border-secondary/30",
+    red: "bg-error/10 text-error border border-error/30",
+    teal: "bg-text-primary text-surface border border-text-primary",
+  };
+  return (
+    <span className={`${base} ${variants[variant]}`}>
+      {children}
+    </span>
+  );
+};
 
 const CareerRoadmapPage = () => {
   const { user } = useAuth();
@@ -31,18 +45,30 @@ const CareerRoadmapPage = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 gap-4">
-        <span className="material-symbols-outlined text-[32px] text-text-tertiary animate-spin">progress_activity</span>
-        <span className="font-body-md text-text-secondary">Generating Personalized Roadmap...</span>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Roadmap</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Your personalized learning path.</p>
+        </div>
+        <div className="flex flex-col items-center justify-center py-20 gap-6">
+          <span className="material-symbols-outlined text-[40px] text-text-tertiary animate-spin">progress_activity</span>
+          <span className="font-body-md text-text-secondary tracking-wide">Generating Personalized Roadmap...</span>
+        </div>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 gap-4 text-center">
-        <span className="material-symbols-outlined text-[32px] text-semantic-red">cloud_off</span>
-        <p className="font-body-md text-text-secondary">{error}</p>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Roadmap</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Your personalized learning path.</p>
+        </div>
+        <Card className="flex flex-col items-center justify-center py-16 gap-6 text-center border-border-strong rounded-sm bg-surface">
+          <span className="material-symbols-outlined text-[40px] text-error">cloud_off</span>
+          <p className="font-body-md text-text-secondary max-w-lg tracking-wide">{error}</p>
+        </Card>
       </div>
     );
   }
@@ -51,16 +77,16 @@ const CareerRoadmapPage = () => {
 
   if (roadmap.length === 0) {
     return (
-      <div className="flex flex-col gap-space-lg">
-        <div className="flex flex-col gap-2 mb-4">
-          <h1 className="font-headline-lg text-text-primary">Career Roadmap</h1>
-          <p className="font-body-md text-text-secondary">Your personalized learning path based on your skill gaps.</p>
+      <div className="flex flex-col gap-8 font-sans">
+        <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+          <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Roadmap</h1>
+          <p className="font-body-lg text-text-secondary tracking-wide">Your personalized learning path based on your skill gaps.</p>
         </div>
-        <Card>
-          <div className="flex flex-col items-center justify-center py-12 gap-3 text-center">
-            <span className="material-symbols-outlined text-[40px] text-semantic-teal-dark">verified</span>
-            <p className="font-title-md text-text-primary">You are ready!</p>
-            <p className="font-body-sm text-text-secondary max-w-md">
+        <Card className="flex flex-col items-center justify-center py-20 gap-6 text-center border-border-strong rounded-sm bg-surface">
+          <span className="material-symbols-outlined text-[48px] text-text-primary">verified</span>
+          <div className="flex flex-col gap-2">
+            <h3 className="font-display-sm text-[24px] text-text-primary m-0">You are ready!</h3>
+            <p className="font-body-md text-text-secondary max-w-lg tracking-wide">
               You have no major skill gaps for your recommended internships. Keep building projects and applying!
             </p>
           </div>
@@ -73,75 +99,87 @@ const CareerRoadmapPage = () => {
   const recommendedNext = roadmap[0];
 
   return (
-    <div className="flex flex-col gap-space-lg">
-      <div className="flex flex-col gap-2 mb-4">
-        <h1 className="font-headline-lg text-text-primary">Career Roadmap</h1>
-        <p className="font-body-md text-text-secondary">Your personalized learning path generated from your skill gaps.</p>
+    <div className="flex flex-col gap-8 font-sans">
+      <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
+        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Roadmap</h1>
+        <p className="font-body-lg text-text-secondary tracking-wide">Your personalized learning path generated from your skill gaps.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
-          <Card title="Milestone Timeline">
-            <div className="mt-6 border-l-2 border-border-subtle ml-4 space-y-8">
-              {roadmap.map((stage, idx) => (
-                <div key={idx} className="relative pl-8">
-                  <div className={`absolute -left-[11px] top-0 w-5 h-5 rounded-full ring-4 ring-surface-card flex items-center justify-center
-                    ${stage.status === 'Completed' ? 'bg-semantic-teal-dark' : 
-                      stage.status === 'Active' ? 'bg-primary border-2 border-primary-container' : 'bg-surface-container'}`}>
-                    {stage.status === 'Completed' && <span className="material-symbols-outlined text-[12px] text-on-primary">check</span>}
-                  </div>
-                  
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
-                    <h3 className="font-title-md text-text-primary">{stage.skill}</h3>
-                    <div className="flex gap-2">
-                      <Badge variant={stage.priority === 'HIGH' ? 'red' : stage.priority === 'MEDIUM' ? 'amber' : 'neutral'}>
-                        {stage.priority} PRIORITY
-                      </Badge>
-                      <Badge variant={stage.status === 'Completed' ? 'teal' : stage.status === 'Active' ? 'amber' : 'neutral'}>
-                        {stage.status}
-                      </Badge>
-                      <Badge variant="neutral">
-                        ~{stage.estimated_days} days
-                      </Badge>
+          <div className="flex flex-col gap-4">
+            <h3 className="font-label-md uppercase tracking-widest text-xs text-text-tertiary">Milestone Timeline</h3>
+            <Card className="p-8 lg:p-12 border-border-strong rounded-sm bg-surface">
+              <div className="border-l border-border-strong ml-6 space-y-12">
+                {roadmap.map((stage, idx) => (
+                  <div key={idx} className="relative pl-10">
+                    {/* Timeline Node */}
+                    <div className={`absolute -left-[9px] top-1 w-4 h-4 rounded-sm flex items-center justify-center
+                      ${stage.status === 'Completed' ? 'bg-text-primary border border-text-primary' : 
+                        stage.status === 'Active' ? 'bg-surface border-2 border-secondary' : 'bg-surface-container-low border border-border-strong'}`}>
+                      {stage.status === 'Completed' && <span className="material-symbols-outlined text-[10px] text-surface">check</span>}
                     </div>
+                    
+                    <div className="flex flex-col xl:flex-row xl:items-start gap-4 mb-4">
+                      <h3 className="font-display-sm text-[24px] text-text-primary m-0 leading-none">{stage.skill}</h3>
+                      <div className="flex flex-wrap gap-2 xl:pt-1">
+                        <Chip variant={stage.priority === 'HIGH' ? 'red' : stage.priority === 'MEDIUM' ? 'amber' : 'neutral'}>
+                          {stage.priority}
+                        </Chip>
+                        <Chip variant={stage.status === 'Completed' ? 'teal' : stage.status === 'Active' ? 'amber' : 'neutral'}>
+                          {stage.status}
+                        </Chip>
+                        <Chip variant="neutral">
+                          ~{stage.estimated_days} days
+                        </Chip>
+                      </div>
+                    </div>
+                    
+                    <p className="font-body-md text-text-secondary mb-6 tracking-wide leading-relaxed">
+                      {stage.learning_objective}
+                    </p>
+                    
+                    <ul className="space-y-3 mt-4">
+                      {stage.tasks.map((task, tIdx) => (
+                        <li key={tIdx} className="flex items-start gap-3 font-body-sm text-text-secondary bg-surface-container-low p-4 rounded-sm border border-border-subtle tracking-wide">
+                          <span className="material-symbols-outlined text-[18px] text-text-tertiary mt-0.5">
+                            {stage.status === 'Completed' ? 'check_box' : stage.status === 'Active' ? 'radio_button_unchecked' : 'lock'}
+                          </span>
+                          <span className="leading-relaxed">{task}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  
-                  <p className="font-body-sm text-text-secondary mb-3">
-                    {stage.learning_objective}
-                  </p>
-                  
-                  <ul className="space-y-2 mt-3">
-                    {stage.tasks.map((task, tIdx) => (
-                      <li key={tIdx} className="flex items-center gap-2 font-body-sm text-text-secondary bg-canvas-bg p-2 rounded-lg border border-border-subtle">
-                        <span className="material-symbols-outlined text-[16px] text-text-tertiary">
-                          {stage.status === 'Completed' ? 'check_box' : stage.status === 'Active' ? 'radio_button_unchecked' : 'lock'}
-                        </span>
-                        {task}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </Card>
+                ))}
+              </div>
+            </Card>
+          </div>
         </div>
         
         <div>
-          <Card title="Build While You Learn" subtitle="Project Specs">
-            <div className="mt-4 space-y-4">
-              {recommendedNext && (
-                <div className="p-3 bg-surface-container-low border border-border-subtle rounded-xl">
-                  <div className="flex justify-between items-start mb-1">
-                    <h4 className="font-title-sm text-text-primary">{recommendedNext.skill} Project</h4>
-                  </div>
-                  <p className="font-body-sm text-text-secondary mt-1 mb-3">
-                    {recommendedNext.project_task}
-                  </p>
-                  <Badge variant="amber">Recommended Next</Badge>
+          <div className="flex flex-col gap-4">
+            <h3 className="font-label-md uppercase tracking-widest text-xs text-text-tertiary">Build While You Learn</h3>
+            <Card className="p-8 border-border-strong rounded-sm bg-surface">
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                  <h4 className="font-display-sm text-[24px] text-text-primary m-0">Project Specs</h4>
+                  <p className="font-body-sm text-text-secondary tracking-wide">Apply your new skills with hands-on projects.</p>
                 </div>
-              )}
-            </div>
-          </Card>
+                
+                {recommendedNext && (
+                  <div className="p-6 bg-surface-container-low border border-border-strong rounded-sm flex flex-col gap-4">
+                    <h4 className="font-label-md uppercase tracking-widest text-xs text-text-primary">{recommendedNext.skill} Project</h4>
+                    <p className="font-body-md text-text-secondary leading-relaxed tracking-wide m-0">
+                      {recommendedNext.project_task}
+                    </p>
+                    <div className="pt-2">
+                      <Chip variant="amber">Recommended Next</Chip>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </Card>
+          </div>
         </div>
       </div>
     </div>

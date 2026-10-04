@@ -9,7 +9,7 @@ const Button = ({
   disabled = false,
   type = 'button'
 }) => {
-  const baseClasses = "inline-flex items-center justify-center gap-1.5 transition-colors font-title-sm text-title-sm px-space-sm py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primary-container";
+  const baseClasses = "inline-flex items-center justify-center gap-1.5 transition-colors font-title-sm text-title-sm px-space-sm py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-primary-container";
   
   const variants = {
     primary: "bg-primary-container text-on-primary hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed",
