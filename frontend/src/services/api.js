@@ -264,6 +264,22 @@ export async function addGitHubSkills(studentId, skills) {
 }
 
 // ---------------------------------------------------------------------------
+// Codeforces Intelligence API
+// ---------------------------------------------------------------------------
+
+export async function getCodeforcesProfile(studentId) {
+  return get(`/api/codeforces/${studentId}`);
+}
+
+export async function updateCodeforcesHandle(studentId, codeforces_handle) {
+  return put(`/api/codeforces/${studentId}`, { codeforces_handle });
+}
+
+export async function addCodeforcesSkills(studentId, skills) {
+  return post(`/api/codeforces/${studentId}/skills`, { skills });
+}
+
+// ---------------------------------------------------------------------------
 // Health
 // ---------------------------------------------------------------------------
 

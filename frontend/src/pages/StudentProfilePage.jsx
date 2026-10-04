@@ -455,6 +455,14 @@ const StudentProfilePage = () => {
                 <Badge variant="teal">Connected</Badge>
               </div>
               <div className="flex items-center justify-between">
+                <span className="font-body-sm text-text-secondary">Codeforces Sync</span>
+                {student.codeforces_handle ? (
+                  <Badge variant="teal">Connected</Badge>
+                ) : (
+                  <Badge variant="amber">Not Connected</Badge>
+                )}
+              </div>
+              <div className="flex items-center justify-between">
                 <span className="font-body-sm text-text-secondary">Resume Parse</span>
                 <Badge variant="teal">Complete</Badge>
               </div>

@@ -397,8 +397,8 @@ const DashboardPage = () => {
                   <span className="material-symbols-outlined text-[18px]">code_blocks</span>
                 </div>
                 <div>
-                  <h2 className="font-headline-sm text-headline-sm text-text-primary">GitHub Intelligence</h2>
-                  <p className="font-body-sm text-body-sm text-text-secondary">Project portfolio and code contribution insights.</p>
+                  <h2 className="font-headline-sm text-headline-sm text-text-primary">Coding Intelligence</h2>
+                  <p className="font-body-sm text-body-sm text-text-secondary">GitHub & Codeforces insights.</p>
                 </div>
               </div>
             </div>
@@ -448,8 +448,8 @@ const DashboardPage = () => {
             <p className="font-body-sm text-body-sm text-text-tertiary mt-space-md italic">GitHub project insights are used as supporting signals alongside your coursework and project portfolio.</p>
           </div>
           <div className="pt-space-md border-t border-border-subtle mt-space-md">
-            <Link to="/github-intelligence" className="font-title-sm text-title-sm text-primary hover:underline flex items-center gap-1">
-              <span>View GitHub repository audit</span>
+            <Link to="/github" className="font-title-sm text-title-sm text-primary hover:underline flex items-center gap-1">
+              <span>View full coding intelligence</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>

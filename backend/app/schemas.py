@@ -16,6 +16,7 @@ class StudentBase(BaseModel):
     location: Optional[str] = None
     profile_completion: float = Field(default=0.0, ge=0.0, le=100.0)
     github_username: Optional[str] = None
+    codeforces_handle: Optional[str] = None
 
 
 class StudentCreate(StudentBase):
@@ -40,6 +41,9 @@ class StudentSkillsUpdate(BaseModel):
 
 class GitHubUsernameUpdate(BaseModel):
     github_username: str
+
+class CodeforcesHandleUpdate(BaseModel):
+    codeforces_handle: str
 
 
 class Student(StudentBase):

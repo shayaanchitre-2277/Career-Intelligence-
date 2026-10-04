@@ -1,6 +1,17 @@
 from typing import List
 import re
 
+CF_TAG_MAPPING = {
+    "dp": ["dynamic programming", "algorithms"],
+    "graphs": ["graph algorithms", "graphs", "algorithms", "data structures"],
+    "greedy": ["greedy algorithms", "algorithms"],
+    "binary search": ["binary search", "algorithms"],
+    "data structures": ["data structures"],
+    "trees": ["trees", "data structures", "algorithms"],
+    "strings": ["string algorithms", "algorithms"],
+    "algorithms": ["algorithms"]
+}
+
 def calculate_recommendations(student, internships) -> List[dict]:
     """
     Simple explainable recommendation engine.
@@ -90,7 +101,28 @@ def calculate_recommendations(student, internships) -> List[dict]:
         elif "hybrid" in mode:
             loc_score = 5
             
-        final_score = skill_score + goal_score + loc_score
+        # 4. Codeforces Signal (Limited Weight: max 3%)
+        cf_score = 0
+        matched_cf_terms = set()
+        if getattr(student, "codeforces_handle", None):
+            cf_tags_present = [s for s in student_skills_normalized if s in CF_TAG_MAPPING]
+            if cf_tags_present:
+                search_text = (internship.title or "").lower() + " " + (internship.description or "").lower()
+                req_skills_lower = [rs.strip().lower() for rs in req_skills]
+                for tag in cf_tags_present:
+                    for term in CF_TAG_MAPPING[tag]:
+                        if term in req_skills_lower or term in search_text:
+                            matched_cf_terms.add(term)
+
+                num_matches = len(matched_cf_terms)
+                if num_matches >= 3:
+                    cf_score = 3
+                elif num_matches == 2:
+                    cf_score = 2
+                elif num_matches == 1:
+                    cf_score = 1
+
+        final_score = min(100, skill_score + goal_score + loc_score + cf_score)
         
         # Generate an explainable reason
         reasons = []
@@ -98,13 +130,17 @@ def calculate_recommendations(student, internships) -> List[dict]:
             reasons.append("Strong skill match.")
         elif skill_score >= 20:
             reasons.append("Good baseline of required skills.")
-            
+
         if goal_score >= 15:
             reasons.append("Aligns with your career goal.")
-            
+
         if loc_score == 10 and "remote" in mode:
             reasons.append("Flexible remote work.")
-            
+
+        if cf_score > 0:
+            formatted_terms = ", ".join(sorted(matched_cf_terms)).title()
+            reasons.append(f"Codeforces skills align with {formatted_terms}.")
+
         why_recommended = " ".join(reasons) if reasons else "Could be a great learning opportunity."
         
         results.append({

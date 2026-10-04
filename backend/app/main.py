@@ -12,7 +12,7 @@ load_dotenv()
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
-from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume, github, projects, auth, saved_internships, applications
+from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume, github, codeforces, projects, auth, saved_internships, applications
 
 # ---------------------------------------------------------------------------
 # Create all database tables (runs once at startup if tables don't exist)
@@ -60,6 +60,7 @@ app.include_router(skill_gaps.router)
 app.include_router(career_roadmap.router)
 app.include_router(resume.router)
 app.include_router(github.router)
+app.include_router(codeforces.router)
 app.include_router(projects.router)
 app.include_router(saved_internships.router)
 app.include_router(applications.router)

@@ -5,9 +5,11 @@ import Button from '../components/common/Button';
 import TextInput from '../components/forms/TextInput';
 import { getGitHubProfile, updateGitHubUsername, addGitHubSkills } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import CodeforcesIntelligence from '../components/profile/CodeforcesIntelligence';
 
 const GitHubIntelligencePage = () => {
   const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState('github');
   const [username, setUsername] = useState('');
   const [githubData, setGithubData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -110,10 +112,27 @@ const GitHubIntelligencePage = () => {
   return (
     <div className="flex flex-col gap-space-lg">
       <div className="flex flex-col gap-2 mb-4">
-        <h1 className="font-headline-lg text-text-primary">GitHub Intelligence</h1>
-        <p className="font-body-md text-text-secondary">Connect your GitHub account to analyze your coding activity.</p>
+        <h1 className="font-headline-lg text-text-primary">Coding Intelligence</h1>
+        <p className="font-body-md text-text-secondary">Connect your GitHub and Codeforces accounts to analyze your coding activity.</p>
       </div>
 
+      {/* Sticky Tab Navigation */}
+      <div className="sticky top-0 z-10 bg-background pt-2 pb-0 border-b border-border-light flex gap-6">
+        <button
+          onClick={() => setActiveTab('github')}
+          className={`font-label-lg pb-3 px-1 border-b-2 transition-colors ${activeTab === 'github' ? 'border-primary text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'}`}
+        >
+          GitHub Intelligence
+        </button>
+        <button
+          onClick={() => setActiveTab('codeforces')}
+          className={`font-label-lg pb-3 px-1 border-b-2 transition-colors ${activeTab === 'codeforces' ? 'border-primary text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'}`}
+        >
+          Codeforces Intelligence
+        </button>
+      </div>
+
+      {activeTab === 'github' && (
       <Card>
         <form onSubmit={handleSave} className="flex gap-4 items-end mb-6">
            <div className="flex-1">
@@ -299,6 +318,11 @@ const GitHubIntelligencePage = () => {
           </>
         )}
       </Card>
+      )}
+
+      {activeTab === 'codeforces' && (
+        <CodeforcesIntelligence />
+      )}
     </div>
   );
 };
