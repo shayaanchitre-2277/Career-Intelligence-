@@ -3,7 +3,7 @@ Career Roadmap Service
 ======================
 Generates a personalized learning roadmap based on a student's actual skill gaps.
 """
-from sqlalchemy.orm import Session
+from typing import List
 from app.services.skill_gap_service import calculate_skill_gaps
 
 # Predefined learning content for common skills
@@ -128,13 +128,13 @@ SKILL_CONTENT_MAPPING = {
 }
 
 
-def generate_career_roadmap(student_id: int, db: Session) -> dict:
+def generate_career_roadmap(student: dict, internships: List[dict]) -> dict:
     """
     Generate a dynamic learning roadmap based on the student's current skill gaps.
     Preserves priority ordering from the skill gaps logic.
     """
     # 1. Fetch skill gaps
-    gap_analysis = calculate_skill_gaps(student_id, db)
+    gap_analysis = calculate_skill_gaps(student, internships)
     if not gap_analysis:
         return None
 
@@ -178,8 +178,8 @@ def generate_career_roadmap(student_id: int, db: Session) -> dict:
 
     # Note: Sorting is inherently preserved because `skill_gaps` is already
     # ordered HIGH -> MEDIUM -> LOW, and by frequency.
-    
+
     return {
-        "student_id": student_id,
+        "student_id": student.get("id"),
         "roadmap": roadmap
     }

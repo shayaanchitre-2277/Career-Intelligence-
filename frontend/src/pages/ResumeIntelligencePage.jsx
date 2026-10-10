@@ -17,14 +17,14 @@ const Chip = ({ children, variant = 'neutral' }) => {
 };
 
 const ResumeIntelligencePage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [selectedFile, setSelectedFile] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
-  
+
   const fileInputRef = useRef(null);
 
   const handleFileChange = (e) => {
@@ -43,13 +43,13 @@ const ResumeIntelligencePage = () => {
 
   const handleAnalyzeClick = async () => {
     if (!selectedFile) return;
-    
+
     setIsAnalyzing(true);
     setError(null);
     setSuccess(null);
-    
+
     try {
-      const result = await analyzeResume(user.student_id, selectedFile);
+      const result = await analyzeResume(appUser?.student_id, selectedFile);
       setAnalysisResult(result);
     } catch (err) {
       setError(err.message || 'Failed to analyze resume. Please try again.');
@@ -60,12 +60,12 @@ const ResumeIntelligencePage = () => {
 
   const handleAddSkillsClick = async () => {
     if (!selectedFile) return;
-    
+
     setIsAdding(true);
     setError(null);
-    
+
     try {
-      const result = await analyzeAndUpdateResume(user.student_id, selectedFile);
+      const result = await analyzeAndUpdateResume(appUser?.student_id, selectedFile);
       setAnalysisResult(result);
       setSuccess('Detected skills have been added to your profile successfully!');
     } catch (err) {
@@ -98,7 +98,7 @@ const ResumeIntelligencePage = () => {
                 </p>
               </div>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row items-center gap-4">
               <input
                 type="file"
@@ -107,16 +107,16 @@ const ResumeIntelligencePage = () => {
                 ref={fileInputRef}
                 onChange={handleFileChange}
               />
-              <Button 
-                variant="secondary" 
+              <Button
+                variant="secondary"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isAnalyzing || isAdding}
                 className="w-full sm:w-auto uppercase tracking-widest text-xs h-[50px]"
               >
                 Select PDF
               </Button>
-              <Button 
-                variant="primary" 
+              <Button
+                variant="primary"
                 onClick={handleAnalyzeClick}
                 disabled={!selectedFile || isAnalyzing || isAdding}
                 className="w-full sm:w-auto uppercase tracking-widest text-xs h-[50px] flex items-center gap-2"
@@ -130,14 +130,14 @@ const ResumeIntelligencePage = () => {
               </Button>
             </div>
           </div>
-          
+
           {error && (
             <div className="p-4 border border-error/30 bg-error/5 text-error font-body-md tracking-wide rounded-sm flex items-start gap-3">
               <span className="material-symbols-outlined text-[20px] mt-0.5">error</span>
               {error}
             </div>
           )}
-          
+
           {success && (
             <div className="p-4 border border-primary/30 bg-primary/5 text-primary font-body-md tracking-wide rounded-sm flex items-start gap-3">
               <span className="material-symbols-outlined text-[20px] mt-0.5">check_circle</span>
@@ -176,14 +176,14 @@ const ResumeIntelligencePage = () => {
                  )}
                </div>
             </div>
-            
+
             {!success && analysisResult.detected_skills && analysisResult.detected_skills.length > 0 && (
               <div className="mt-auto pt-6 border-t border-border-subtle flex flex-col gap-6">
                 <p className="font-body-sm text-text-secondary tracking-wide leading-relaxed">
                   Add these skills to your profile to improve your recommendations and skill gap analysis. This will merge with your existing skills without deleting them.
                 </p>
-                <Button 
-                  variant="primary" 
+                <Button
+                  variant="primary"
                   className="w-full justify-center uppercase tracking-widest text-xs h-[50px] flex items-center gap-2"
                   onClick={handleAddSkillsClick}
                   disabled={isAdding}

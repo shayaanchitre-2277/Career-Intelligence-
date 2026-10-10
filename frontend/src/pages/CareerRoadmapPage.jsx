@@ -19,7 +19,7 @@ const Chip = ({ children, variant = 'neutral' }) => {
 };
 
 const CareerRoadmapPage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -30,7 +30,7 @@ const CareerRoadmapPage = () => {
     async function fetchRoadmap() {
       try {
         setLoading(true);
-        const result = await getCareerRoadmap(user.student_id);
+        const result = await getCareerRoadmap(appUser?.student_id);
         if (!cancelled) setData(result);
       } catch (err) {
         if (!cancelled) setError('Failed to load career roadmap. Please check backend.');
@@ -115,11 +115,11 @@ const CareerRoadmapPage = () => {
                   <div key={idx} className="relative pl-10">
                     {/* Timeline Node */}
                     <div className={`absolute -left-[9px] top-1 w-4 h-4 rounded-sm flex items-center justify-center
-                      ${stage.status === 'Completed' ? 'bg-text-primary border border-text-primary' : 
+                      ${stage.status === 'Completed' ? 'bg-text-primary border border-text-primary' :
                         stage.status === 'Active' ? 'bg-surface border-2 border-secondary' : 'bg-surface-container-low border border-border-strong'}`}>
                       {stage.status === 'Completed' && <span className="material-symbols-outlined text-[10px] text-surface">check</span>}
                     </div>
-                    
+
                     <div className="flex flex-col xl:flex-row xl:items-start gap-4 mb-4">
                       <h3 className="font-display-sm text-[24px] text-text-primary m-0 leading-none">{stage.skill}</h3>
                       <div className="flex flex-wrap gap-2 xl:pt-1">
@@ -134,11 +134,11 @@ const CareerRoadmapPage = () => {
                         </Chip>
                       </div>
                     </div>
-                    
+
                     <p className="font-body-md text-text-secondary mb-6 tracking-wide leading-relaxed">
                       {stage.learning_objective}
                     </p>
-                    
+
                     <ul className="space-y-3 mt-4">
                       {stage.tasks.map((task, tIdx) => (
                         <li key={tIdx} className="flex items-start gap-3 font-body-sm text-text-secondary bg-surface-container-low p-4 rounded-sm border border-border-subtle tracking-wide">
@@ -155,7 +155,7 @@ const CareerRoadmapPage = () => {
             </Card>
           </div>
         </div>
-        
+
         <div>
           <div className="flex flex-col gap-4">
             <h3 className="font-label-md uppercase tracking-widest text-xs text-text-tertiary">Build While You Learn</h3>
@@ -165,7 +165,7 @@ const CareerRoadmapPage = () => {
                   <h4 className="font-display-sm text-[24px] text-text-primary m-0">Project Specs</h4>
                   <p className="font-body-sm text-text-secondary tracking-wide">Apply your new skills with hands-on projects.</p>
                 </div>
-                
+
                 {recommendedNext && (
                   <div className="p-6 bg-surface-container-low border border-border-strong rounded-sm flex flex-col gap-4">
                     <h4 className="font-label-md uppercase tracking-widest text-xs text-text-primary">{recommendedNext.skill} Project</h4>

@@ -44,22 +44,22 @@ const OnboardingPage = () => {
 
         <div className="py-6 min-h-[250px] flex flex-col gap-6">
           <p className="font-body-lg text-text-secondary tracking-wide">
-             Complete your {steps[currentStep].toLowerCase()} profile information.
+            Complete your {steps[currentStep].toLowerCase()} profile information.
           </p>
-          
+
           <div className="flex flex-col gap-2">
-             <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Sample Field</label>
-             <input 
-               type="text"
-               placeholder="Enter data..."
-               className="w-full max-w-md bg-surface-container-low border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors"
-             />
+            <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Sample Field</label>
+            <input
+              type="text"
+              placeholder="Enter data..."
+              className="w-full max-w-md bg-surface-container-low border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors"
+            />
           </div>
         </div>
 
         <div className="flex justify-between mt-8 pt-6 border-t border-border-strong">
           <Button variant="secondary" onClick={handlePrev} disabled={currentStep === 0} className="uppercase tracking-widest text-xs h-[45px] w-32 justify-center">
-             &larr; Back
+            &larr; Back
           </Button>
           <Button onClick={handleNext} className="uppercase tracking-widest text-xs h-[45px] px-8 justify-center flex items-center gap-2">
             {currentStep === steps.length - 1 ? 'Generate Profile' : 'Continue'}

@@ -11,19 +11,17 @@ Priority rule (frequency-based):
 """
 
 from typing import List
-from sqlalchemy.orm import Session
-from app import models
 from app.services.recommendation_service import calculate_recommendations
 
 
-def calculate_skill_gaps(student_id: int, db: Session) -> dict:
+def calculate_skill_gaps(student: dict, internships: List[dict]) -> dict:
     """
     Calculate skill gaps for a student based on their top recommendations.
 
     Architecture:
-        StudentSkill (SQLite)
+        Student dict (Supabase data)
             +
-        Internship required_skills (SQLite)
+        Internships list (Supabase data)
             ↓
         Recommendation Engine (existing)
             ↓
@@ -34,22 +32,32 @@ def calculate_skill_gaps(student_id: int, db: Session) -> dict:
         Assign priority by frequency
     """
 
-    # 1. Load student with skills
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
     if not student:
         return None
 
     # 2. Get current student skills
-    current_skills = [s.skill_name.strip() for s in student.skills if s.skill_name]
-    
+    current_skills = []
+
+    for s in student.get("student_skills", []):
+        skill_name = s.get("skill_name") if isinstance(s, dict) else s
+        if skill_name:
+            current_skills.append(skill_name.strip())
+
     # Add project technologies as existing skills
-    for p in student.projects:
-        for tech in p.get_tech_stack_list():
-            if tech and tech.strip():
+    for p in student.get("projects", []):
+        tech_stack = p.get("tech_stack")
+        if isinstance(tech_stack, str):
+            techs = [t.strip() for t in tech_stack.split(",") if t.strip()]
+        elif isinstance(tech_stack, list):
+            techs = [t.strip() for t in tech_stack if str(t).strip()]
+        else:
+            techs = []
+
+        for tech in techs:
+            if tech:
                 current_skills.append(tech.strip())
 
     # 3. Get recommendations using existing engine
-    internships = db.query(models.Internship).all()
     recommendations = calculate_recommendations(student, internships)
 
     # 4. Aggregate missing skills from recommendations
@@ -97,7 +105,7 @@ def calculate_skill_gaps(student_id: int, db: Session) -> dict:
             unique_skills.append(s)
 
     return {
-        "student_id": student_id,
+        "student_id": student.get("id"),
         "current_skills": unique_skills,
         "skill_gaps": skill_gaps,
     }

@@ -1,94 +1,85 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from sqlalchemy.orm import Session
-from datetime import datetime, timedelta
-import jwt
-from passlib.context import CryptContext
+from fastapi.security import OAuth2PasswordBearer
+from typing import Optional
 
-from app.database import get_db
-from app import models, schemas
+from app.supabase_client import get_supabase_client
+from app import schemas
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
-SECRET_KEY = "stitch-career-intelligence-super-secret"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 1 week
-
-def get_password_hash(password):
-    return pwd_context.hash(password)
-
-def verify_password(plain_password, hashed_password):
-    if not hashed_password:
-        return False
-    return pwd_context.verify(plain_password, hashed_password)
-
-def create_access_token(data: dict, expires_delta: timedelta = None):
-    to_encode = data.copy()
-    if expires_delta:
-        expire = datetime.utcnow() + expires_delta
-    else:
-        expire = datetime.utcnow() + timedelta(minutes=15)
-    to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
-    return encoded_jwt
-
-def get_current_student(db: Session = Depends(get_db), token: str = Depends(oauth2_scheme)):
+def get_current_student(token: str = Depends(oauth2_scheme)):
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
         headers={"WWW-Authenticate": "Bearer"},
     )
+
     try:
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        student_id: str = payload.get("sub")
-        if student_id is None:
+        # Create a scoped client with the user's token
+        client = get_supabase_client(token)
+
+        # Verify the token and get the Auth user
+        user_response = client.auth.get_user(token)
+        if not user_response.user:
             raise credentials_exception
-    except jwt.PyJWTError:
-        raise credentials_exception
-    
-    student = db.query(models.Student).filter(models.Student.id == int(student_id)).first()
-    if student is None:
-        raise credentials_exception
-    return student
 
-@router.post("/register", response_model=schemas.Student)
-def register(student: schemas.StudentRegister, db: Session = Depends(get_db)):
-    db_student = db.query(models.Student).filter(models.Student.email == student.email).first()
-    if db_student:
-        raise HTTPException(status_code=400, detail="Email already registered")
-        
-    hashed_password = get_password_hash(student.password)
-    
-    new_student = models.Student(
-        name=student.name,
-        email=student.email,
-        career_goal=student.career_goal,
-        password_hash=hashed_password
-    )
-    db.add(new_student)
-    db.commit()
-    db.refresh(new_student)
-    return new_student
+        supabase_user_id = user_response.user.id
+    except Exception as e:
+        raise credentials_exception
 
-@router.post("/login", response_model=schemas.Token)
-def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    student = db.query(models.Student).filter(models.Student.email == form_data.username).first()
-    if not student or not verify_password(form_data.password, student.password_hash):
+    # Query the public.students table directly using the scoped client (respects RLS)
+    student_res = client.table("students").select("*").eq("id", supabase_user_id).execute()
+
+    if not student_res.data or len(student_res.data) == 0:
+        # Clear application error if they don't have a profile yet
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password",
-            headers={"WWW-Authenticate": "Bearer"},
+            detail="Student profile not found for authenticated user."
         )
-    
-    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    access_token = create_access_token(
-        data={"sub": str(student.id)}, expires_delta=access_token_expires
-    )
-    return {"access_token": access_token, "token_type": "bearer", "student_id": student.id}
+
+    return student_res.data[0]
+
+@router.post("/register", response_model=schemas.Student)
+def register(student: schemas.StudentRegister, token: str = Depends(oauth2_scheme)):
+    try:
+        # Create a scoped client with the user's token
+        client = get_supabase_client(token)
+        user_response = client.auth.get_user(token)
+
+        if not user_response.user:
+            raise HTTPException(status_code=401, detail="Invalid token")
+
+        verified_supabase_id = user_response.user.id
+        verified_email = user_response.user.email
+    except Exception as e:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+    if student.email.lower() != verified_email.lower():
+        raise HTTPException(status_code=403, detail="Email mismatch")
+
+    # Check if student already exists
+    existing_res = client.table("students").select("id").eq("id", verified_supabase_id).execute()
+    if existing_res.data and len(existing_res.data) > 0:
+        raise HTTPException(status_code=400, detail="Student profile already registered")
+
+    # Insert new student profile using the scoped client (RLS applies)
+    new_student_data = {
+        "id": verified_supabase_id,
+        "name": student.name,
+        "email": student.email,
+        "career_goal": student.career_goal,
+        "profile_completion": 0.0
+    }
+
+    insert_res = client.table("students").insert(new_student_data).execute()
+
+    if not insert_res.data or len(insert_res.data) == 0:
+        raise HTTPException(status_code=500, detail="Failed to create student profile")
+
+    return insert_res.data[0]
 
 @router.get("/me", response_model=schemas.Student)
-def read_users_me(current_student: models.Student = Depends(get_current_student)):
+def read_users_me(current_student: dict = Depends(get_current_student)):
     return current_student

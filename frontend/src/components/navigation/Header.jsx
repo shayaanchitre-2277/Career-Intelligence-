@@ -11,12 +11,12 @@ const getPageTitle = (pathname) => {
 const Header = () => {
   const location = useLocation();
   const pageTitle = getPageTitle(location.pathname);
-  
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const menuRef = useRef(null);
   const notifRef = useRef(null);
-  const { logout, user } = useAuth();
+  const { logout, user, appUser } = useAuth();
 
   const [headerData, setHeaderData] = useState(null);
   const [savedInternshipsCount, setSavedInternshipsCount] = useState(0);
@@ -38,7 +38,7 @@ const Header = () => {
   useEffect(() => {
     if (user?.student_id) {
       import('../../services/api').then(({ getDashboard, getSavedInternships, getApplications, getStudentSkills }) => {
-        getDashboard(user.student_id).then(data => setHeaderData(data)).catch(() => {});
+        getDashboard(appUser?.student_id).then(data => setHeaderData(data)).catch(() => {});
         getSavedInternships().then(data => setSavedInternshipsCount(data.length)).catch(() => {});
         getApplications().then(data => setApplicationsCount(data.length)).catch(() => {});
       });
@@ -47,7 +47,7 @@ const Header = () => {
 
   const getNotifications = () => {
     const notifs = [];
-    
+
     // 1. Resume / Skills
     if (headerData?.skill_strengths && headerData.skill_strengths.length > 0) {
       notifs.push({
@@ -146,9 +146,9 @@ const Header = () => {
       <div className="flex items-center gap-3 lg:gap-6">
         <div className="relative flex items-center w-full max-w-[14rem] lg:max-w-[18rem]">
           <span className="material-symbols-outlined absolute left-3 text-text-tertiary text-[18px]">search</span>
-          <input 
-            type="text" 
-            placeholder="Search..." 
+          <input
+            type="text"
+            placeholder="Search..."
             className="w-full pl-10 pr-3 py-2 h-[40px] bg-surface border border-border-strong rounded-sm text-text-primary placeholder:text-text-tertiary font-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
           />
         </div>
@@ -204,7 +204,7 @@ const Header = () => {
         </div>
         <div className="h-6 w-px bg-border-strong"></div>
         <div className="relative" ref={menuRef}>
-          <button 
+          <button
             aria-expanded={isMenuOpen}
             aria-haspopup="menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -215,33 +215,33 @@ const Header = () => {
             </div>
             <span className="material-symbols-outlined text-text-tertiary text-[18px] group-hover:text-text-primary transition-colors">expand_more</span>
           </button>
-          
+
           {isMenuOpen && (
             <div className="absolute right-0 top-full mt-2 w-64 bg-surface rounded-sm shadow-sm border border-border-strong py-2 z-50">
               <div className="px-5 py-3 border-b border-border-subtle mb-2">
                 <p className="font-label-md text-text-primary truncate tracking-wide">{headerData?.name || user?.name || 'User'}</p>
                 <p className="font-body-sm text-text-tertiary truncate mt-1">{headerData?.email || user?.email || ''}</p>
               </div>
-              
+
               <div className="py-2 border-b border-border-subtle">
-                <Link 
-                  to="/profile" 
+                <Link
+                  to="/profile"
                   onClick={() => setIsMenuOpen(false)}
                   className="w-full text-left px-5 py-2 font-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors flex items-center gap-3 focus:outline-none"
                 >
                   <span className="material-symbols-outlined text-[18px]">person</span>
                   Profile
                 </Link>
-                <Link 
-                  to="/resume" 
+                <Link
+                  to="/resume"
                   onClick={() => setIsMenuOpen(false)}
                   className="w-full text-left px-5 py-2 font-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors flex items-center gap-3 focus:outline-none"
                 >
                   <span className="material-symbols-outlined text-[18px]">description</span>
                   Resume Intelligence
                 </Link>
-                <Link 
-                  to="/profile" 
+                <Link
+                  to="/profile"
                   onClick={() => setIsMenuOpen(false)}
                   className="w-full text-left px-5 py-2 font-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors flex flex-col focus:outline-none"
                 >
@@ -253,8 +253,8 @@ const Header = () => {
                     <span className="text-text-tertiary text-[12px] ml-[30px] mt-1 truncate">{headerData.career_goal}</span>
                   )}
                 </Link>
-                <Link 
-                  to="/settings" 
+                <Link
+                  to="/settings"
                   onClick={() => setIsMenuOpen(false)}
                   className="w-full text-left px-5 py-2 font-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors flex items-center gap-3 focus:outline-none"
                 >
@@ -273,8 +273,8 @@ const Header = () => {
               </div>
 
               <div className="py-2 border-b border-border-subtle">
-                <Link 
-                  to="/help" 
+                <Link
+                  to="/help"
                   onClick={() => setIsMenuOpen(false)}
                   className="w-full text-left px-5 py-2 font-body-sm text-text-secondary hover:bg-surface-container-low hover:text-text-primary transition-colors flex items-center gap-3 focus:outline-none"
                 >
@@ -284,7 +284,7 @@ const Header = () => {
               </div>
 
               <div className="py-2">
-                <button 
+                <button
                   onClick={() => {
                     setIsMenuOpen(false);
                     logout();

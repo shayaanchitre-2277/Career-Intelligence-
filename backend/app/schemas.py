@@ -28,6 +28,7 @@ class StudentRegister(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=6)
     career_goal: Optional[str] = None
+    supabase_user_id: Optional[str] = None
 
 class Token(BaseModel):
     access_token: str
@@ -48,10 +49,8 @@ class CodeforcesHandleUpdate(BaseModel):
 
 class Student(StudentBase):
     """Schema returned to the client when reading a student."""
-    id: int
+    id: Union[int, str]
 
-    class Config:
-        from_attributes = True  # allows ORM model → Pydantic model conversion
 
 
 # ---------------------------------------------------------------------------
@@ -80,8 +79,6 @@ class Internship(InternshipBase):
     """Schema returned to the client when reading an internship."""
     id: int
 
-    class Config:
-        from_attributes = True
 
 
 # ---------------------------------------------------------------------------
@@ -110,10 +107,8 @@ class ProjectUpdate(BaseModel):
 
 class ProjectResponse(ProjectBase):
     id: int
-    student_id: int
+    student_id: Union[int, str]
 
-    class Config:
-        from_attributes = True
 
 # ---------------------------------------------------------------------------
 # Saved Internship schemas
@@ -128,8 +123,6 @@ class SavedInternship(SavedInternshipBase):
     created_at: datetime
     internship: Internship
 
-    class Config:
-        from_attributes = True
 
 
 # ---------------------------------------------------------------------------
@@ -154,6 +147,3 @@ class InternshipApplicationResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
     internship: Internship
-
-    class Config:
-        from_attributes = True

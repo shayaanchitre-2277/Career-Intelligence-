@@ -19,14 +19,14 @@ const Chip = ({ children, variant = 'neutral' }) => {
 };
 
 const GitHubIntelligencePage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [activeTab, setActiveTab] = useState('github');
   const [username, setUsername] = useState('');
   const [githubData, setGithubData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
-  
+
   // State for detected technologies
   const [selectedTechs, setSelectedTechs] = useState(new Set());
   const [isAddingSkills, setIsAddingSkills] = useState(false);
@@ -37,14 +37,14 @@ const GitHubIntelligencePage = () => {
     setError('');
     setAddSkillMsg('');
     try {
-      const response = await getGitHubProfile(user.student_id);
+      const response = await getGitHubProfile(appUser?.student_id);
       if (response.configured) {
         if (response.error) {
            setError(response.error);
         } else {
            setGithubData(response.data);
            setUsername(response.data.profile.username);
-           
+
            // Pre-select all detected technologies by default
            if (response.data.detected_technologies) {
              const allTechs = new Set(response.data.detected_technologies.map(t => t.technology));
@@ -66,11 +66,11 @@ const GitHubIntelligencePage = () => {
   const handleSave = async (e) => {
     e.preventDefault();
     if (!username.trim()) return;
-    
+
     setIsSaving(true);
     setError('');
     try {
-      await updateGitHubUsername(user.student_id, username.trim());
+      await updateGitHubUsername(appUser?.student_id, username.trim());
       await fetchProfile();
     } catch (err) {
       setError(err.message || "Failed to save username");
@@ -93,14 +93,14 @@ const GitHubIntelligencePage = () => {
       setAddSkillMsg("Select at least one technology first.");
       return;
     }
-    
+
     setIsAddingSkills(true);
     setAddSkillMsg('');
-    
+
     try {
       const skillsArray = Array.from(selectedTechs);
-      const response = await addGitHubSkills(user.student_id, skillsArray);
-      
+      const response = await addGitHubSkills(appUser?.student_id, skillsArray);
+
       if (response.added_skills.length > 0) {
         setAddSkillMsg(`Added ${response.added_skills.length} GitHub technologies to your profile: ${response.added_skills.join(', ')}`);
       } else if (response.already_existing.length > 0) {
@@ -148,9 +148,9 @@ const GitHubIntelligencePage = () => {
         <form onSubmit={handleSave} className="flex flex-col md:flex-row gap-4 items-end mb-10">
            <div className="flex-1 w-full">
              <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mb-2 block">GitHub Username</label>
-             <input 
+             <input
                type="text"
-               placeholder="e.g. octocat" 
+               placeholder="e.g. octocat"
                value={username}
                onChange={(e) => setUsername(e.target.value)}
                className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors"
@@ -160,7 +160,7 @@ const GitHubIntelligencePage = () => {
              {isSaving ? "Connecting..." : "Connect"}
            </Button>
         </form>
-        
+
         {error && (
           <div className="mb-10 p-4 border border-error/30 bg-error/5 text-error rounded-sm font-body-md tracking-wide">
             {error}
@@ -210,7 +210,7 @@ const GitHubIntelligencePage = () => {
                 <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Following</span>
               </div>
             </div>
-            
+
             {githubData.detected_technologies && githubData.detected_technologies.length > 0 && (
               <div className="flex flex-col gap-6 pb-12 border-b border-border-subtle">
                 <div className="flex flex-col gap-2">
@@ -219,12 +219,12 @@ const GitHubIntelligencePage = () => {
                     The following technologies were observed in your public GitHub repositories. Select the technologies you wish to add to your official profile.
                   </p>
                 </div>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {githubData.detected_technologies.map((dt) => (
                     <label key={dt.technology} className="flex items-start gap-4 p-4 border border-border-strong rounded-sm bg-surface-container-low cursor-pointer transition-colors hover:border-primary/50 group">
-                      <input 
-                        type="checkbox" 
+                      <input
+                        type="checkbox"
                         className="w-5 h-5 mt-0.5 text-primary focus:ring-primary border-border-strong rounded-sm accent-primary cursor-pointer"
                         checked={selectedTechs.has(dt.technology)}
                         onChange={() => toggleTech(dt.technology)}
@@ -236,7 +236,7 @@ const GitHubIntelligencePage = () => {
                     </label>
                   ))}
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
                   <Button variant="secondary" onClick={handleAddSkills} disabled={isAddingSkills || selectedTechs.size === 0} className="w-full sm:w-auto uppercase tracking-widest text-xs">
                     {isAddingSkills ? "Adding..." : "Add Selected to Profile"}
@@ -253,14 +253,14 @@ const GitHubIntelligencePage = () => {
             {githubData.languages && Object.keys(githubData.languages).length > 0 && (
               <div className="flex flex-col gap-6 pb-12 border-b border-border-subtle">
                 <h3 className="font-display-sm text-[24px] text-text-primary m-0">Top Languages</h3>
-                
+
                 <div className="flex flex-col gap-4">
                   <div className="flex w-full h-4 rounded-sm overflow-hidden border border-border-strong">
                     {Object.entries(githubData.languages).map(([lang, pct], idx) => (
                       <div key={lang} className={getLanguageColor(idx)} style={{ width: `${pct}%` }}></div>
                     ))}
                   </div>
-                  
+
                   <div className="flex flex-wrap gap-x-6 gap-y-3 font-label-sm uppercase tracking-widest text-[10px] text-text-secondary">
                     {Object.entries(githubData.languages).map(([lang, pct], idx) => (
                       <div key={lang} className="flex items-center gap-2">
@@ -309,9 +309,9 @@ const GitHubIntelligencePage = () => {
                              </a>
                              {repo.language && <Chip>{repo.language}</Chip>}
                           </div>
-                          
+
                           {repo.description && <p className="font-body-sm text-text-secondary tracking-wide mb-6 flex-grow">{repo.description}</p>}
-                          
+
                           {repo.topics && repo.topics.length > 0 && (
                             <div className="flex gap-2 flex-wrap mb-6">
                               {repo.topics.map(topic => (

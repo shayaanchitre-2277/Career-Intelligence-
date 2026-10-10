@@ -6,7 +6,7 @@ import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 
 const RecommendationsPage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [student, setStudent] = useState(null);
@@ -24,8 +24,8 @@ const RecommendationsPage = () => {
       try {
         setLoading(true);
         const [studentData, recData, savedData] = await Promise.all([
-          getStudent(user.student_id),
-          getRecommendations(user.student_id),
+          getStudent(appUser?.student_id),
+          getRecommendations(appUser?.student_id),
           getSavedInternships().catch(() => [])
         ]);
         if (!cancelled) {
@@ -49,7 +49,7 @@ const RecommendationsPage = () => {
   const toggleSave = async (e, id) => {
     e.stopPropagation();
     if (isProcessingSave.has(id)) return;
-    
+
     setIsProcessingSave(prev => {
       const next = new Set(prev);
       next.add(id);
@@ -133,7 +133,7 @@ const RecommendationsPage = () => {
 
   return (
     <div className="flex flex-col gap-8 font-sans">
-      
+
       {/* Interactive State Controller & Breadcrumb Toolbar */}
       <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
         <div className="flex items-center gap-2 font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mb-2">
@@ -161,7 +161,7 @@ const RecommendationsPage = () => {
             </button>
           </div>
         </div>
-        
+
         <div className="flex flex-col gap-2 md:border-l border-border-strong md:pl-6">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-[18px] text-secondary">verified</span>
@@ -187,7 +187,7 @@ const RecommendationsPage = () => {
 
       {/* VIEW: ACTIVE RECOMMENDATIONS */}
       <div className="flex flex-col gap-8" id="view-active">
-        
+
         {/* Featured Top Match */}
         {featured && (
           <div className="border border-border-strong rounded-sm p-8 relative overflow-hidden bg-surface">
@@ -221,7 +221,7 @@ const RecommendationsPage = () => {
                   </div>
                 </div>
               </div>
-              
+
               {/* Match Pill Indicator */}
               <div className="flex items-end flex-col bg-surface-container-low border border-border-strong p-4 rounded-sm flex-shrink-0">
                 <div className="flex items-baseline gap-2">
@@ -274,7 +274,7 @@ const RecommendationsPage = () => {
                           .map(s => s === 'profile' ? 'Profile' : s === 'project' ? 'Project' : s)
                           .join(' + ');
                       }
-                      
+
                       return (
                         <div key={idx} className="flex flex-col items-start gap-1">
                           <span className="px-2 py-1 border border-border-strong rounded-sm bg-surface-container-low font-label-sm uppercase tracking-widest text-[10px] text-text-primary">{skill}</span>
@@ -331,7 +331,7 @@ const RecommendationsPage = () => {
                   <span className="material-symbols-outlined text-[18px]">psychology</span>
                   Why Recommended
                 </Button>
-                <Button 
+                <Button
                   onClick={() => navigate(`/internships/${featured.internship_id}`, { state: { recommendationContext: featured } })}
                   className="uppercase tracking-widest text-xs flex items-center gap-2"
                 >
@@ -374,7 +374,7 @@ const RecommendationsPage = () => {
                     </span>
                     <span className="font-label-sm uppercase tracking-widest text-[9px] text-text-tertiary mt-1">Match</span>
                   </div>
-                  <button 
+                  <button
                     className={`p-2 border border-transparent rounded-sm transition-colors ${savedIds.has(rec.internship_id) ? 'text-primary' : 'text-text-tertiary hover:border-border-strong'}`}
                     title={savedIds.has(rec.internship_id) ? "Unsave Internship" : "Save Internship"}
                     onClick={(e) => toggleSave(e, rec.internship_id)}
@@ -403,7 +403,7 @@ const RecommendationsPage = () => {
                     </div>
                   </div>
                 </div>
-                <Button 
+                <Button
                   variant="secondary"
                   onClick={() => navigate(`/internships/${rec.internship_id}`, { state: { recommendationContext: rec } })}
                   className="uppercase tracking-widest text-xs whitespace-nowrap"

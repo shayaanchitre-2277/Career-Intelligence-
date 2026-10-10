@@ -18,13 +18,13 @@ const Chip = ({ children, variant = 'neutral' }) => {
 };
 
 const CodeforcesIntelligence = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [handle, setHandle] = useState('');
   const [cfData, setCfData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
-  
+
   // State for detected technologies
   const [selectedTechs, setSelectedTechs] = useState(new Set());
   const [isAddingSkills, setIsAddingSkills] = useState(false);
@@ -35,14 +35,14 @@ const CodeforcesIntelligence = () => {
     setError('');
     setAddSkillMsg('');
     try {
-      const response = await getCodeforcesProfile(user.student_id);
+      const response = await getCodeforcesProfile(appUser?.student_id);
       if (response.configured) {
         if (response.error) {
            setError(response.error);
         } else {
            setCfData(response.data);
            setHandle(response.data.handle);
-           
+
            // Pre-select all detected technologies by default
            if (response.data.problem_tags) {
              const allTechs = new Set(response.data.problem_tags);
@@ -64,11 +64,11 @@ const CodeforcesIntelligence = () => {
   const handleSave = async (e) => {
     e.preventDefault();
     if (!handle.trim()) return;
-    
+
     setIsSaving(true);
     setError('');
     try {
-      await updateCodeforcesHandle(user.student_id, handle.trim());
+      await updateCodeforcesHandle(appUser?.student_id, handle.trim());
       await fetchProfile();
     } catch (err) {
       setError(err.message || "Failed to save handle");
@@ -91,14 +91,14 @@ const CodeforcesIntelligence = () => {
       setAddSkillMsg("Select at least one tag first.");
       return;
     }
-    
+
     setIsAddingSkills(true);
     setAddSkillMsg('');
-    
+
     try {
       const skillsArray = Array.from(selectedTechs);
-      const response = await addCodeforcesSkills(user.student_id, skillsArray);
-      
+      const response = await addCodeforcesSkills(appUser?.student_id, skillsArray);
+
       if (response.added_skills.length > 0) {
         setAddSkillMsg(`Added ${response.added_skills.length} tags to your profile: ${response.added_skills.join(', ')}`);
       } else if (response.already_existing.length > 0) {
@@ -118,9 +118,9 @@ const CodeforcesIntelligence = () => {
       <form onSubmit={handleSave} className="flex flex-col md:flex-row gap-4 items-end mb-10">
          <div className="flex-1 w-full">
            <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mb-2 block">Codeforces Handle</label>
-           <input 
+           <input
              type="text"
-             placeholder="e.g. tourist" 
+             placeholder="e.g. tourist"
              value={handle}
              onChange={(e) => setHandle(e.target.value)}
              className="w-full bg-surface border border-border-strong rounded-sm px-4 py-3 font-body-md text-text-primary focus:outline-none focus:border-primary transition-colors"
@@ -130,7 +130,7 @@ const CodeforcesIntelligence = () => {
            {isSaving ? "Connecting..." : "Connect"}
          </Button>
       </form>
-      
+
       {error && (
         <div className="mb-10 p-4 border border-error/30 bg-error/5 text-error rounded-sm font-body-md tracking-wide">
           {error}
@@ -178,7 +178,7 @@ const CodeforcesIntelligence = () => {
               <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Recent OKs</span>
             </div>
           </div>
-          
+
           {cfData.problem_tags && cfData.problem_tags.length > 0 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-2">
@@ -187,12 +187,12 @@ const CodeforcesIntelligence = () => {
                   The following algorithmic tags were observed in your recent solved problems. Select the ones you wish to add to your official profile.
                 </p>
               </div>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {cfData.problem_tags.map((tag) => (
                   <label key={tag} className="flex items-start gap-4 p-4 border border-border-strong rounded-sm bg-surface-container-low cursor-pointer transition-colors hover:border-primary/50 group">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       className="w-5 h-5 mt-0.5 text-primary focus:ring-primary border-border-strong rounded-sm accent-primary cursor-pointer"
                       checked={selectedTechs.has(tag)}
                       onChange={() => toggleTech(tag)}
@@ -203,7 +203,7 @@ const CodeforcesIntelligence = () => {
                   </label>
                 ))}
               </div>
-              
+
               <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 border-t border-border-subtle pt-6">
                 <Button variant="secondary" onClick={handleAddSkills} disabled={isAddingSkills || selectedTechs.size === 0} className="w-full sm:w-auto uppercase tracking-widest text-xs">
                   {isAddingSkills ? "Adding..." : "Add Selected to Profile"}

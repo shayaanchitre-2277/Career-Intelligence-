@@ -5,13 +5,15 @@
  * Uses the browser fetch API — no extra dependencies needed.
  */
 
+import { supabase } from '../lib/supabase';
+
 const API_BASE_URL = "http://localhost:8000";
 
-function getHeaders() {
+async function getHeaders() {
   const headers = { "Content-Type": "application/json" };
-  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session?.access_token) {
+    headers["Authorization"] = `Bearer ${session.access_token}`;
   }
   return headers;
 }
@@ -22,10 +24,9 @@ function getHeaders() {
  * @returns {Promise<any>}
  */
 async function get(path) {
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: {
-      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
-    }
+    headers
   });
   if (!response.ok) {
     let msg = `API request failed: ${response.status} ${response.statusText}`;
@@ -42,9 +43,10 @@ async function get(path) {
  * @returns {Promise<any>}
  */
 async function post(path, body) {
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
-    headers: getHeaders(),
+    headers,
     body: JSON.stringify(body),
   });
   if (!response.ok) {
@@ -62,9 +64,10 @@ async function post(path, body) {
  * @returns {Promise<any>}
  */
 async function put(path, body) {
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "PUT",
-    headers: getHeaders(),
+    headers,
     body: JSON.stringify(body),
   });
   if (!response.ok) {
@@ -83,24 +86,8 @@ export async function registerStudent(data) {
   return post("/api/auth/register", data);
 }
 
-export async function loginStudent(email, password) {
-  const formData = new URLSearchParams();
-  formData.append('username', email);
-  formData.append('password', password);
-  
-  const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded"
-    },
-    body: formData
-  });
-  if (!response.ok) {
-    let msg = "Login failed";
-    try { const d = await response.json(); if(d.detail) msg = d.detail; } catch (e) {}
-    throw new Error(msg);
-  }
-  return response.json();
+export async function getCurrentStudent() {
+  return get("/api/auth/me");
 }
 
 // ---------------------------------------------------------------------------
@@ -169,11 +156,10 @@ export async function updateProject(projectId, project) {
 }
 
 export async function deleteProject(projectId) {
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`, {
     method: "DELETE",
-    headers: {
-      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
-    }
+    headers
   });
   if (!response.ok) {
     throw new Error(`API request failed: ${response.status} ${response.statusText}`);
@@ -204,15 +190,16 @@ export async function getCareerRoadmap(studentId) {
 export async function analyzeResume(studentId, file) {
   const formData = new FormData();
   formData.append('file', file);
-  
+
+  const headers = await getHeaders();
+  delete headers['Content-Type'];
+
   const response = await fetch(`${API_BASE_URL}/api/resume/analyze/${studentId}`, {
     method: 'POST',
-    headers: {
-      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
-    },
+    headers,
     body: formData,
   });
-  
+
   if (!response.ok) {
     const errorBody = await response.json().catch(() => ({}));
     throw new Error(errorBody.detail || `API request failed: ${response.status}`);
@@ -223,15 +210,16 @@ export async function analyzeResume(studentId, file) {
 export async function analyzeAndUpdateResume(studentId, file) {
   const formData = new FormData();
   formData.append('file', file);
-  
+
+  const headers = await getHeaders();
+  delete headers['Content-Type'];
+
   const response = await fetch(`${API_BASE_URL}/api/resume/analyze-and-update/${studentId}`, {
     method: 'POST',
-    headers: {
-      ...((localStorage.getItem('token') || sessionStorage.getItem('token')) && { "Authorization": `Bearer ${(localStorage.getItem('token') || sessionStorage.getItem('token'))}` })
-    },
+    headers,
     body: formData,
   });
-  
+
   if (!response.ok) {
     const errorBody = await response.json().catch(() => ({}));
     throw new Error(errorBody.detail || `API request failed: ${response.status}`);
@@ -293,25 +281,14 @@ export { API_BASE_URL };
 // ---------------------------------------------------------------------------
 
 export async function getSavedInternships() {
-  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
-  const response = await fetch(`${API_BASE_URL}/api/saved-internships/`, {
-    headers: {
-      ...(token && { "Authorization": `Bearer ${token}` })
-    }
-  });
-  if (!response.ok) {
-    throw new Error('Failed to fetch saved internships');
-  }
-  return response.json();
+  return get("/api/saved-internships/");
 }
 
 export async function saveInternship(internshipId) {
-  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}/api/saved-internships/${internshipId}`, {
     method: "POST",
-    headers: {
-      ...(token && { "Authorization": `Bearer ${token}` })
-    }
+    headers
   });
   if (!response.ok) {
     if (response.status === 409) {
@@ -323,12 +300,10 @@ export async function saveInternship(internshipId) {
 }
 
 export async function unsaveInternship(internshipId) {
-  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}/api/saved-internships/${internshipId}`, {
     method: "DELETE",
-    headers: {
-      ...(token && { "Authorization": `Bearer ${token}` })
-    }
+    headers
   });
   if (!response.ok) {
     throw new Error('Failed to unsave internship');
@@ -357,12 +332,10 @@ export async function updateApplication(internshipId, applicationData) {
 }
 
 export async function deleteApplication(internshipId) {
-  const token = (localStorage.getItem('token') || sessionStorage.getItem('token'));
+  const headers = await getHeaders();
   const response = await fetch(`${API_BASE_URL}/api/applications/${internshipId}`, {
     method: "DELETE",
-    headers: {
-      ...(token && { "Authorization": `Bearer ${token}` })
-    }
+    headers
   });
   if (!response.ok) {
     throw new Error('Failed to delete application');

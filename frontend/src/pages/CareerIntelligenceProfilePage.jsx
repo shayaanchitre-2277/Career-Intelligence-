@@ -18,12 +18,12 @@ const Badge = ({ children, variant = 'neutral' }) => {
 };
 
 const CareerIntelligenceProfilePage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
-  // Use user.student_id instead of student_id
+
+  // Use appUser?.student_id instead of student_id
   const student_id = user?.student_id;
 
   useEffect(() => {
@@ -66,7 +66,7 @@ const CareerIntelligenceProfilePage = () => {
 
   // Derive display values from dashboard data
   const alignmentScore = `${dashboard.career_readiness}%`;
-  
+
   const totalSkills = dashboard.skill_strengths.length + dashboard.skill_gaps.length;
   const skillCoverage = totalSkills > 0 ? `${dashboard.skill_strengths.length}/${totalSkills}` : "0/0";
 
@@ -92,7 +92,7 @@ const CareerIntelligenceProfilePage = () => {
         </div>
         <Badge variant="teal">AI Analyzed</Badge>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card className="border-border-strong rounded-sm bg-surface p-6 flex flex-col justify-between">
           <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Alignment Score</span>
@@ -117,7 +117,7 @@ const CareerIntelligenceProfilePage = () => {
            <h2 className="font-display-sm text-[24px] text-text-primary m-0">Diagnostic Synthesis</h2>
            <p className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">AI Insights</p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
           <div className="border border-border-strong p-6 rounded-sm bg-surface-container-low">
             <h3 className="font-label-md uppercase tracking-widest text-text-primary mb-4 text-xs">Key Strengths</h3>

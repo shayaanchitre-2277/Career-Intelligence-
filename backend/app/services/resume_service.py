@@ -5,8 +5,6 @@ Extracts text from PDF resumes and detects technical skills deterministically.
 """
 import io
 from pypdf import PdfReader
-from sqlalchemy.orm import Session
-from app import models
 import re
 
 # Small predefined list of relevant skills for detection
@@ -35,17 +33,17 @@ def detect_skills(text: str) -> list[str]:
     """Deterministically detect skills from text."""
     if not text:
         return []
-    
+
     detected = []
     # Case insensitive matching using regex with word boundaries to avoid naive substring issues
     text_lower = text.lower()
-    
+
     for skill in KNOWN_SKILLS:
         skill_lower = skill.lower()
         # Handle special cases like "c++" escaping
         escaped_skill = re.escape(skill_lower)
-        
-        # Word boundaries \b might not work well with special chars like ++ or #, 
+
+        # Word boundaries \b might not work well with special chars like ++ or #,
         # so we craft a slightly more robust regex or just use simple boundaries where applicable.
         # For 'c' we definitely need boundaries so we don't match 'c' in 'cat'.
         if skill_lower == "c++":
@@ -59,35 +57,36 @@ def detect_skills(text: str) -> list[str]:
         else:
             # Standard boundary
             pattern = rf'\b{escaped_skill}\b'
-            
+
         if re.search(pattern, text_lower):
             detected.append(skill)
-            
+
         # Also check common variations without boundaries/special chars for things like scikit learn
         elif skill_lower == "scikit-learn" and "scikit learn" in text_lower:
             detected.append(skill)
-            
+
     return list(set(detected))
 
-def merge_skills_to_student(student_id: int, new_skills: list[str], db: Session) -> list[str]:
+def merge_skills_to_student(student_id: str, new_skills: list[str], supabase) -> list[str]:
     """Merge detected skills into student's existing skills without duplication/deletion."""
-    student = db.query(models.Student).filter(models.Student.id == student_id).first()
-    if not student:
-        return []
-        
-    existing_skills_lower = [s.skill_name.lower().strip() for s in student.skills]
-    
+    # 1. Fetch existing skills from Supabase
+    res = supabase.table("student_skills").select("skill_name").eq("student_id", student_id).execute()
+    existing_skills_lower = [s['skill_name'].lower().strip() for s in res.data] if res.data else []
+
+    # 2. Add new skills
+    to_insert = []
     for skill in new_skills:
-        if skill.lower().strip() not in existing_skills_lower:
-            # Add new skill
-            new_skill_record = models.StudentSkill(
-                student_id=student_id,
-                skill_name=skill
-            )
-            db.add(new_skill_record)
-            
-    db.commit()
-    
-    # Reload and return updated skills
-    db.refresh(student)
-    return [s.skill_name.strip() for s in student.skills]
+        skill_lower = skill.lower().strip()
+        if skill_lower not in existing_skills_lower:
+            to_insert.append({
+                "student_id": student_id,
+                "skill_name": skill.strip()
+            })
+            existing_skills_lower.append(skill_lower) # prevent duplicates in to_insert
+
+    if to_insert:
+        supabase.table("student_skills").insert(to_insert).execute()
+
+    # Return all skills
+    res2 = supabase.table("student_skills").select("skill_name").eq("student_id", student_id).execute()
+    return [s['skill_name'].strip() for s in res2.data] if res2.data else []

@@ -11,14 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import engine, Base
 from app.routes import students, internships, dashboard, recommendations, skill_gaps, career_roadmap, resume, github, codeforces, projects, auth, saved_internships, applications
-
-# ---------------------------------------------------------------------------
-# Create all database tables (runs once at startup if tables don't exist)
-# ---------------------------------------------------------------------------
-Base.metadata.create_all(bind=engine)
-
 # ---------------------------------------------------------------------------
 # FastAPI application
 # ---------------------------------------------------------------------------

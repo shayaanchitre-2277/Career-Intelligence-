@@ -1,49 +1,270 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
 from typing import List, Optional
+import re
 
-from app.database import get_db
-from app import models
-from app.services.recommendation_service import calculate_recommendations
-from app.services.skill_gap_service import calculate_skill_gaps
+from app import schemas
+from app.routes.auth import get_current_student, oauth2_scheme
+from app.supabase_client import get_supabase_client
 from app.services.github_service import fetch_github_intelligence
-from app.services.roadmap_service import generate_career_roadmap
-from app.routes.auth import get_current_student
+
+# Import static mappings from existing services
+from app.services.recommendation_service import CF_TAG_MAPPING
+from app.services.roadmap_service import SKILL_CONTENT_MAPPING
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
 # ---------------------------------------------------------------------------
-# Dashboard Route
+# Re-implemented Logic using Supabase Dictionaries
 # ---------------------------------------------------------------------------
 
+def _get_tech_stack_list(project: dict) -> list:
+    tech = project.get("tech_stack")
+    if not tech:
+        return []
+    return [t.strip() for t in tech.split(",") if t.strip()]
 
-def calculate_career_readiness_score(student: models.Student, current_skills: list, skill_gaps: list) -> dict:
-    # A. Profile Completion - 30 points
-    profile_score = (student.profile_completion or 0) * 0.30
-    
-    # B. Skill Coverage - 40 points
+def _get_skills_list(internship: dict) -> list:
+    req_skills = internship.get("required_skills")
+    if not req_skills:
+        return []
+    if isinstance(req_skills, list):
+        return req_skills
+    return [s.strip() for s in req_skills.split(",") if s.strip()]
+
+def calculate_recommendations_supa(student: dict, skills: list, projects: list, internships: list) -> List[dict]:
+    results = []
+    goal = (student.get("career_goal") or "").lower()
+    student_loc = (student.get("location") or "").lower()
+
+    combined_skills = set()
+    global_skill_evidence = {}
+
+    for s in skills:
+        norm = s.strip().lower()
+        combined_skills.add(norm)
+        if norm not in global_skill_evidence:
+            global_skill_evidence[norm] = set()
+        global_skill_evidence[norm].add("profile")
+
+    for p in projects:
+        for tech in _get_tech_stack_list(p):
+            norm = tech.strip().lower()
+            combined_skills.add(norm)
+            if norm not in global_skill_evidence:
+                global_skill_evidence[norm] = set()
+            global_skill_evidence[norm].add("project")
+
+    student_skills_normalized = list(combined_skills)
+    for internship in internships:
+        req_skills = _get_skills_list(internship)
+        matching_skills = []
+        missing_skills = []
+        rec_evidence = {}
+
+        for rs in req_skills:
+            norm = rs.strip().lower()
+            if norm in student_skills_normalized:
+                matching_skills.append(rs.strip())
+                rec_evidence[norm] = sorted(list(global_skill_evidence[norm]))
+            else:
+                missing_skills.append(rs.strip())
+
+        skill_score = 0
+        if len(req_skills) > 0:
+            skill_match_ratio = len(matching_skills) / len(req_skills)
+            skill_score = int(skill_match_ratio * 60)
+        else:
+            skill_score = 60
+
+        goal_score = 0
+        if goal:
+            goal_words = set(re.findall(r'\w+', goal))
+            title = (internship.get("title") or "").lower()
+            desc = (internship.get("description") or "").lower()
+
+            matched_words = 0
+            for word in goal_words:
+                if len(word) > 2 and (word in title or word in desc):
+                    matched_words += 1
+
+            if len(goal_words) > 0:
+                match_ratio = matched_words / len(goal_words)
+                goal_score = int(match_ratio * 30)
+
+        loc_score = 0
+        mode = (internship.get("work_mode") or "").lower()
+        i_loc = (internship.get("location") or "").lower()
+
+        if "remote" in mode:
+            loc_score = 10
+        elif "hybrid" in mode and student_loc and student_loc in i_loc:
+            loc_score = 8
+        elif student_loc and student_loc in i_loc:
+            loc_score = 10
+        elif "hybrid" in mode:
+            loc_score = 5
+
+        cf_score = 0
+        matched_cf_terms = set()
+        if student.get("codeforces_handle"):
+            cf_tags_present = [s for s in student_skills_normalized if s in CF_TAG_MAPPING]
+            if cf_tags_present:
+                search_text = (internship.get("title") or "").lower() + " " + (internship.get("description") or "").lower()
+                req_skills_lower = [rs.strip().lower() for rs in req_skills]
+                for tag in cf_tags_present:
+                    for term in CF_TAG_MAPPING[tag]:
+                        if term in req_skills_lower or term in search_text:
+                            matched_cf_terms.add(term)
+
+                num_matches = len(matched_cf_terms)
+                if num_matches >= 3:
+                    cf_score = 3
+                elif num_matches == 2:
+                    cf_score = 2
+                elif num_matches == 1:
+                    cf_score = 1
+
+        final_score = min(100, skill_score + goal_score + loc_score + cf_score)
+
+        reasons = []
+        if skill_score >= 45:
+            reasons.append("Strong skill match.")
+        elif skill_score >= 20:
+            reasons.append("Good baseline of required skills.")
+        if goal_score >= 15:
+            reasons.append("Aligns with your career goal.")
+        if loc_score == 10 and "remote" in mode:
+            reasons.append("Flexible remote work.")
+        if cf_score > 0:
+            formatted_terms = ", ".join(sorted(matched_cf_terms)).title()
+            reasons.append(f"Codeforces skills align with {formatted_terms}.")
+
+        why_recommended = " ".join(reasons) if reasons else "Could be a great learning opportunity."
+
+        results.append({
+            "internship_id": internship.get("id"),
+            "title": internship.get("title"),
+            "company": internship.get("company"),
+            "location": internship.get("location"),
+            "work_mode": internship.get("work_mode"),
+            "duration": internship.get("duration"),
+            "stipend": internship.get("stipend"),
+            "match_score": final_score,
+            "matching_skills": matching_skills,
+            "missing_skills": missing_skills,
+            "skill_evidence": rec_evidence,
+            "why_recommended": why_recommended
+        })
+
+    results.sort(key=lambda x: x["match_score"], reverse=True)
+    return results
+
+def calculate_skill_gaps_supa(skills: list, projects: list, recommendations: list) -> dict:
+    current_skills = [s.strip() for s in skills if s.strip()]
+    for p in projects:
+        for tech in _get_tech_stack_list(p):
+            if tech.strip():
+                current_skills.append(tech.strip())
+
+    skill_frequency = {}
+    for rec in recommendations:
+        for skill in rec["missing_skills"]:
+            normalized = skill.strip()
+            if normalized:
+                skill_frequency[normalized] = skill_frequency.get(normalized, 0) + 1
+
+    owned_lower = {s.lower() for s in current_skills}
+    skill_gaps = []
+    for skill, freq in skill_frequency.items():
+        if skill.lower() not in owned_lower:
+            if freq >= 3:
+                priority = "HIGH"
+            elif freq == 2:
+                priority = "MEDIUM"
+            else:
+                priority = "LOW"
+
+            skill_gaps.append({
+                "skill": skill,
+                "priority": priority,
+                "frequency": freq,
+            })
+
+    priority_order = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
+    skill_gaps.sort(key=lambda g: (priority_order[g["priority"]], -g["frequency"]))
+
+    unique_skills = []
+    seen_lower = set()
+    for s in current_skills:
+        s_lower = s.lower()
+        if s_lower not in seen_lower:
+            seen_lower.add(s_lower)
+            unique_skills.append(s)
+
+    return {
+        "current_skills": unique_skills,
+        "skill_gaps": skill_gaps,
+    }
+
+def generate_career_roadmap_supa(skill_gaps: list) -> list:
+    roadmap = []
+    for gap in skill_gaps:
+        skill_name = gap["skill"]
+        priority = gap["priority"]
+        normalized_skill = skill_name.strip().lower()
+
+        content = SKILL_CONTENT_MAPPING.get(normalized_skill)
+        if content:
+            learning_objective = content["learning_objective"]
+            tasks = content["tasks"]
+            estimated_days = content["estimated_days"]
+            project_task = content["project_task"]
+        else:
+            learning_objective = f"Gain foundational knowledge and practical experience with {skill_name}."
+            tasks = [
+                f"Review official documentation and tutorials for {skill_name}",
+                f"Understand core concepts and best practices",
+                f"Set up a local environment or playground for {skill_name}",
+                f"Complete introductory exercises"
+            ]
+            estimated_days = 5
+            project_task = f"Build a small proof-of-concept project demonstrating {skill_name}."
+
+        roadmap.append({
+            "skill": skill_name,
+            "priority": priority,
+            "learning_objective": learning_objective,
+            "tasks": tasks,
+            "estimated_days": estimated_days,
+            "project_task": project_task,
+            "status": "Not Started"
+        })
+    return roadmap
+
+def calculate_career_readiness_score(student: dict, current_skills: list, skill_gaps: list, projects: list) -> dict:
+    profile_score = (student.get("profile_completion") or 0) * 0.30
+
     current_skills_len = len(current_skills)
     skill_gaps_len = len(skill_gaps)
     if (current_skills_len + skill_gaps_len) == 0:
         skill_score = 0
     else:
         skill_score = (current_skills_len / (current_skills_len + skill_gaps_len)) * 40
-        
-    # C. Project Experience - 20 points
-    project_count = len(student.projects) if student.projects else 0
+
+    project_count = len(projects)
     if project_count == 0:
         project_score = 0
     elif project_count == 1:
         project_score = 10
     else:
         project_score = 20
-        
-    # D. Career Goal - 10 points
-    career_goal_score = 10 if student.career_goal and student.career_goal.strip() else 0
-    
+
+    career_goal = student.get("career_goal")
+    career_goal_score = 10 if career_goal and str(career_goal).strip() else 0
+
     total_score = profile_score + skill_score + project_score + career_goal_score
     total_score = max(0, min(100, round(total_score)))
-    
+
     return {
         "score": total_score,
         "breakdown": {
@@ -54,49 +275,57 @@ def calculate_career_readiness_score(student: models.Student, current_skills: li
         }
     }
 
+
+# ---------------------------------------------------------------------------
+# Dashboard Route
+# ---------------------------------------------------------------------------
+
 @router.get("/{student_id}")
 def get_dashboard(
-    student_id: int, 
-    db: Session = Depends(get_db),
-    current_student: models.Student = Depends(get_current_student)
+    student_id: str,
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
 ):
     """
-    Return structured dashboard data for a given student.
-    Integrates real recommendations, skill gaps, career readiness, github, and roadmap data.
+    Return structured dashboard data for a given student using Supabase directly.
     """
-    if current_student.id != student_id:
+    if str(current_student.get("id")) != str(student_id):
         raise HTTPException(status_code=403, detail="Not authorized")
-        
+
     student = current_student
+    client = get_supabase_client(token)
 
-    internships = db.query(models.Internship).all()
-    total_internships = len(internships)
+    # Fetch dependent data from Supabase
+    internships_res = client.table("internships").select("*").execute()
+    internships = internships_res.data if internships_res.data else []
 
-    # Calculate real recommendations
-    all_recommendations = calculate_recommendations(student, internships)
+    skills_res = client.table("student_skills").select("skill_name").eq("student_id", student_id).execute()
+    skills = [s["skill_name"] for s in (skills_res.data or [])]
+
+    projects_res = client.table("projects").select("*").eq("student_id", student_id).execute()
+    projects = projects_res.data if projects_res.data else []
+
+    # Recommendations
+    all_recommendations = calculate_recommendations_supa(student, skills, projects, internships)
     top_recommendations = all_recommendations[:3]
 
-    # Calculate real skill gaps and current skills
-    skill_analysis = calculate_skill_gaps(student.id, db)
-    if skill_analysis:
-        current_skills = skill_analysis.get("current_skills", [])
-        skill_gaps = skill_analysis.get("skill_gaps", [])
-    else:
-        current_skills = []
-        skill_gaps = []
+    # Skill Gaps
+    skill_analysis = calculate_skill_gaps_supa(skills, projects, all_recommendations)
+    current_skills = skill_analysis.get("current_skills", [])
+    skill_gaps = skill_analysis.get("skill_gaps", [])
 
-    # Calculate career readiness
-    readiness_data = calculate_career_readiness_score(student, current_skills, skill_gaps)
+    # Career Readiness
+    readiness_data = calculate_career_readiness_score(student, current_skills, skill_gaps, projects)
     career_readiness = readiness_data["score"]
     career_readiness_breakdown = readiness_data["breakdown"]
 
-    # Fetch GitHub Intelligence
+    # GitHub Intelligence
     github_data = None
-    if student.github_username:
+    gh_username = student.get("github_username")
+    if gh_username:
         try:
-            gh_result = fetch_github_intelligence(student.github_username)
+            gh_result = fetch_github_intelligence(gh_username)
             if gh_result and "error" not in gh_result:
-                # Return a compact version of the payload
                 github_data = {
                     "profile": gh_result.get("profile"),
                     "languages": gh_result.get("languages"),
@@ -104,42 +333,34 @@ def get_dashboard(
                     "detected_technologies": gh_result.get("detected_technologies")
                 }
         except Exception:
-            pass  # Fallback to None on any error
+            pass
 
-    # Fetch Career Roadmap
-    roadmap_data = generate_career_roadmap(student.id, db)
-    career_roadmap = roadmap_data.get("roadmap", []) if roadmap_data else []
+    # Career Roadmap
+    career_roadmap = generate_career_roadmap_supa(skill_gaps)
 
     return {
-        "student_id": student.id,
-        "name": student.name,
-        "email": student.email,
-        "college": student.college,
-        "degree": student.degree,
-        "year": student.year,
-        "career_goal": student.career_goal or "Not set",
-        "location": student.location,
-        "github_username": student.github_username,
+        "student_id": student.get("id"),
+        "name": student.get("name"),
+        "email": student.get("email"),
+        "college": student.get("college"),
+        "degree": student.get("degree"),
+        "year": student.get("year"),
+        "career_goal": student.get("career_goal") or "Not set",
+        "location": student.get("location"),
+        "github_username": gh_username,
 
-        # Metrics
-        "profile_completion": student.profile_completion,
+        "profile_completion": student.get("profile_completion"),
         "career_readiness": career_readiness,
         "career_readiness_breakdown": career_readiness_breakdown,
         "matching_internships": len(all_recommendations),
 
-        # Real Recommendations (Phase 1)
         "recommended_internships": top_recommendations,
 
-        # Skills
         "skill_strengths": current_skills,
         "skill_gaps": skill_gaps,
 
-        # GitHub Intelligence
         "github": github_data,
-
-        # Career Roadmap
         "career_roadmap": career_roadmap,
 
-        # Activity
         "recent_activity": []
     }

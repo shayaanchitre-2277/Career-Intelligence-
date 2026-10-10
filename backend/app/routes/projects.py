@@ -1,133 +1,134 @@
-import json
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
-from app.database import get_db
-from app import models, schemas
-from app.routes.auth import get_current_student
+from app import schemas
+from app.routes.auth import get_current_student, oauth2_scheme
+from app.supabase_client import get_supabase_client
 
 router = APIRouter(tags=["Projects"])
 
 @router.get("/api/students/{student_id}/projects", response_model=List[schemas.ProjectResponse])
 def get_student_projects(
-    student_id: int, 
-    db: Session = Depends(get_db),
-    current_student: models.Student = Depends(get_current_student)
+    student_id: str,
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
 ):
     """Get all projects for a specific student."""
-    if current_student.id != student_id:
+    if str(current_student.get("id")) != str(student_id):
         raise HTTPException(status_code=403, detail="Not authorized")
-        
-    projects = db.query(models.Project).filter(models.Project.student_id == student_id).all()
-    
-    # We need to map the JSON string tech_stack back to a list for the schema
+
+    client = get_supabase_client(token)
+    res = client.table("projects").select("*").eq("student_id", student_id).execute()
+
+    projects = res.data if res.data else []
+
     response_projects = []
     for p in projects:
         resp_dict = {
-            "id": p.id,
-            "student_id": p.student_id,
-            "title": p.title,
-            "description": p.description,
-            "project_type": p.project_type,
-            "link": p.link,
-            "tech_stack": p.get_tech_stack_list()
+            "id": p.get("id"),
+            "student_id": p.get("student_id"),
+            "title": p.get("title"),
+            "description": p.get("description"),
+            "project_type": p.get("project_type"),
+            "link": p.get("link"),
+            "tech_stack": p.get("tech_stack") or []
         }
         response_projects.append(schemas.ProjectResponse(**resp_dict))
-        
+
     return response_projects
 
 @router.post("/api/students/{student_id}/projects", response_model=schemas.ProjectResponse)
 def create_project(
-    student_id: int, 
-    project: schemas.ProjectCreate, 
-    db: Session = Depends(get_db),
-    current_student: models.Student = Depends(get_current_student)
+    student_id: str,
+    project: schemas.ProjectCreate,
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
 ):
     """Create a new project for a student."""
-    if current_student.id != student_id:
+    if str(current_student.get("id")) != str(student_id):
         raise HTTPException(status_code=403, detail="Not authorized")
-        
-    tech_stack_json = json.dumps(project.tech_stack)
-    
-    db_project = models.Project(
-        student_id=student_id,
-        title=project.title,
-        description=project.description,
-        project_type=project.project_type,
-        link=project.link,
-        tech_stack=tech_stack_json
-    )
-    
-    db.add(db_project)
-    db.commit()
-    db.refresh(db_project)
-    
+
+    client = get_supabase_client(token)
+
+    insert_data = {
+        "student_id": student_id,
+        "title": project.title,
+        "description": project.description,
+        "project_type": project.project_type,
+        "link": project.link,
+        "tech_stack": project.tech_stack or []
+    }
+
+    res = client.table("projects").insert(insert_data).execute()
+    if not res.data:
+        raise HTTPException(status_code=500, detail="Failed to create project")
+
+    p = res.data[0]
     resp_dict = {
-        "id": db_project.id,
-        "student_id": db_project.student_id,
-        "title": db_project.title,
-        "description": db_project.description,
-        "project_type": db_project.project_type,
-        "link": db_project.link,
-        "tech_stack": db_project.get_tech_stack_list()
+        "id": p.get("id"),
+        "student_id": p.get("student_id"),
+        "title": p.get("title"),
+        "description": p.get("description"),
+        "project_type": p.get("project_type"),
+        "link": p.get("link"),
+        "tech_stack": p.get("tech_stack") or []
     }
     return schemas.ProjectResponse(**resp_dict)
 
 @router.put("/api/projects/{project_id}", response_model=schemas.ProjectResponse)
 def update_project(
-    project_id: int, 
-    project: schemas.ProjectUpdate, 
-    db: Session = Depends(get_db),
-    current_student: models.Student = Depends(get_current_student)
+    project_id: int,
+    project: schemas.ProjectUpdate,
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
 ):
     """Update an existing project."""
-    db_project = db.query(models.Project).filter(models.Project.id == project_id).first()
-    if not db_project:
+    client = get_supabase_client(token)
+
+    # Verify ownership
+    res = client.table("projects").select("student_id").eq("id", project_id).execute()
+    if not res.data:
         raise HTTPException(status_code=404, detail="Project not found")
-        
-    if db_project.student_id != current_student.id:
+
+    db_project = res.data[0]
+    if str(db_project.get("student_id")) != str(current_student.get("id")):
         raise HTTPException(status_code=403, detail="Not authorized to modify this project")
-        
-    update_data = project.dict(exclude_unset=True)
-    if "title" in update_data:
-        db_project.title = update_data["title"]
-    if "description" in update_data:
-        db_project.description = update_data["description"]
-    if "project_type" in update_data:
-        db_project.project_type = update_data["project_type"]
-    if "link" in update_data:
-        db_project.link = update_data["link"]
-    if "tech_stack" in update_data:
-        db_project.tech_stack = json.dumps(update_data["tech_stack"])
-        
-    db.commit()
-    db.refresh(db_project)
-    
+
+    update_data = project.model_dump(exclude_unset=True)
+
+    update_res = client.table("projects").update(update_data).eq("id", project_id).execute()
+    if not update_res.data:
+        raise HTTPException(status_code=500, detail="Failed to update project")
+
+    p = update_res.data[0]
     resp_dict = {
-        "id": db_project.id,
-        "student_id": db_project.student_id,
-        "title": db_project.title,
-        "description": db_project.description,
-        "project_type": db_project.project_type,
-        "link": db_project.link,
-        "tech_stack": db_project.get_tech_stack_list()
+        "id": p.get("id"),
+        "student_id": p.get("student_id"),
+        "title": p.get("title"),
+        "description": p.get("description"),
+        "project_type": p.get("project_type"),
+        "link": p.get("link"),
+        "tech_stack": p.get("tech_stack") or []
     }
     return schemas.ProjectResponse(**resp_dict)
 
 @router.delete("/api/projects/{project_id}")
 def delete_project(
-    project_id: int, 
-    db: Session = Depends(get_db),
-    current_student: models.Student = Depends(get_current_student)
+    project_id: int,
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
 ):
     """Delete a project."""
-    db_project = db.query(models.Project).filter(models.Project.id == project_id).first()
-    if not db_project:
+    client = get_supabase_client(token)
+
+    # Verify ownership
+    res = client.table("projects").select("student_id").eq("id", project_id).execute()
+    if not res.data:
         raise HTTPException(status_code=404, detail="Project not found")
-        
-    if db_project.student_id != current_student.id:
+
+    db_project = res.data[0]
+    if str(db_project.get("student_id")) != str(current_student.get("id")):
         raise HTTPException(status_code=403, detail="Not authorized to delete this project")
-        
-    db.delete(db_project)
-    db.commit()
+
+    client.table("projects").delete().eq("id", project_id).execute()
+
     return {"message": "Project deleted successfully"}

@@ -4,7 +4,8 @@ import { getStudentSkills } from '../../services/api';
 import Badge from '../common/Badge';
 
 const SkillMatrix = () => {
-  const { student_id } = useAuth();
+  const { appUser } = useAuth();
+  const student_id = appUser?.student_id;
   const [skills, setSkills] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

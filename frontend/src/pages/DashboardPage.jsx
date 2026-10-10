@@ -6,7 +6,7 @@ import Button from '../components/common/Button';
 import { useAuth } from '../context/AuthContext';
 
 const DashboardPage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,16 +15,17 @@ const DashboardPage = () => {
     let cancelled = false;
 
     async function fetchDashboard() {
+      if (!appUser?.student_id) return;
       try {
         setLoading(true);
         setError(null);
-        const data = await getDashboard(user.student_id);
+        const data = await getDashboard(appUser.student_id);
         if (!cancelled) {
           setDashboardData(data);
         }
       } catch (err) {
         if (!cancelled) {
-          setError('Unable to load dashboard data. Please make sure the backend server is running.');
+          setError(err.message || 'Unable to load dashboard data.');
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -33,7 +34,7 @@ const DashboardPage = () => {
 
     fetchDashboard();
     return () => { cancelled = true; };
-  }, [user.student_id]);
+  }, [appUser?.student_id]);
 
   if (loading) {
     return (
@@ -78,7 +79,7 @@ const DashboardPage = () => {
           <h1 className="font-display-lg text-[40px] text-text-primary tracking-tight leading-tight m-0">Good morning, {dashboardData.name}</h1>
           <p className="font-body-lg text-text-secondary tracking-wide">Here's your current career intelligence overview and recommended next steps.</p>
         </div>
-        
+
         {/* Inline Goal Badge */}
         <div className="flex items-center gap-4 p-4 bg-surface rounded-sm border border-border-strong shadow-sm self-start lg:self-auto min-w-[300px]">
           <div className="w-10 h-10 rounded-sm bg-surface-container-low flex items-center justify-center text-primary flex-shrink-0">
@@ -230,7 +231,7 @@ const DashboardPage = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-8">
                 <div className="lg:col-span-6 flex flex-col gap-6">
                   <div>
@@ -263,7 +264,7 @@ const DashboardPage = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex flex-wrap items-center justify-between pt-6 border-t border-border-subtle gap-4">
                 <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Available Now</span>
                 <div className="flex items-center gap-4">
@@ -316,7 +317,7 @@ const DashboardPage = () => {
               </div>
               <p className="font-body-md text-text-secondary tracking-wide">Verified technical proficiencies extracted from projects and resume.</p>
             </div>
-            
+
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap gap-3">
                 {(dashboardData.skill_strengths || []).slice(0, 8).map((skill) => (
@@ -345,7 +346,7 @@ const DashboardPage = () => {
               </div>
               <p className="font-body-md text-text-secondary tracking-wide">High-impact skills missing from your profile that impact qualification.</p>
             </div>
-            
+
             <div className="flex flex-col gap-4">
               {(dashboardData.skill_gaps || []).slice(0, 3).map((gap) => (
                 <div key={gap.skill} className="p-4 rounded-sm border border-border-strong bg-surface-container-low flex flex-wrap items-center justify-between gap-4">
@@ -354,7 +355,7 @@ const DashboardPage = () => {
                       <div className="flex flex-wrap items-baseline gap-3">
                         <span className="font-label-lg text-text-primary tracking-wide">{gap.skill}</span>
                         <span className={`px-2 py-0.5 rounded-sm font-label-sm uppercase tracking-widest text-[10px] ${
-                          gap.priority === 'HIGH' 
+                          gap.priority === 'HIGH'
                             ? 'bg-error-container text-on-error-container'
                             : 'bg-surface-container text-text-secondary'
                         }`}>
@@ -370,7 +371,7 @@ const DashboardPage = () => {
                 </div>
               ))}
             </div>
-            
+
             {dashboardData.skill_gaps.length > 0 && (
               <div className="mt-6 p-4 rounded-sm bg-surface border border-border-strong flex items-start gap-3">
                 <span className="material-symbols-outlined text-[18px] text-primary mt-0.5">info</span>
@@ -403,7 +404,7 @@ const DashboardPage = () => {
                 </div>
               </div>
             </div>
-            
+
             {dashboardData.github ? (
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -423,7 +424,7 @@ const DashboardPage = () => {
                     <span className="font-body-sm text-text-secondary tracking-wide">Events</span>
                   </div>
                 </div>
-                
+
                 <div className="mt-6 flex flex-col gap-0 border border-border-strong rounded-sm overflow-hidden">
                   <div className="flex items-center justify-between p-4 bg-surface border-b border-border-subtle">
                     <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Primary Languages</span>
@@ -465,7 +466,7 @@ const DashboardPage = () => {
               </div>
               <p className="font-body-md text-text-secondary tracking-wide">Learning Plan based on Skill Gaps</p>
             </div>
-            
+
             <div className="flex flex-col gap-4">
               {dashboardData.career_roadmap && dashboardData.career_roadmap.length > 0 ? (
                 dashboardData.career_roadmap.slice(0, 3).map((item, index) => (
@@ -512,7 +513,7 @@ const DashboardPage = () => {
           </div>
           <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-xs">Updated today</span>
         </div>
-        
+
         <div className="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-border-strong">
           {dashboardData.recent_activity && dashboardData.recent_activity.length > 0 ? (
             dashboardData.recent_activity.map((activity, index) => (

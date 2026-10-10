@@ -19,7 +19,7 @@ const Chip = ({ children, variant = 'neutral' }) => {
 };
 
 const SkillGapAnalysisPage = () => {
-  const { user } = useAuth();
+  const { appUser } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -30,7 +30,7 @@ const SkillGapAnalysisPage = () => {
     async function fetchGaps() {
       try {
         setLoading(true);
-        const result = await getSkillGaps(user.student_id);
+        const result = await getSkillGaps(appUser?.student_id);
         if (!cancelled) setData(result);
       } catch (err) {
         if (!cancelled) setError('Failed to load skill gaps. Please check backend.');
@@ -135,7 +135,7 @@ const SkillGapAnalysisPage = () => {
           </div>
           <p className="font-body-md text-text-secondary tracking-wide">Skills required by your recommended internships that you don't have yet</p>
         </div>
-        
+
         <Card className="p-8 border-border-strong rounded-sm bg-surface">
           {skill_gaps.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 gap-6 text-center">

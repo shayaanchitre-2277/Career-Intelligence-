@@ -16,7 +16,7 @@ const DashboardLayout = () => {
     <div className="min-h-screen bg-background font-sans">
       <Sidebar />
       <Header />
-      <main className="ml-[220px] lg:ml-[260px] pt-[120px] min-h-screen px-4 lg:px-10 pb-16 transition-all">
+      <main className="ml-[240px] lg:ml-[260px] xl:ml-[280px] pt-[120px] min-h-screen px-4 lg:px-10 pb-16 transition-all">
         <div className="flex flex-col w-full max-w-[1400px] mx-auto">
           <Outlet />
         </div>

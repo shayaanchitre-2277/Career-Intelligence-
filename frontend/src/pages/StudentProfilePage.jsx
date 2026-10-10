@@ -10,10 +10,10 @@ const StudentProfilePage = () => {
   const [student, setStudent] = useState(null);
   const [skills, setSkills] = useState([]);
   const [projects, setProjects] = useState([]);
-  
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(null);
   const [formSkills, setFormSkills] = useState("");
@@ -27,7 +27,7 @@ const StudentProfilePage = () => {
   const [savingProject, setSavingProject] = useState(false);
   const [projectError, setProjectError] = useState(null);
 
-  const { user } = useAuth();
+  const { appUser } = useAuth();
 
   useEffect(() => {
     let cancelled = false;
@@ -37,9 +37,9 @@ const StudentProfilePage = () => {
         setLoading(true);
         setError(null);
         const [data, skillsData, projectsData] = await Promise.all([
-          getStudent(user.student_id),
-          getStudentSkills(user.student_id),
-          getProjects(user.student_id)
+          getStudent(appUser?.student_id),
+          getStudentSkills(appUser?.student_id),
+          getProjects(appUser?.student_id)
         ]);
         if (!cancelled) {
           setStudent(data);
@@ -59,7 +59,7 @@ const StudentProfilePage = () => {
 
     fetchStudent();
     return () => { cancelled = true; };
-  }, [user.student_id]);
+  }, [appUser?.student_id]);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -81,18 +81,18 @@ const StudentProfilePage = () => {
       const skillsList = formSkills.split(',').map(s => s.trim()).filter(s => s);
 
       const [updatedData, updatedSkills] = await Promise.all([
-        updateStudent(user.student_id, payload),
-        updateStudentSkills(user.student_id, skillsList)
+        updateStudent(appUser?.student_id, payload),
+        updateStudentSkills(appUser?.student_id, skillsList)
       ]);
 
       setStudent(updatedData);
       setFormData(updatedData);
       setSkills(updatedSkills.skills);
       setFormSkills(updatedSkills.skills.join(", "));
-      
+
       setIsEditing(false);
       setSaveSuccess(true);
-      
+
       // Hide success message after 3 seconds
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
@@ -151,10 +151,10 @@ const StudentProfilePage = () => {
       if (projectForm.id) {
         await updateProject(projectForm.id, payload);
       } else {
-        await createProject(user.student_id, payload);
+        await createProject(appUser?.student_id, payload);
       }
 
-      const updatedProjects = await getProjects(user.student_id);
+      const updatedProjects = await getProjects(appUser?.student_id);
       setProjects(updatedProjects);
       setIsProjectFormOpen(false);
     } catch (err) {
@@ -209,7 +209,7 @@ const StudentProfilePage = () => {
 
   return (
     <div className="flex flex-col gap-8 font-sans">
-      
+
       <div className="flex flex-col gap-2 border-b border-border-strong pb-8">
         <div className="flex items-center gap-2 font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary mb-2">
           <span>Portal</span>
@@ -240,7 +240,7 @@ const StudentProfilePage = () => {
             <div className="w-24 h-24 rounded-sm border border-border-strong bg-surface-container-low flex items-center justify-center text-primary font-display-md text-[32px] flex-shrink-0">
               {initials}
             </div>
-            
+
             <div className="flex flex-col w-full gap-3 mt-2">
               {!isEditing ? (
                 <>
@@ -256,43 +256,43 @@ const StudentProfilePage = () => {
                 </>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-3xl">
-                  <TextInput 
-                    label="Full Name" 
-                    value={formData.name} 
-                    onChange={(e) => handleInputChange('name', e.target.value)} 
+                  <TextInput
+                    label="Full Name"
+                    value={formData.name}
+                    onChange={(e) => handleInputChange('name', e.target.value)}
                   />
-                  <TextInput 
-                    label="Email" 
+                  <TextInput
+                    label="Email"
                     type="email"
-                    value={formData.email} 
-                    onChange={(e) => handleInputChange('email', e.target.value)} 
+                    value={formData.email}
+                    onChange={(e) => handleInputChange('email', e.target.value)}
                   />
-                  <TextInput 
-                    label="Degree" 
-                    value={formData.degree || ''} 
-                    onChange={(e) => handleInputChange('degree', e.target.value)} 
+                  <TextInput
+                    label="Degree"
+                    value={formData.degree || ''}
+                    onChange={(e) => handleInputChange('degree', e.target.value)}
                   />
-                  <TextInput 
-                    label="Year" 
+                  <TextInput
+                    label="Year"
                     type="number"
-                    value={formData.year || ''} 
-                    onChange={(e) => handleInputChange('year', e.target.value)} 
+                    value={formData.year || ''}
+                    onChange={(e) => handleInputChange('year', e.target.value)}
                   />
-                  <TextInput 
-                    label="College" 
-                    value={formData.college || ''} 
-                    onChange={(e) => handleInputChange('college', e.target.value)} 
+                  <TextInput
+                    label="College"
+                    value={formData.college || ''}
+                    onChange={(e) => handleInputChange('college', e.target.value)}
                   />
-                  <TextInput 
-                    label="Location" 
-                    value={formData.location || ''} 
-                    onChange={(e) => handleInputChange('location', e.target.value)} 
+                  <TextInput
+                    label="Location"
+                    value={formData.location || ''}
+                    onChange={(e) => handleInputChange('location', e.target.value)}
                   />
                 </div>
               )}
             </div>
           </div>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 self-start md:self-auto flex-shrink-0 mt-4 md:mt-0">
             {isEditing ? (
               <>
@@ -320,7 +320,7 @@ const StudentProfilePage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column - 2/3 */}
         <div className="lg:col-span-2 flex flex-col gap-8">
-          
+
           <div className="flex flex-col gap-4">
             <h3 className="font-label-md uppercase tracking-widest text-xs text-text-tertiary">Target Career Goal</h3>
             <Card className="p-8 border-border-strong rounded-sm bg-surface">
@@ -333,10 +333,10 @@ const StudentProfilePage = () => {
                 </div>
               ) : (
                 <div className="max-w-md">
-                  <TextInput 
-                    label="Career Goal" 
-                    value={formData.career_goal || ''} 
-                    onChange={(e) => handleInputChange('career_goal', e.target.value)} 
+                  <TextInput
+                    label="Career Goal"
+                    value={formData.career_goal || ''}
+                    onChange={(e) => handleInputChange('career_goal', e.target.value)}
                     helperText="e.g. Machine Learning Engineer"
                   />
                 </div>
@@ -365,8 +365,8 @@ const StudentProfilePage = () => {
                 </div>
               ) : (
                 <div className="flex flex-col gap-4">
-                  <TextInput 
-                    label="Skills (comma-separated)" 
+                  <TextInput
+                    label="Skills (comma-separated)"
                     value={formSkills}
                     onChange={(e) => setFormSkills(e.target.value)}
                     helperText="e.g. Python, SQL, Machine Learning"
@@ -391,21 +391,21 @@ const StudentProfilePage = () => {
                 </Button>
               )}
             </div>
-            
+
             <div className="flex flex-col gap-4">
               {isProjectFormOpen && (
                 <Card className="p-8 border-border-strong rounded-sm bg-surface-container-low shadow-md mb-4">
                   <h4 className="font-display-sm text-[22px] text-text-primary mb-6">{projectForm.id ? "Edit Project" : "New Project"}</h4>
                   {projectError && <div className="text-error bg-error/10 border border-error/20 p-3 rounded-sm text-sm mb-6">{projectError}</div>}
-                  
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                     <TextInput label="Title" value={projectForm.title} onChange={(e) => setProjectForm({ ...projectForm, title: e.target.value })} />
                     <TextInput label="Project Type" placeholder="e.g. Machine Learning" value={projectForm.project_type} onChange={(e) => setProjectForm({ ...projectForm, project_type: e.target.value })} />
                   </div>
-                  
+
                   <div className="flex flex-col gap-2 mb-6">
                     <label className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">Description</label>
-                    <textarea 
+                    <textarea
                       className="px-4 py-3 bg-surface border border-border-strong rounded-sm font-body-sm tracking-wide text-text-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary min-h-[100px] transition-colors"
                       value={projectForm.description}
                       onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
@@ -416,7 +416,7 @@ const StudentProfilePage = () => {
                     <TextInput label="Technologies (comma-separated)" helperText="e.g. Python, Pandas, Scikit-learn" value={projectForm.tech_stack_str} onChange={(e) => setProjectForm({ ...projectForm, tech_stack_str: e.target.value })} />
                     <TextInput label="Link" placeholder="e.g. https://github.com/..." value={projectForm.link} onChange={(e) => setProjectForm({ ...projectForm, link: e.target.value })} />
                   </div>
-                  
+
                   <div className="flex gap-4 justify-end pt-6 border-t border-border-strong">
                     <Button variant="secondary" onClick={() => setIsProjectFormOpen(false)} disabled={savingProject} className="uppercase tracking-widest text-xs h-10 px-6">Cancel</Button>
                     <Button variant="primary" onClick={handleSaveProject} disabled={savingProject} className="uppercase tracking-widest text-xs h-10 px-6">{savingProject ? "Saving..." : "Save Project"}</Button>
@@ -448,9 +448,9 @@ const StudentProfilePage = () => {
                         </span>
                       )}
                     </div>
-                    
+
                     {p.description && <p className="font-body-sm text-text-secondary mb-6 tracking-wide leading-relaxed">{p.description}</p>}
-                    
+
                     {p.tech_stack && p.tech_stack.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-6">
                         {p.tech_stack.map(t => (
@@ -460,7 +460,7 @@ const StudentProfilePage = () => {
                         ))}
                       </div>
                     )}
-                    
+
                     {p.link && (
                       <div className="pt-6 border-t border-border-subtle">
                         <a href={p.link.startsWith('http') ? p.link : `https://${p.link}`} target="_blank" rel="noopener noreferrer" className="text-primary font-label-sm uppercase tracking-widest text-[10px] hover:text-text-primary transition-colors flex items-center gap-2 w-fit">
@@ -481,7 +481,7 @@ const StudentProfilePage = () => {
             <h3 className="font-label-md uppercase tracking-widest text-xs text-text-tertiary">Profile Verification</h3>
             <Card className="p-8 border-border-strong rounded-sm bg-surface">
               <div className="flex flex-col gap-6">
-                
+
                 {!isEditing ? (
                   <div className="flex flex-col gap-3 mb-2 p-6 border border-border-strong rounded-sm bg-surface-container-low">
                     <div className="flex items-end justify-between">
@@ -494,11 +494,11 @@ const StudentProfilePage = () => {
                   </div>
                 ) : (
                   <div className="mb-4 p-6 border border-border-strong rounded-sm bg-surface-container-low">
-                    <TextInput 
-                      label="Profile Completion (%)" 
+                    <TextInput
+                      label="Profile Completion (%)"
                       type="number"
-                      value={formData.profile_completion} 
-                      onChange={(e) => handleInputChange('profile_completion', e.target.value)} 
+                      value={formData.profile_completion}
+                      onChange={(e) => handleInputChange('profile_completion', e.target.value)}
                     />
                   </div>
                 )}
