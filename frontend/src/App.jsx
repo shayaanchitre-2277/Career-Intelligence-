@@ -20,6 +20,7 @@ import SavedInternshipsPage from './pages/SavedInternshipsPage';
 import ApplicationTrackerPage from './pages/ApplicationTrackerPage';
 import SkillGapAnalysisPage from './pages/SkillGapAnalysisPage';
 import CareerRoadmapPage from './pages/CareerRoadmapPage';
+import RecruitingVelocityPage from './pages/RecruitingVelocityPage';
 import AccountSettingsPage from './pages/AccountSettingsPage';
 
 import HelpPage from './pages/HelpPage';
@@ -50,6 +51,8 @@ function App() {
         <Route path="/recommendations" element={<RecommendationsPage />} />
         <Route path="/skill-gaps" element={<SkillGapAnalysisPage />} />
         <Route path="/career-roadmap" element={<CareerRoadmapPage />} />
+        <Route path="/infographics/recruiting-velocity" element={<RecruitingVelocityPage />} />
+        <Route path="/recruiting-velocity" element={<Navigate to="/infographics/recruiting-velocity" replace />} />
         <Route path="/settings" element={<AccountSettingsPage />} />
         <Route path="/help" element={<HelpPage />} />
       </Route>

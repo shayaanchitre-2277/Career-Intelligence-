@@ -2,6 +2,8 @@ import urllib.request
 import json
 import logging
 import re
+from datetime import datetime, timezone
+from typing import Optional
 
 
 logger = logging.getLogger(__name__)
@@ -187,6 +189,24 @@ def extract_stipend(post: dict, text: str):
 
     return None
 
+def parse_lever_created_at(created_at_val) -> Optional[str]:
+    """
+    Safely converts a Lever createdAt Unix millisecond timestamp into a timezone-aware UTC ISO-8601 string.
+    Returns None if missing, non-numeric, or outside plausible epoch bounds (2000-2100).
+    """
+    if created_at_val is None:
+        return None
+    try:
+        val = int(created_at_val)
+        # Plausible range: 2000-01-01 (946684800000) to 2100-01-01 (4102444800000)
+        if val < 946684800000 or val > 4102444800000:
+            return None
+        dt = datetime.fromtimestamp(val / 1000.0, tz=timezone.utc)
+        return dt.isoformat()
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
 def fetch_json(url: str):
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -196,14 +216,15 @@ def fetch_json(url: str):
         logger.error(f"Error fetching {url}: {e}")
         return []
 
+
 def sync_lever_internships():
     from app.supabase_client import get_admin_client
     client = get_admin_client()
     fetched_external_ids = set()
 
-    # Fetch existing to avoid duplicating if unique constraint isn't perfect
-    res = client.table("internships").select("id, external_id").not_.is_("external_id", "null").execute()
-    existing_map = {row["external_id"]: row["id"] for row in res.data if row.get("external_id")}
+    # Fetch existing to avoid duplicating if unique constraint isn't perfect, including existing posted_at
+    res = client.table("internships").select("id, external_id, posted_at").not_.is_("external_id", "null").execute()
+    existing_map = {row["external_id"]: {"id": row["id"], "posted_at": row.get("posted_at")} for row in res.data if row.get("external_id")}
 
     for company in LEVER_COMPANIES:
         url = f"https://api.lever.co/v0/postings/{company}?mode=json"
@@ -254,6 +275,16 @@ def sync_lever_internships():
             stipend = extract_stipend(post, full_text)
             skills_list = extract_skills(full_text)
 
+            # Extract source createdAt and convert to UTC
+            new_posted_at = parse_lever_created_at(post.get("createdAt"))
+
+            # Determine posted_at to use: if source timestamp is missing/invalid, preserve existing verified timestamp
+            if external_id in existing_map:
+                existing_record = existing_map[external_id]
+                posted_at_to_use = new_posted_at if new_posted_at is not None else existing_record.get("posted_at")
+            else:
+                posted_at_to_use = new_posted_at
+
             upsert_data = {
                 "title": post_title,
                 "company": company.capitalize(),
@@ -265,12 +296,13 @@ def sync_lever_internships():
                 "stipend": stipend,
                 "duration": duration,
                 "is_active": True,
-                "external_id": external_id
+                "external_id": external_id,
+                "posted_at": posted_at_to_use
             }
 
             if external_id in existing_map:
                 # Update
-                client.table("internships").update(upsert_data).eq("id", existing_map[external_id]).execute()
+                client.table("internships").update(upsert_data).eq("id", existing_map[external_id]["id"]).execute()
             else:
                 # Insert
                 client.table("internships").insert(upsert_data).execute()

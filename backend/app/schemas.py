@@ -68,6 +68,7 @@ class InternshipBase(BaseModel):
     required_skills: List[str] = Field(default_factory=list)
     apply_url: Optional[str] = None
     is_active: bool = True
+    posted_at: Optional[str] = None
 
 
 class InternshipCreate(InternshipBase):

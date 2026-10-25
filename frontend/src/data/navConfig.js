@@ -10,6 +10,10 @@ export const mainNav = [
   { path: "/career-roadmap", icon: "route", label: "Career Roadmap" },
 ];
 
+export const infographicsNav = [
+  { path: "/infographics/recruiting-velocity", icon: "speed", label: "Recruiting Velocity" },
+];
+
 export const settingsNav = [
   { path: "/settings", icon: "tune", label: "Settings" },
   { path: "/help", icon: "help_outline", label: "Help" },

@@ -52,7 +52,8 @@ def list_internships(
             description=row.get("description"),
             required_skills=row.get("required_skills") or [],
             apply_url=row.get("apply_url"),
-            is_active=row.get("is_active")
+            is_active=row.get("is_active"),
+            posted_at=row.get("posted_at")
         ))
     return result
 
@@ -80,14 +81,41 @@ def get_internship(internship_id: int, token: str = Depends(oauth2_scheme)):
         description=row.get("description"),
         required_skills=row.get("required_skills") or [],
         apply_url=row.get("apply_url"),
-        is_active=row.get("is_active")
+        is_active=row.get("is_active"),
+        posted_at=row.get("posted_at")
     )
 
-@router.post("/sync")
-def trigger_lever_sync():
+import os
+import secrets
+from fastapi.security import APIKeyHeader
+
+admin_key_header = APIKeyHeader(name="X-Admin-Key", auto_error=False)
+
+def verify_admin_key(api_key: Optional[str] = Depends(admin_key_header)):
     """
-    Manually trigger the Lever internship synchronization.
-    For development/mini-project use only.
+    Verify that the request provides a valid administrative secret key.
+    Rejects unauthenticated requests and ordinary student tokens.
+    """
+    configured_key = (os.getenv("ADMIN_SYNC_KEY") or "").strip()
+    if not configured_key or not api_key:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Admin authorization required to trigger synchronization."
+        )
+
+    if not secrets.compare_digest(api_key.strip(), configured_key):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Forbidden: Invalid administrative credentials."
+        )
+    return True
+
+
+@router.post("/sync")
+def trigger_lever_sync(authorized: bool = Depends(verify_admin_key)):
+    """
+    Trigger the Lever internship synchronization.
+    Requires administrative authorization via the X-Admin-Key header.
     """
     try:
         sync_lever_internships()
