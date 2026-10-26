@@ -32,6 +32,7 @@ def get_skill_gaps(
         "career_goal": current_student.get("career_goal"),
         "location": current_student.get("location"),
         "codeforces_handle": current_student.get("codeforces_handle"),
+        "github_username": current_student.get("github_username"),
         "student_skills": student_skills,
         "projects": projects
     }
@@ -41,7 +42,24 @@ def get_skill_gaps(
     internships_res = client.table("internships").select("*").eq("is_active", True).execute()
     internships = internships_res.data or []
 
-    result = calculate_skill_gaps(student_dict, internships)
+    # 4. Fetch Saved Internships & Applications for student (for saved demand linking)
+    saved_res = client.table("saved_internships").select("*, internships(*)").eq("student_id", student_id).execute()
+    saved_rows = saved_res.data or []
+
+    app_res = client.table("internship_applications").select("*, internships(*)").eq("student_id", student_id).execute()
+    app_rows = app_res.data or []
+
+    # 5. Fetch persistent roadmap task completions
+    from app.routes.career_roadmap import _fetch_completed_task_ids
+    completed_task_ids = _fetch_completed_task_ids(client, student_id)
+
+    result = calculate_skill_gaps(
+        student=student_dict,
+        internships=internships,
+        saved_internships=saved_rows,
+        applications=app_rows,
+        completed_task_ids=completed_task_ids
+    )
 
     if result is None:
         raise HTTPException(

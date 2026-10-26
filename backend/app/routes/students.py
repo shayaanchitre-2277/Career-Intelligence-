@@ -23,7 +23,7 @@ def get_student(
 @router.put("/{student_id}", response_model=schemas.Student)
 def update_student(
     student_id: str,
-    student_in: schemas.StudentCreate,
+    student_in: schemas.StudentUpdate,
     current_student: dict = Depends(get_current_student),
     token: str = Depends(oauth2_scheme)
 ):

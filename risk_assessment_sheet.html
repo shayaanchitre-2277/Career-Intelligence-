@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Risk Assessment Sheet - Career Intelligence System</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 15mm;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1a202c;
+      background-color: #fff;
+      margin: 0;
+      padding: 30px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2b6cb0;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2b6cb0;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 3px;
+    }
+    .print-btn {
+      background-color: #3182ce;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .print-btn:hover {
+      background-color: #2b6cb0;
+    }
+    .risk-card {
+      margin-bottom: 24px;
+      page-break-inside: avoid;
+    }
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #4a5568;
+      font-size: 11.5px;
+    }
+    .risk-table th, .risk-table td {
+      border: 1px solid #718096;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    .risk-table th {
+      background-color: #f7fafc;
+      font-weight: 700;
+      color: #2d3748;
+      text-align: left;
+      width: 18%;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .badge-critical { background-color: #fed7d7; color: #9b2c2c; }
+    .badge-high { background-color: #feebc8; color: #9c4221; }
+    .badge-medium { background-color: #fefcbf; color: #975a16; }
+    .badge-low { background-color: #c6f6d5; color: #22543d; }
+    .footer-signoff {
+      margin-top: 30px;
+      padding: 15px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    @media print {
+      .print-btn { display: none; }
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div>
+      <h1>Risk Assessment Sheet</h1>
+      <div class="subtitle">Project: Career Intelligence System &nbsp;|&nbsp; Author: Shayaan Chitre</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- RISK ITEM 1 -->
+  <div class="risk-card">
+    <table class="risk-table">
+      <tr>
+        <th>Risk ID</th>
+        <td style="width: 32%;"><strong>RSK-SEC-001</strong></td>
+        <th style="width: 18%;">Type</th>
+        <td style="width: 32%;">Security & Authentication</td>
+      </tr>
+      <tr>
+        <th>Probability</th>
+        <td><span class="badge badge-medium">Medium</span></td>
+        <th>Impact</th>
+        <td><span class="badge badge-critical">Critical</span></td>
+      </tr>
+      <tr>
+        <th>Risk Description</th>
+        <td colspan="3">
+          Client-side token compromise via XSS in <code>localStorage</code> / <code>sessionStorage</code>, or unauthorized access to unauthenticated endpoints exposing student personal identifiable information (PII) and academic records.
+        </td>
+      </tr>
+      <tr>
+        <th>Mitigation plan</th>
+        <td colspan="3">
+          1. Enforce strict Content Security Policy (CSP) and input sanitization.<br>
+          2. Guard all sensitive FastAPI routes with <code>get_current_student</code> dependency.<br>
+          3. Implement short-lived JWT expirations and migrate to HTTP-only cookies in production.
+        </td>
+      </tr>
+      <tr>
+        <th>Monitoring plan</th>
+        <td colspan="3">
+          Audit HTTP 401/403 telemetry spikes, perform automated dependency vulnerability scanning (Bandit), and inspect outgoing request headers via Chrome DevTools during QA runs.
+        </td>
+      </tr>
+      <tr>
+        <th>Management plan</th>
+        <td colspan="3">
+          Immediately revoke compromised tokens using a server-side token blocklist; force student re-authentication and session invalidation; trigger automated password reset protocol.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- RISK ITEM 2 -->
+  <div class="risk-card">
+    <table class="risk-table">
+      <tr>
+        <th>Risk ID</th>
+        <td><strong>RSK-EXT-002</strong></td>
+        <th>Type</th>
+        <td>External API / Dependency</td>
+      </tr>
+      <tr>
+        <th>Probability</th>
+        <td><span class="badge badge-high">High</span></td>
+        <th>Impact</th>
+        <td><span class="badge badge-medium">Medium</span></td>
+      </tr>
+      <tr>
+        <th>Risk Description</th>
+        <td colspan="3">
+          Exhaustion of GitHub REST API rate limits (60 req/hr unauthenticated limit), causing HTTP 403 errors and breaking student GitHub skill verification during onboarding.
+        </td>
+      </tr>
+      <tr>
+        <th>Mitigation plan</th>
+        <td colspan="3">
+          1. Authenticate backend requests using server-side GitHub Personal Access Tokens (PAT), expanding limit to 5,000 req/hr.<br>
+          2. Cache fetched GitHub repositories, commit activity, and language distributions in the local database for 24–48 hours.<br>
+          3. Apply request throttling and client-side debounce on profile refreshes.
+        </td>
+      </tr>
+      <tr>
+        <th>Monitoring plan</th>
+        <td colspan="3">
+          Track <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code> response headers from GitHub; log server-side alerts when quota drops below 100 requests.
+        </td>
+      </tr>
+      <tr>
+        <th>Management plan</th>
+        <td colspan="3">
+          Gracefully fall back to cached GitHub data or display a non-blocking notification ("GitHub sync temporarily queued"), enabling students to continue onboarding via manual skill entry.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- RISK ITEM 3 -->
+  <div class="risk-card">
+    <table class="risk-table">
+      <tr>
+        <th>Risk ID</th>
+        <td><strong>RSK-PRF-003</strong></td>
+        <th>Type</th>
+        <td>Performance & AI Processing</td>
+      </tr>
+      <tr>
+        <th>Probability</th>
+        <td><span class="badge badge-medium">Medium</span></td>
+        <th>Impact</th>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <th>Risk Description</th>
+        <td colspan="3">
+          Unstructured PDF/DOCX resume extraction and heavy LLM skill-gap parsing taking excessive time (>30s HTTP timeouts) or crashing on malformed layouts, resulting in user drop-off.
+        </td>
+      </tr>
+      <tr>
+        <th>Mitigation plan</th>
+        <td colspan="3">
+          1. Enforce strict upload file size caps (5 MB) and MIME-type validation.<br>
+          2. Provide heuristic keyword extraction fallbacks if the LLM inference service times out.<br>
+          3. Execute parsing asynchronously with real-time UI loading animations.
+        </td>
+      </tr>
+      <tr>
+        <th>Monitoring plan</th>
+        <td colspan="3">
+          Measure latency percentiles on <code>POST /api/resume/analyze/{studentId}</code>, track parser error logs, and monitor token consumption and API status.
+        </td>
+      </tr>
+      <tr>
+        <th>Management plan</th>
+        <td colspan="3">
+          Display a pre-populated editable skills verification checklist on the UI so students can manually confirm or augment their skills without having to re-upload.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- RISK ITEM 4 -->
+  <div class="risk-card">
+    <table class="risk-table">
+      <tr>
+        <th>Risk ID</th>
+        <td><strong>RSK-DAT-004</strong></td>
+        <th>Type</th>
+        <td>Data Integrity & Database</td>
+      </tr>
+      <tr>
+        <th>Probability</th>
+        <td><span class="badge badge-medium">Medium</span></td>
+        <th>Impact</th>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <th>Risk Description</th>
+        <td colspan="3">
+          SQLite file locking (<code>OperationalError: database is locked</code>) under concurrent student sessions, alongside risk of data loss due to lack of Alembic migration tooling.
+        </td>
+      </tr>
+      <tr>
+        <th>Mitigation plan</th>
+        <td colspan="3">
+          1. Enable SQLite Write-Ahead Logging (WAL mode) and configure <code>timeout=30.0</code>.<br>
+          2. Migrate to PostgreSQL for multi-user production deployments.<br>
+          3. Implement Alembic migrations for version-controlled schema modifications.
+        </td>
+      </tr>
+      <tr>
+        <th>Monitoring plan</th>
+        <td colspan="3">
+          Monitor backend exception logs for database lock errors; perform automated nightly database file backups before server restarts.
+        </td>
+      </tr>
+      <tr>
+        <th>Management plan</th>
+        <td colspan="3">
+          Wrap SQLAlchemy write sessions in automated retry handlers with exponential backoff; restore from the latest snapshot if file corruption occurs.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- RISK ITEM 5 -->
+  <div class="risk-card">
+    <table class="risk-table">
+      <tr>
+        <th>Risk ID</th>
+        <td><strong>RSK-UI-005</strong></td>
+        <th>Type</th>
+        <td>Frontend & State Management</td>
+      </tr>
+      <tr>
+        <th>Probability</th>
+        <td><span class="badge badge-medium">Medium</span></td>
+        <th>Impact</th>
+        <td><span class="badge badge-medium">Medium</span></td>
+      </tr>
+      <tr>
+        <th>Risk Description</th>
+        <td colspan="3">
+          Desynchronization between <code>localStorage</code> and <code>sessionStorage</code> during Remember Me switching, or missing React hooks causing white-screen crashes on recommendations.
+        </td>
+      </tr>
+      <tr>
+        <th>Mitigation plan</th>
+        <td colspan="3">
+          1. Dual-storage token resolution in <code>api.js</code>.<br>
+          2. Ensure backend database remains the single source of truth for bookmark states.<br>
+          3. Ensure all React hooks and state variables are declared and tested with compiler checks before release.
+        </td>
+      </tr>
+      <tr>
+        <th>Monitoring plan</th>
+        <td colspan="3">
+          Catch runtime exceptions using React Error Boundaries; execute <code>npm run build</code> as a mandatory CI/CD quality gate.
+        </td>
+      </tr>
+      <tr>
+        <th>Management plan</th>
+        <td colspan="3">
+          Auto-redirect unauthenticated or desynced sessions to <code>/sign-in</code>; refetch saved IDs from <code>/api/saved-internships/</code> to rehydrate corrupted local state.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SIGN-OFF -->
+  <div class="footer-signoff">
+    <div>
+      <strong>Total Assessed Risks:</strong> 5 &nbsp;|&nbsp;
+      <strong>Status:</strong> <span class="badge badge-low">VERIFIED & APPROVED</span>
+    </div>
+    <div>
+      <strong>Assessor / Lead Developer:</strong> Shayaan Chitre &nbsp;|&nbsp;
+      <strong>Date:</strong> October 04, 2026
+    </div>
+  </div>
+
+</body>
+</html>

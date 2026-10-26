@@ -11,41 +11,78 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
+  const activeUserIdRef = React.useRef(null);
+  const authRequestIdRef = React.useRef(0);
+
+  const refreshProfile = async () => {
+    try {
+      const { getCurrentStudent } = await import('../services/api');
+      const studentData = await getCurrentStudent();
+      setAppUser({ ...studentData, student_id: studentData.id });
+      return studentData;
+    } catch (err) {
+      console.error("Failed to refresh student profile", err);
+      return null;
+    }
+  };
+
   useEffect(() => {
     let mounted = true;
 
-    async function loadUserSession(currentSession) {
-      if (currentSession?.user) {
-        setSession(currentSession);
-        setUser(currentSession.user);
-        try {
-          const { getCurrentStudent } = await import('../services/api');
-          const studentData = await getCurrentStudent();
-          if (mounted) {
-            setAppUser({ ...studentData, student_id: studentData.id });
-          }
-        } catch (err) {
-          console.error("Failed to load application student profile", err);
-          if (mounted) setAppUser(null);
-        }
-      } else {
+    async function handleAuthChange(event, currentSession) {
+      const requestId = ++authRequestIdRef.current;
+      const currentUser = currentSession?.user || null;
+      const currentUserId = currentUser?.id || null;
+
+      // Update auth token/session synchronously
+      setSession(currentSession);
+      setUser(currentUser);
+
+      if (!currentUser) {
+        activeUserIdRef.current = null;
         if (mounted) {
-          setSession(null);
-          setUser(null);
+          setAppUser(null);
+          setLoading(false);
+        }
+        return;
+      }
+
+      // If user changed or we don't have a profile yet, load profile
+      const isNewUser = activeUserIdRef.current !== currentUserId;
+      if (isNewUser) {
+        activeUserIdRef.current = currentUserId;
+        if (mounted) {
+          setLoading(true);
+        }
+      } else if (event === 'TOKEN_REFRESHED') {
+        // Routine token refresh for already established user:
+        // Token is updated above; skip redundant profile fetch and avoid blocking UI
+        return;
+      }
+
+      try {
+        const { getCurrentStudent } = await import('../services/api');
+        const studentData = await getCurrentStudent();
+        // Ignore stale overlapping request responses
+        if (mounted && requestId === authRequestIdRef.current) {
+          setAppUser({ ...studentData, student_id: studentData.id });
+        }
+      } catch (err) {
+        console.error("Failed to load application student profile", err);
+        if (mounted && requestId === authRequestIdRef.current && isNewUser) {
           setAppUser(null);
         }
+      } finally {
+        if (mounted && requestId === authRequestIdRef.current) {
+          setLoading(false);
+        }
       }
-      if (mounted) setLoading(false);
     }
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      loadUserSession(session);
-    });
-
+    // Subscribe to onAuthStateChange as the single source of truth for auth lifecycle
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setLoading(true); // Re-trigger loading on auth state change to fetch fresh profile
-        loadUserSession(session);
+      (event, session) => {
+        handleAuthChange(event, session);
       }
     );
 
@@ -64,6 +101,14 @@ export const AuthProvider = ({ children }) => {
   };
 
   const signOut = async () => {
+    activeUserIdRef.current = null;
+    setUser(null);
+    setAppUser(null);
+    setSession(null);
+    try {
+      const { clearDashboardCache } = await import('../pages/DashboardPage');
+      if (clearDashboardCache) clearDashboardCache();
+    } catch (e) {}
     await supabase.auth.signOut();
     navigate('/');
   };
@@ -72,6 +117,8 @@ export const AuthProvider = ({ children }) => {
     session,
     user,
     appUser,
+    setAppUser,
+    refreshProfile,
     loading,
     signIn,
     signUp,

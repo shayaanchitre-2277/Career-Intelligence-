@@ -2,17 +2,27 @@ import React from 'react';
 
 const Badge = ({ children, variant = 'neutral', dot = false, className = '' }) => {
   const variants = {
-    teal: "bg-semantic-teal-light border-semantic-teal-dark/20 text-semantic-teal-dark",
-    amber: "bg-semantic-amber-light border-semantic-amber-dark/20 text-semantic-amber-dark",
-    red: "bg-semantic-red-light border-semantic-red-dark/20 text-semantic-red",
-    neutral: "bg-surface-container text-on-surface-variant",
+    red: "bg-red-subtle border-red-muted-border text-signal-red",
+    charcoal: "bg-charcoal text-white border-charcoal-border",
+    silver: "bg-silver-light border-silver-gray text-charcoal",
+    neutral: "bg-silver-light border-silver-gray text-slate-muted",
+    amber: "bg-red-subtle border-red-muted-border text-signal-red",
+    peach: "bg-red-subtle border-red-muted-border text-signal-red",
+    pink: "bg-red-subtle border-red-muted-border text-signal-red",
+    plum: "bg-charcoal text-white border-charcoal-border",
+    teal: "bg-silver-light border-silver-gray text-charcoal",
   };
 
   const dotColors = {
-    teal: "bg-semantic-teal-dark",
-    amber: "bg-semantic-amber-dark",
-    red: "bg-semantic-red",
-    neutral: "bg-on-surface-variant",
+    red: "bg-signal-red",
+    charcoal: "bg-white",
+    silver: "bg-signal-red",
+    neutral: "bg-slate-muted",
+    amber: "bg-signal-red",
+    peach: "bg-signal-red",
+    pink: "bg-signal-red",
+    plum: "bg-white",
+    teal: "bg-signal-red",
   };
 
   return (

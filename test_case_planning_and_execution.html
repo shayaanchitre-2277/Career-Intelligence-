@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Case Planning and Execution Document - Career Intelligence System</title>
+  <style>
+    @page {
+      size: letter landscape;
+      margin: 12mm;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #24292f;
+      background-color: #fff;
+      margin: 0;
+      padding: 24px;
+      font-size: 11px;
+    }
+    .header-title-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1a365d;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a365d;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge {
+      background-color: #2b6cb0;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+    .meta-table th {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      text-align: left;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e0;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      width: 14%;
+    }
+    .meta-table td {
+      border: 1px solid #cbd5e0;
+      padding: 5px 8px;
+      color: #1a202c;
+    }
+    .section-title {
+      font-weight: 700;
+      color: #2c5282;
+      background-color: #edf2f7;
+      padding: 4px 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      border-left: 3px solid #3182ce;
+      margin: 12px 0 6px 0;
+    }
+    .execution-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10.5px;
+    }
+    .execution-table th {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 8px 6px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      border: 1px solid #1e3a8a;
+      letter-spacing: 0.5px;
+    }
+    .execution-table td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 6px;
+      vertical-align: top;
+      line-height: 1.35;
+    }
+    .execution-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .pass-badge {
+      display: inline-block;
+      background-color: #c6f6d5;
+      color: #22543d;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      text-align: center;
+    }
+    .step-id {
+      font-weight: 700;
+      color: #2b6cb0;
+      text-align: center;
+    }
+    .summary-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+    .print-btn {
+      background-color: #3182ce;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    @media print {
+      .print-btn {
+        display: none;
+      }
+      body {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-title-container">
+    <div>
+      <h1>Test Case Planning and Execution Template</h1>
+      <span style="color: #718096; font-size: 11px;">Project: Career Intelligence System (Stitch Design System)</span>
+    </div>
+    <div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      <span class="badge">TEST SUITE EXECUTION</span>
+    </div>
+  </div>
+
+  <!-- Header Metadata -->
+  <table class="meta-table">
+    <tr>
+      <th>Test Title</th>
+      <td colspan="3"><strong>Career Intelligence System – End-to-End Authentication, Session Persistence & Internship Discovery/Bookmarking</strong></td>
+      <th>Priority</th>
+      <td><span style="color: #c53030; font-weight: 700;">High (P1)</span></td>
+    </tr>
+    <tr>
+      <th>Test Case ID</th>
+      <td>TC-CIS-AUTH-INT-001</td>
+      <th>Test Number</th>
+      <td>01</td>
+      <th>Test Date</th>
+      <td>October 03, 2026</td>
+    </tr>
+    <tr>
+      <th>Test Designed By</th>
+      <td>Shayaan Chitre</td>
+      <th>Test Executed By</th>
+      <td>Shayaan Chitre</td>
+      <th>Execution Date</th>
+      <td>October 04, 2026</td>
+    </tr>
+    <tr>
+      <th>Test Description</th>
+      <td colspan="5">Comprehensive functional and regression verification of student authentication, "Remember Me" session persistence (localStorage vs. sessionStorage), public route redirects, internship search/multi-attribute filtering, dynamic bookmarking across Discovery, Details, Recommendations, and dedicated Saved Internships dashboard.</td>
+    </tr>
+    <tr>
+      <th>Test Dependencies</th>
+      <td colspan="5">FastAPI backend server (<code>http://localhost:8000</code>), SQLite database with seeded internships, React + Vite frontend (<code>http://localhost:5173</code>), JWT auth endpoint (<code>/api/auth/login</code>), Saved Internships endpoints (<code>/api/saved-internships/</code>).</td>
+    </tr>
+    <tr>
+      <th>Test Conditions</th>
+      <td colspan="3">Registered student account (<code>shayaan.chitre@gmail.com</code>), clean browser cache/storage, active local server runtime.</td>
+      <th>Test Control</th>
+      <td>Vite Compiler Build (<code>npm run build</code>), Chrome DevTools Network & Storage.</td>
+    </tr>
+  </table>
+
+  <!-- Step Execution Table -->
+  <table class="execution-table">
+    <thead>
+      <tr>
+        <th style="width: 5%;">Step ID</th>
+        <th style="width: 22%;">Step Description</th>
+        <th style="width: 8%;">Test Date</th>
+        <th style="width: 24%;">Expected Results</th>
+        <th style="width: 23%;">Actual Results</th>
+        <th style="width: 6%;">Pass/Fail</th>
+        <th style="width: 12%;">Additional Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="step-id">01</td>
+        <td><strong>Login with "Remember Me" Checked:</strong> Enter credentials on <code>/sign-in</code>, check Remember Me, and click Sign In.</td>
+        <td>04-Oct-2026</td>
+        <td>Token & student_id saved in <code>localStorage</code>; <code>sessionStorage</code> purged; redirect to <code>/dashboard</code>.</td>
+        <td>Token verified in <code>localStorage</code>. Redirected to dashboard successfully.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Eliminates stale session tokens.</td>
+      </tr>
+      <tr>
+        <td class="step-id">02</td>
+        <td><strong>Session Persistence Across Reload & Reopen:</strong> Refresh <code>/dashboard</code>; close browser tab, reopen <code>http://localhost:5173/</code>.</td>
+        <td>04-Oct-2026</td>
+        <td>AuthContext restores session. Visiting root URL <code>/</code> immediately redirects to <code>/dashboard</code>.</td>
+        <td>User remained signed in. Automatic redirect from public root to dashboard occurred.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Handled by <code>PublicLayout</code> & <code>AuthContext</code>.</td>
+      </tr>
+      <tr>
+        <td class="step-id">03</td>
+        <td><strong>Login with "Remember Me" Unchecked:</strong> Log out, return to <code>/sign-in</code>, leave Remember Me unchecked, and log in.</td>
+        <td>04-Oct-2026</td>
+        <td>Token stored strictly in <code>sessionStorage</code>; <code>localStorage</code> is cleared. Tab close will clear session.</td>
+        <td>Verified token in <code>sessionStorage</code>; <code>localStorage</code> was empty.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Correctly scopes session to active browser tab.</td>
+      </tr>
+      <tr>
+        <td class="step-id">04</td>
+        <td><strong>API Authorization Header Verification:</strong> Inspect outgoing API requests to <code>/api/dashboard/</code> with Remember Me OFF.</td>
+        <td>04-Oct-2026</td>
+        <td><code>api.js</code> falls back to <code>sessionStorage</code> and passes <code>Authorization: Bearer &lt;token&gt;</code>. HTTP 200 returned.</td>
+        <td>Authorization header present; HTTP 200 returned with valid dashboard JSON payload.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Resolves previous 401 bug cleanly.</td>
+      </tr>
+      <tr>
+        <td class="step-id">05</td>
+        <td><strong>Public Route Protection & Redirect:</strong> While logged in, manually enter <code>/sign-in</code> or <code>/register</code> in address bar.</td>
+        <td>04-Oct-2026</td>
+        <td><code>PublicLayout</code> intercepts route and redirects automatically to <code>/dashboard</code>.</td>
+        <td>Instant redirect to dashboard. Public sign-in screen unreachable while authenticated.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Clean UX navigation.</td>
+      </tr>
+      <tr>
+        <td class="step-id">06</td>
+        <td><strong>Internship Discovery Rendering:</strong> Open <code>/internships</code>. Verify role cards, stipends, and work modes.</td>
+        <td>04-Oct-2026</td>
+        <td>All internships render with formatted Indian Rupee stipends (e.g. ₹50,000/mo) without <code>useMemo</code> errors.</td>
+        <td>Rendered cleanly without runtime exceptions. Correct currency and tag normalization.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Data normalization confirmed working.</td>
+      </tr>
+      <tr>
+        <td class="step-id">07</td>
+        <td><strong>Discovery Keyword Search & Multi-Filters:</strong> Search for "Python", select "Remote" filter, and set minimum stipend slider.</td>
+        <td>04-Oct-2026</td>
+        <td>List filters dynamically to match keywords, work mode, and stipend threshold.</td>
+        <td>Instant client-side filter update; only matching roles shown.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Relies on <code>rawLocation</code>, <code>rawWorkMode</code>, <code>rawStipend</code>.</td>
+      </tr>
+      <tr>
+        <td class="step-id">08</td>
+        <td><strong>Save Internship from Discovery Card:</strong> Click bookmark icon on an unsaved card.</td>
+        <td>04-Oct-2026</td>
+        <td>Icon toggles to filled bookmark; success toast displayed; card navigation is NOT triggered.</td>
+        <td><code>POST /api/saved-internships/{id}</code> returned 200. Toast appeared. Page did not navigate.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td><code>e.stopPropagation()</code> verified.</td>
+      </tr>
+      <tr>
+        <td class="step-id">09</td>
+        <td><strong>Bookmark Persistence on Reload:</strong> Reload the <code>/internships</code> page in the browser.</td>
+        <td>04-Oct-2026</td>
+        <td>Saved internship retains its filled bookmark state via initial backend fetch.</td>
+        <td>Bookmark state persists accurately after refresh. Backend is source of truth.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Initialized via <code>Promise.all</code> in <code>loadData</code>.</td>
+      </tr>
+      <tr>
+        <td class="step-id">10</td>
+        <td><strong>Synchronized State on Details Page:</strong> Open <code>/internships/:id</code> for a saved role.</td>
+        <td>04-Oct-2026</td>
+        <td>Details page reflects saved state; clicking bookmark calls <code>DELETE /api/saved-internships/{id}</code>.</td>
+        <td>Synchronized saved state observed. Unsave action immediately updated backend.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Cross-page synchronization verified.</td>
+      </tr>
+      <tr>
+        <td class="step-id">11</td>
+        <td><strong>Save from Recommendations Page:</strong> Navigate to <code>/recommendations</code> and save a matched role.</td>
+        <td>04-Oct-2026</td>
+        <td>Role saved without crashing. No <code>ReferenceError</code> for state hooks. Success toast shown.</td>
+        <td>Bookmark updated; toast confirmed save; recommendation data rendered accurately.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Fixed missing <code>useState</code> hooks.</td>
+      </tr>
+      <tr>
+        <td class="step-id">12</td>
+        <td><strong>Saved Internships Dashboard Inspection:</strong> Navigate to <code>/saved-internships</code> via sidebar or discovery link.</td>
+        <td>04-Oct-2026</td>
+        <td>All bookmarked internships displayed in card grid. Clicking card navigates to details.</td>
+        <td>Grid loaded with all saved opportunities. Card click routes to <code>/internships/:id</code>.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Empty state works when 0 saved.</td>
+      </tr>
+      <tr>
+        <td class="step-id">13</td>
+        <td><strong>Unsave from Saved Internships Page:</strong> Click the bookmark icon on an opportunity in <code>/saved-internships</code>.</td>
+        <td>04-Oct-2026</td>
+        <td>Role removed from view with toast alert. If last item removed, empty state graphic appears.</td>
+        <td>Item removed dynamically; empty state displayed with "Browse Internships" action.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Real-time list update confirmed.</td>
+      </tr>
+      <tr>
+        <td class="step-id">14</td>
+        <td><strong>Logout & Session Teardown:</strong> Click Logout in the user dropdown menu in the Header.</td>
+        <td>04-Oct-2026</td>
+        <td>Both <code>localStorage</code> and <code>sessionStorage</code> tokens removed. User redirected to <code>/sign-in</code>.</td>
+        <td>Tokens deleted; user redirected to sign-in. Accessing <code>/dashboard</code> blocked.</td>
+        <td><span class="pass-badge">PASS</span></td>
+        <td>Complete security teardown verified.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Summary Box -->
+  <div class="summary-box">
+    <div>
+      <strong>Total Steps Executed:</strong> 14 &nbsp;|&nbsp;
+      <strong>Passed:</strong> <span style="color: #276749; font-weight: 700;">14</span> &nbsp;|&nbsp;
+      <strong>Failed:</strong> 0 &nbsp;|&nbsp;
+      <strong>Pass Rate:</strong> <span style="color: #276749; font-weight: 700;">100%</span> &nbsp;|&nbsp;
+      <strong>Vite Build:</strong> 66 modules transformed, 0 errors
+    </div>
+    <div>
+      <strong>Sign-off:</strong> Shayaan Chitre (Lead Developer / Tester) &nbsp;|&nbsp;
+      <strong>Status:</strong> <span class="pass-badge">VERIFIED & APPROVED</span>
+    </div>
+  </div>
+
+</body>
+</html>

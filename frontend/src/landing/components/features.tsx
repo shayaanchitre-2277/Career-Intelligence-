@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/reveal'
 
 type Tone = 'ink' | 'accent' | 'card' | 'secondary' | 'primary'
 
@@ -150,7 +151,7 @@ export function Features() {
   return (
     <section id="features" className="scroll-mt-16 border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-        <div className="grid gap-6 md:grid-cols-2 md:items-end">
+        <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
           <div>
             <p className="font-mono text-xs tracking-wide text-accent uppercase">
               Core features
@@ -164,48 +165,51 @@ export function Features() {
             Nine connected modules, each answering one of three questions:
             where you are, what fits you, and what to do next.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 grid gap-4 md:grid-cols-6">
+        <StaggerGroup staggerDelay={0.06} className="mt-16 grid gap-4 md:grid-cols-6">
           {features.map((f) => {
             const tone = toneStyles[f.tone]
             return (
-              <article
+              <StaggerItem
                 key={f.title}
-                className={cn(
-                  'flex flex-col justify-between rounded-3xl p-8 md:p-9',
-                  tone.card,
-                  f.span,
-                )}
+                className={cn('flex flex-col', f.span)}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <f.icon className={cn('size-8', tone.icon)} aria-hidden="true" />
-                  <span className={cn('font-mono text-[10px] tracking-wide uppercase', tone.tag)}>
-                    {f.question}
-                  </span>
-                </div>
-                <div className="mt-12">
-                  <h3 className="font-serif text-3xl leading-tight text-balance md:text-4xl">
-                    {f.title}
-                  </h3>
-                  <p className={cn('mt-3 max-w-lg leading-relaxed', tone.body)}>
-                    {f.body}
-                  </p>
-                  <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={`${f.title} highlights`}>
-                    {f.points.map((p) => (
-                      <li
-                        key={p}
-                        className={cn('rounded-full px-3 py-1 text-xs', tone.chip)}
-                      >
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+                <article
+                  className={cn(
+                    'flex flex-col justify-between rounded-3xl p-8 md:p-9 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-default',
+                    tone.card,
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <f.icon className={cn('size-8', tone.icon)} aria-hidden="true" />
+                    <span className={cn('font-mono text-[10px] tracking-wide uppercase', tone.tag)}>
+                      {f.question}
+                    </span>
+                  </div>
+                  <div className="mt-12">
+                    <h3 className="font-serif text-3xl leading-tight text-balance md:text-4xl">
+                      {f.title}
+                    </h3>
+                    <p className={cn('mt-3 max-w-lg leading-relaxed', tone.body)}>
+                      {f.body}
+                    </p>
+                    <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={`${f.title} highlights`}>
+                      {f.points.map((p) => (
+                        <li
+                          key={p}
+                          className={cn('rounded-full px-3 py-1 text-xs', tone.chip)}
+                        >
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </StaggerItem>
             )
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   )

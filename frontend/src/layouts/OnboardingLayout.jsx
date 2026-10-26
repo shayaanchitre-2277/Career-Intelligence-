@@ -11,7 +11,7 @@ const OnboardingLayout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-canvas-bg">
+    <div className="theme-charcoal-silver min-h-screen bg-silver font-sans text-charcoal antialiased">
       <Outlet />
     </div>
   );

@@ -1,4 +1,5 @@
 import { ClipboardCheck, Link2, Puzzle, Route, Search, UserRound } from 'lucide-react'
+import { Reveal, StaggerGroup, StaggerItem } from './ui/reveal'
 
 const steps = [
   {
@@ -37,27 +38,34 @@ export function HowItWorks() {
   return (
     <section id="how" className="scroll-mt-16 border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-        <div className="grid gap-6 md:grid-cols-2 md:items-end">
-          <div>
-            <p className="font-mono text-xs tracking-wide text-accent uppercase">
-              How it works
+        <Reveal>
+          <div className="grid gap-6 md:grid-cols-2 md:items-end">
+            <div>
+              <p className="font-mono text-xs tracking-wide text-accent uppercase">
+                How it works
+              </p>
+              <h2 className="mt-4 font-serif text-5xl leading-none tracking-tight text-balance md:text-6xl">
+                From profile to <em className="italic text-primary">progress</em>{' '}
+                in six steps.
+              </h2>
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-muted-foreground md:justify-self-end">
+              Set up your profile once. The platform turns your data into
+              matches, gaps and a plan you can act on.
             </p>
-            <h2 className="mt-4 font-serif text-5xl leading-none tracking-tight text-balance md:text-6xl">
-              From profile to <em className="italic text-primary">progress</em>{' '}
-              in six steps.
-            </h2>
           </div>
-          <p className="max-w-md text-lg leading-relaxed text-muted-foreground md:justify-self-end">
-            Set up your profile once. The platform turns your data into
-            matches, gaps and a plan you can act on.
-          </p>
-        </div>
+        </Reveal>
 
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup
+          as="ol"
+          staggerDelay={0.08}
+          className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3"
+        >
           {steps.map((step, i) => (
-            <li
+            <StaggerItem
               key={step.title}
-              className="group relative flex flex-col bg-card p-8 transition-colors hover:bg-ink hover:text-ink-foreground md:p-10"
+              as="li"
+              className="group relative flex flex-col bg-card p-8 transition-all duration-300 hover:bg-ink hover:text-ink-foreground hover:-translate-y-1 hover:shadow-lg hover:z-10 cursor-default md:p-10"
             >
               <div className="flex items-center justify-between">
                 <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
@@ -71,9 +79,9 @@ export function HowItWorks() {
               <p className="mt-3 leading-relaxed text-muted-foreground transition-colors group-hover:text-ink-foreground/75">
                 {step.body}
               </p>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </StaggerGroup>
       </div>
     </section>
   )

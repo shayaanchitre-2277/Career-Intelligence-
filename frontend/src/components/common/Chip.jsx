@@ -2,11 +2,14 @@ import React from 'react';
 
 const Chip = ({ children, variant = 'neutral', onClose, className = '' }) => {
   const variants = {
-    teal: "bg-semantic-teal-light text-semantic-teal-dark border-semantic-teal-dark/20",
-    amber: "bg-semantic-amber-light text-semantic-amber-dark border-semantic-amber-dark/20",
-    red: "bg-semantic-red-light text-semantic-red border-semantic-red-dark/20",
-    neutral: "bg-surface-card text-text-secondary border-border-subtle",
-    active: "bg-primary-container text-on-primary border-primary",
+    red: "bg-red-subtle text-signal-red border-red-muted-border",
+    neutral: "bg-white text-slate-muted border-silver-gray",
+    active: "bg-charcoal text-white border-charcoal-border",
+    silver: "bg-silver-light text-charcoal border-silver-gray",
+    teal: "bg-silver-light text-charcoal border-silver-gray",
+    amber: "bg-red-subtle text-signal-red border-red-muted-border",
+    peach: "bg-red-subtle text-signal-red border-red-muted-border",
+    pink: "bg-red-subtle text-signal-red border-red-muted-border",
   };
 
   return (

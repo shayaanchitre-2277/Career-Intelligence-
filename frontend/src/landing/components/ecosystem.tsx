@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/reveal'
 
 type Node = { stage: string; items: string[]; highlight?: boolean }
 
@@ -23,7 +24,7 @@ export function Ecosystem() {
         className="pointer-events-none absolute -right-56 -bottom-56 size-[34rem] rounded-full border-[56px] border-accent/70"
       />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <div>
+        <Reveal>
           <p className="font-mono text-xs tracking-wide text-accent uppercase">
             What is Career Intelligence System?
           </p>
@@ -42,15 +43,15 @@ export function Ecosystem() {
             your skill gaps, shapes your roadmap and flows into the
             opportunities you save and apply to.
           </p>
-        </div>
+        </Reveal>
 
-        <ol className="relative flex flex-col gap-3" aria-label="How modules connect">
+        <StaggerGroup staggerDelay={0.07} className="relative flex flex-col gap-3" aria-label="How modules connect">
           <span
             aria-hidden="true"
             className="absolute top-5 bottom-5 left-[4.75rem] w-px bg-ink-foreground/15 sm:left-[5.75rem]"
           />
           {flow.map((node) => (
-            <li key={node.stage} className="relative flex items-center gap-4">
+            <StaggerItem key={node.stage} className="relative flex items-center gap-4">
               <span className="w-14 shrink-0 text-right font-mono text-[10px] tracking-wide text-ink-foreground/50 uppercase sm:w-18">
                 {node.stage}
               </span>
@@ -66,19 +67,19 @@ export function Ecosystem() {
                   <span
                     key={item}
                     className={cn(
-                      'rounded-full px-4 py-2 text-sm',
+                      'rounded-full px-4 py-2 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm cursor-default',
                       node.highlight
-                        ? 'bg-accent font-medium text-accent-foreground'
-                        : 'border border-ink-foreground/20 bg-ink-foreground/5',
+                        ? 'bg-accent font-medium text-accent-foreground hover:bg-accent/90'
+                        : 'border border-ink-foreground/20 bg-ink-foreground/5 hover:border-ink-foreground/40 hover:bg-ink-foreground/10',
                     )}
                   >
                     {item}
                   </span>
                 ))}
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </StaggerGroup>
       </div>
     </section>
   )

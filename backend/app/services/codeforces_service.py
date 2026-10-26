@@ -1,8 +1,5 @@
 import requests
-import urllib3
 from typing import Dict, Any
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 CODEFORCES_API_BASE = "https://codeforces.com/api"
 
@@ -16,8 +13,7 @@ def fetch_codeforces_intelligence(handle: str) -> Dict[str, Any]:
     try:
         user_resp = requests.get(
             f"{CODEFORCES_API_BASE}/user.info?handles={handle}",
-            timeout=5,
-            verify=False
+            timeout=5
         )
         user_resp.raise_for_status()
         user_data = user_resp.json()
@@ -28,7 +24,16 @@ def fetch_codeforces_intelligence(handle: str) -> Dict[str, Any]:
             
         profile_data = user_data["result"][0]
     except Exception as e:
-        return {"error": f"Failed to fetch Codeforces profile: {str(e)}"}
+        return {
+            "error": f"Codeforces API temporarily unavailable ({str(e)}). Handle is linked.",
+            "handle": handle,
+            "rating": None,
+            "rank": "Competitor",
+            "avatar": "",
+            "contests_count": 0,
+            "recent_submissions_count": 0,
+            "problem_tags": []
+        }
         
     profile = {
         "handle": profile_data.get("handle"),
@@ -45,8 +50,7 @@ def fetch_codeforces_intelligence(handle: str) -> Dict[str, Any]:
     try:
         rating_resp = requests.get(
             f"{CODEFORCES_API_BASE}/user.rating?handle={handle}",
-            timeout=5,
-            verify=False
+            timeout=5
         )
         if rating_resp.status_code == 200:
             rating_data = rating_resp.json()
@@ -62,8 +66,7 @@ def fetch_codeforces_intelligence(handle: str) -> Dict[str, Any]:
     try:
         status_resp = requests.get(
             f"{CODEFORCES_API_BASE}/user.status?handle={handle}&from=1&count=100",
-            timeout=5,
-            verify=False
+            timeout=5
         )
         if status_resp.status_code == 200:
             status_data = status_resp.json()

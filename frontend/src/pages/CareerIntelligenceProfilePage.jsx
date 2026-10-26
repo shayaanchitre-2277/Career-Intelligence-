@@ -4,14 +4,14 @@ import { useAuth } from '../context/AuthContext';
 import { getDashboard } from '../services/api';
 
 const Badge = ({ children, variant = 'neutral' }) => {
-  const base = "inline-flex items-center gap-1.5 px-3 py-1 rounded-sm font-label-sm uppercase tracking-widest text-[10px]";
+  const base = "inline-flex items-center gap-1.5 px-3 py-1 rounded-sm font-label-sm uppercase tracking-widest text-[10px] font-medium";
   const variants = {
-    teal: "bg-surface-container-low text-primary border border-primary/30",
-    neutral: "bg-surface-container-low text-text-primary border border-border-strong"
+    teal: "bg-charcoal text-white border border-charcoal",
+    neutral: "bg-silver-light text-charcoal border border-silver-gray"
   };
   return (
     <span className={`${base} ${variants[variant] || variants.neutral}`}>
-       {variant === 'teal' && <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block mr-1"></span>}
+       {variant === 'teal' && <span className="w-1.5 h-1.5 rounded-full bg-signal-red inline-block mr-1"></span>}
        {children}
     </span>
   );
@@ -23,31 +23,36 @@ const CareerIntelligenceProfilePage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Use appUser?.student_id instead of student_id
-  const student_id = user?.student_id;
+  const studentId = appUser?.student_id || appUser?.id;
+
+  const fetchDashboard = async () => {
+    if (!studentId) return;
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await getDashboard(studentId);
+      setDashboard(data);
+    } catch (err) {
+      setError(err.message || 'Failed to load career intelligence profile.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchDashboard = async () => {
-      if (!student_id) return;
-      try {
-        setLoading(true);
-        const data = await getDashboard(student_id);
-        setDashboard(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchDashboard();
-  }, [student_id]);
+    if (studentId) {
+      fetchDashboard();
+    } else {
+      setLoading(true);
+    }
+  }, [studentId]);
 
   if (loading) {
     return (
       <div className="flex flex-col gap-10 font-sans pb-12">
-        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Intelligence Profile</h1>
+        <h1 className="font-display-lg text-[40px] text-charcoal leading-tight m-0 font-semibold">Career Intelligence Profile</h1>
         <div className="flex items-center justify-center p-12">
-           <span className="material-symbols-outlined text-[32px] text-text-secondary animate-spin">progress_activity</span>
+           <span className="material-symbols-outlined text-[32px] text-slate-muted animate-spin">progress_activity</span>
         </div>
       </div>
     );
@@ -56,8 +61,16 @@ const CareerIntelligenceProfilePage = () => {
   if (error) {
     return (
       <div className="flex flex-col gap-10 font-sans pb-12">
-        <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Intelligence Profile</h1>
-        <div className="p-4 border border-error/30 bg-error/5 text-error font-body-md tracking-wide rounded-sm">Error: {error}</div>
+        <h1 className="font-display-lg text-[40px] text-charcoal leading-tight m-0 font-semibold">Career Intelligence Profile</h1>
+        <div className="p-6 border border-red-muted-border bg-red-subtle text-signal-red font-body-md tracking-wide rounded-sm flex flex-col items-start gap-4">
+          <span>Error: {error}</span>
+          <button
+            onClick={fetchDashboard}
+            className="px-6 py-2 border border-silver-gray bg-white text-charcoal rounded-sm text-xs font-label-sm uppercase tracking-widest hover:border-slate-muted transition-colors font-medium"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     );
   }
@@ -90,62 +103,64 @@ const CareerIntelligenceProfilePage = () => {
           <h1 className="font-display-lg text-[40px] text-text-primary leading-tight m-0">Career Intelligence Profile</h1>
           <p className="font-body-lg text-text-secondary tracking-wide">Your AI-analyzed career readiness profile.</p>
         </div>
-        <Badge variant="teal">AI Analyzed</Badge>
+        <div>
+          <Badge variant="teal">AI Analyzed</Badge>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="border-border-strong rounded-sm bg-surface p-6 flex flex-col justify-between">
+        <Card className="border-border-strong rounded-sm bg-surface-card shadow-xs p-6 flex flex-col justify-between">
           <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Alignment Score</span>
-          <span className="font-display-md text-[32px] text-text-primary mt-4 block">{alignmentScore}</span>
+          <span className="font-display-md text-[32px] text-plum-deep mt-4 block">{alignmentScore}</span>
         </Card>
-        <Card className="border-border-strong rounded-sm bg-surface p-6 flex flex-col justify-between">
+        <Card className="border-border-strong rounded-sm bg-surface-card shadow-xs p-6 flex flex-col justify-between">
           <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Skill Coverage</span>
-          <span className="font-display-md text-[32px] text-text-primary mt-4 block">{skillCoverage}</span>
+          <span className="font-display-md text-[32px] text-plum-deep mt-4 block">{skillCoverage}</span>
         </Card>
-        <Card className="border-border-strong rounded-sm bg-surface p-6 flex flex-col justify-between">
+        <Card className="border-border-strong rounded-sm bg-surface-card shadow-xs p-6 flex flex-col justify-between">
           <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Project Evidence</span>
-          <span className="font-display-md text-[32px] text-text-primary mt-4 block">{projectEvidence}</span>
+          <span className="font-display-md text-[32px] text-plum-deep mt-4 block">{projectEvidence}</span>
         </Card>
-        <Card className="border-border-strong rounded-sm bg-surface p-6 flex flex-col justify-between">
+        <Card className="border-border-strong rounded-sm bg-surface-card shadow-xs p-6 flex flex-col justify-between">
           <span className="font-label-sm text-text-tertiary uppercase tracking-widest text-[10px]">Github Activity</span>
-          <span className="font-display-md text-[32px] text-text-primary mt-4 block truncate" title={githubActivity}>{githubActivity}</span>
+          <span className="font-display-md text-[32px] text-plum-deep mt-4 block truncate" title={githubActivity}>{githubActivity}</span>
         </Card>
       </div>
 
-      <Card className="border-border-strong rounded-sm bg-surface p-8 md:p-10">
+      <Card className="border-border-strong rounded-sm bg-surface-card shadow-xs p-8 md:p-10">
         <div className="flex flex-col gap-2 mb-8 pb-4 border-b border-border-strong">
            <h2 className="font-display-sm text-[24px] text-text-primary m-0">Diagnostic Synthesis</h2>
            <p className="font-label-sm uppercase tracking-widest text-[10px] text-text-tertiary">AI Insights</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
-          <div className="border border-border-strong p-6 rounded-sm bg-surface-container-low">
-            <h3 className="font-label-md uppercase tracking-widest text-text-primary mb-4 text-xs">Key Strengths</h3>
-            <ul className="flex flex-col gap-3 font-body-md text-text-secondary tracking-wide">
+          <div className="border border-silver-gray p-6 rounded-sm bg-silver-light">
+            <h3 className="font-label-md uppercase tracking-widest text-charcoal mb-4 text-xs font-semibold">Key Strengths</h3>
+            <ul className="flex flex-col gap-3 font-body-md text-slate-muted tracking-wide">
               {keyStrengths.length > 0 ? (
                 keyStrengths.map((skill, i) => (
                   <li key={i} className="flex items-start gap-3">
-                     <span className="material-symbols-outlined text-[18px] text-text-tertiary mt-0.5">check</span>
+                     <span className="material-symbols-outlined text-[18px] text-charcoal mt-0.5">check</span>
                      Proficient in {skill}
                   </li>
                 ))
               ) : (
-                <li className="italic text-text-tertiary">No key strengths identified yet.</li>
+                <li className="italic text-slate-muted">No key strengths identified yet.</li>
               )}
             </ul>
           </div>
-          <div className="border border-border-strong p-6 rounded-sm bg-surface-container-low">
-            <h3 className="font-label-md uppercase tracking-widest text-text-primary mb-4 text-xs">Identified Gaps</h3>
-            <ul className="flex flex-col gap-3 font-body-md text-text-secondary tracking-wide">
+          <div className="border border-silver-gray p-6 rounded-sm bg-silver-light">
+            <h3 className="font-label-md uppercase tracking-widest text-charcoal mb-4 text-xs font-semibold">Identified Gaps</h3>
+            <ul className="flex flex-col gap-3 font-body-md text-slate-muted tracking-wide">
               {identifiedGaps.length > 0 ? (
                 identifiedGaps.map((gap, i) => (
                   <li key={i} className="flex items-start gap-3">
-                     <span className="material-symbols-outlined text-[18px] text-text-tertiary mt-0.5">close</span>
+                     <span className="material-symbols-outlined text-[18px] text-signal-red mt-0.5">close</span>
                      Missing experience in {gap}
                   </li>
                 ))
               ) : (
-                <li className="italic text-text-tertiary">No significant skill gaps identified.</li>
+                <li className="italic text-slate-muted">No significant skill gaps identified.</li>
               )}
             </ul>
           </div>

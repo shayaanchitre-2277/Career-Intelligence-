@@ -160,7 +160,7 @@ const SavedInternshipsPage = () => {
       </div>
 
       {savedItems.length === 0 ? (
-        <Card className="flex flex-col items-center justify-center py-20 gap-6 text-center border-border-strong rounded-sm bg-surface">
+        <Card className="flex flex-col items-center justify-center py-20 gap-6 text-center border-border-strong rounded-sm bg-surface-card shadow-xs">
           <span className="material-symbols-outlined text-[48px] text-text-tertiary">bookmark_border</span>
           <div className="flex flex-col gap-2 mb-4">
             <h3 className="font-display-sm text-[24px] text-text-primary m-0">No saved internships yet</h3>
@@ -183,22 +183,22 @@ const SavedInternshipsPage = () => {
             }
 
             return (
-              <Card key={item.id} className="hover:border-text-tertiary cursor-pointer transition-colors p-8 rounded-sm border-border-strong bg-surface" onClick={() => navigate(`/internships/${internship.id}`)}>
+              <Card key={item.id} className="hover:border-slate-muted cursor-pointer transition-colors p-8 rounded-sm border-silver-gray bg-white shadow-xs" onClick={() => navigate(`/internships/${internship.id}`)}>
                 <div className="flex justify-between items-start">
                   <div className="flex items-start gap-6 mb-6">
-                    <div className="w-14 h-14 rounded-sm bg-surface-container-low border border-border-strong flex items-center justify-center font-display-sm text-[24px] text-primary flex-shrink-0">
+                    <div className="w-14 h-14 rounded-sm bg-silver-light border border-silver-gray flex items-center justify-center font-display-sm text-[24px] text-charcoal font-bold flex-shrink-0">
                       {internship.company ? internship.company.charAt(0).toUpperCase() : ''}
                     </div>
                     <div className="flex flex-col gap-1">
                       <div className="flex items-baseline gap-3 flex-wrap">
-                        <h3 className="font-display-sm text-[24px] text-text-primary leading-tight m-0">{internship.title}</h3>
-                        <span className="text-border-strong font-label-lg">/</span>
-                        <p className="font-label-lg text-text-secondary tracking-wide m-0">{internship.company}</p>
+                        <h3 className="font-display-sm text-[24px] text-charcoal leading-tight m-0 font-semibold">{internship.title}</h3>
+                        <span className="text-silver-gray font-label-lg">/</span>
+                        <p className="font-label-lg text-slate-muted tracking-wide m-0">{internship.company}</p>
                       </div>
                     </div>
                   </div>
                   <button 
-                    className="p-2 border border-transparent rounded-sm transition-colors text-primary hover:border-border-strong"
+                    className="p-2 border border-transparent rounded-sm transition-colors text-signal-red hover:border-silver-gray"
                     onClick={(e) => handleUnsave(e, internship.id)}
                     disabled={isProcessingSave.has(internship.id)}
                     title="Unsave Internship"
@@ -207,25 +207,25 @@ const SavedInternshipsPage = () => {
                   </button>
                 </div>
                 
-                <div className="flex flex-wrap gap-x-8 gap-y-3 mb-8 font-body-sm text-text-secondary tracking-wide">
-                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">location_on</span> {internship.location || 'Remote'}</span>
-                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">payments</span> {formattedStipend}</span>
-                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">schedule</span> {internship.duration || 'Duration not specified'}</span>
+                <div className="flex flex-wrap gap-x-8 gap-y-3 mb-8 font-body-sm text-slate-muted tracking-wide">
+                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-charcoal">location_on</span> {internship.location || 'Remote'}</span>
+                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-charcoal">payments</span> {formattedStipend}</span>
+                  <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-charcoal">schedule</span> {internship.duration || 'Duration not specified'}</span>
                   {internship.deadline && (
-                    <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">timer</span> {internship.deadline}</span>
+                    <span className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px] text-charcoal">timer</span> {internship.deadline}</span>
                   )}
                 </div>
 
                 {internship.required_skills && internship.required_skills.length > 0 && (
-                  <div className="flex flex-col gap-3 pt-6 pb-6 border-t border-border-subtle">
-                    <span className="font-label-sm uppercase tracking-widest text-text-tertiary text-[10px]">Required Skills</span>
+                  <div className="flex flex-col gap-3 pt-6 pb-6 border-t border-silver-gray">
+                    <span className="font-label-sm uppercase tracking-widest text-slate-muted text-[10px] font-semibold">Required Skills</span>
                     <div className="flex flex-wrap gap-2">
                       {internship.required_skills.map(s => <Chip key={s}>{s}</Chip>)}
                     </div>
                   </div>
                 )}
                 
-                <div className="pt-6 border-t border-border-subtle flex justify-end">
+                <div className="pt-6 border-t border-silver-gray flex justify-end">
                   <Button 
                     variant={trackedItems.has(internship.id) ? "ghost" : "secondary"} 
                     onClick={(e) => handleTrack(e, internship.id)} 
@@ -243,11 +243,11 @@ const SavedInternshipsPage = () => {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-8 right-8 flex items-center gap-3 bg-text-primary text-surface shadow-md px-6 py-4 rounded-sm z-50 transition-opacity">
-          {toastType === 'success' && <span className="material-symbols-outlined text-secondary">check_circle</span>}
-          {toastType === 'info' && <span className="material-symbols-outlined text-primary-container">info</span>}
-          {toastType === 'error' && <span className="material-symbols-outlined text-error">error</span>}
-          <span className="font-label-md uppercase tracking-widest text-xs">{toastMsg}</span>
+        <div className="fixed bottom-8 right-8 flex items-center gap-3 bg-charcoal text-white shadow-md px-6 py-4 rounded-sm z-50 transition-opacity border border-charcoal-border">
+          {toastType === 'success' && <span className="material-symbols-outlined text-white">check_circle</span>}
+          {toastType === 'info' && <span className="material-symbols-outlined text-silver-text-dark">info</span>}
+          {toastType === 'error' && <span className="material-symbols-outlined text-signal-red">error</span>}
+          <span className="font-label-md uppercase tracking-widest text-xs font-medium">{toastMsg}</span>
         </div>
       )}
     </div>

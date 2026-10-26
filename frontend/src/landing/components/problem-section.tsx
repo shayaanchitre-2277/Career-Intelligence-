@@ -1,3 +1,5 @@
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/reveal'
+
 const problems = [
   { problem: 'Not knowing which internships are actually relevant to you', answer: 'Recommendations' },
   { problem: 'Not knowing which skills you are missing', answer: 'Skill Gap Analysis' },
@@ -12,7 +14,7 @@ export function ProblemSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-mono text-xs tracking-wide text-accent uppercase">
             The problem
           </p>
@@ -25,13 +27,13 @@ export function ProblemSection() {
             and no clear direction. Career Intelligence System brings every
             piece together so you always know where you stand.
           </p>
-        </div>
+        </Reveal>
 
-        <ol className="flex flex-col border-t border-border">
+        <StaggerGroup staggerDelay={0.06} className="flex flex-col border-t border-border">
           {problems.map((item, i) => (
-            <li
+            <StaggerItem
               key={item.problem}
-              className="group grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2 border-b border-border py-6 sm:grid-cols-[auto_1fr_auto]"
+              className="group grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2 border-b border-border py-6 sm:grid-cols-[auto_1fr_auto] transition-all duration-200 hover:-translate-y-0.5 hover:px-3 hover:bg-card/50 rounded-lg cursor-default"
             >
               <span className="font-mono text-xs text-muted-foreground">
                 {String(i + 1).padStart(2, '0')}
@@ -45,9 +47,9 @@ export function ProblemSection() {
                 </span>
                 {item.answer}
               </span>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </StaggerGroup>
       </div>
     </section>
   )

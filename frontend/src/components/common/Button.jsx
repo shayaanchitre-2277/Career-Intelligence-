@@ -9,13 +9,15 @@ const Button = ({
   disabled = false,
   type = 'button'
 }) => {
-  const baseClasses = "inline-flex items-center justify-center gap-1.5 transition-colors font-title-sm text-title-sm px-space-sm py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-primary-container";
+  const baseClasses = "inline-flex items-center justify-center gap-1.5 transition-all font-title-sm text-title-sm px-space-sm py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-charcoal";
   
   const variants = {
-    primary: "bg-primary-container text-on-primary hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed",
-    secondary: "bg-surface-card text-text-primary border border-border-strong hover:bg-canvas-bg disabled:opacity-50 disabled:cursor-not-allowed",
-    ghost: "bg-transparent text-text-secondary hover:bg-surface-container hover:text-text-primary disabled:opacity-50",
-    destructive: "bg-surface-card text-semantic-red border border-semantic-red-light hover:bg-semantic-red-light hover:border-semantic-red disabled:opacity-50",
+    primary: "bg-charcoal text-white hover:bg-charcoal-dark disabled:opacity-50 disabled:cursor-not-allowed shadow-xs",
+    accent: "bg-signal-red text-white hover:bg-signal-red-hover disabled:opacity-50 disabled:cursor-not-allowed shadow-xs",
+    secondary: "bg-white text-charcoal border border-silver-gray hover:bg-silver-light disabled:opacity-50 disabled:cursor-not-allowed shadow-xs",
+    ghost: "bg-transparent text-slate-muted hover:bg-silver-light hover:text-charcoal disabled:opacity-50",
+    destructive: "bg-white text-signal-red border border-red-muted-border hover:bg-red-subtle disabled:opacity-50",
+    danger: "bg-signal-red text-white hover:bg-signal-red-hover disabled:opacity-50 disabled:cursor-not-allowed shadow-xs",
   };
 
   return (

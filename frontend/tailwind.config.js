@@ -8,7 +8,33 @@ export default {
   theme: {
     extend: {
       "colors": {
-        "background": "#fcfbf8",
+        // Theme Palette Tokens: Charcoal Gray, Moonlit Silver, Signal Red
+        "charcoal": "#25282D",
+        "charcoal-dark": "#1D2024",
+        "charcoal-surface": "#2F3339",
+        "charcoal-border": "#3B4048",
+        "silver": "#E8EDF3",
+        "silver-light": "#F4F6F9",
+        "silver-gray": "#D5DCE5",
+        "silver-text-dark": "#DCE2EA",
+        "slate-muted": "#606A78",
+        "signal-red": "#F21D2F",
+        "signal-red-hover": "#D91425",
+        "red-subtle": "#FCE7E9",
+        "red-muted-border": "#F3B8BE",
+
+        // Core Palette Direct Tokens
+        "amber": "#FFD28A",
+        "peach": "#FF9B86",
+        "pink": "#E87DBA",
+        "plum-deep": "#24172A",
+        "plum-dark": "#493047",
+        "plum-rose": "#713A53",
+        "light-ivory": "#F8F5F1",
+        "warm-border": "#E6DAD8",
+
+        // Workspace & CSS Variables
+        "background": "#F8F5F1",
         "foreground": "var(--foreground)",
         "card": "var(--card)",
         "card-foreground": "var(--card-foreground)",
@@ -16,65 +42,79 @@ export default {
         "popover-foreground": "var(--popover-foreground)",
         "muted": "var(--muted)",
         "muted-foreground": "var(--muted-foreground)",
-        "accent": "var(--accent)",
-        "accent-foreground": "var(--accent-foreground)",
-        "destructive": "var(--destructive)",
-        "border": "var(--border)",
-        "input": "var(--input)",
-        "ring": "var(--ring)",
+        "accent": "#FF9B86",
+        "accent-foreground": "#24172A",
+        "destructive": "#C53030",
+        "border": "#E6DAD8",
+        "input": "#E6DAD8",
+        "ring": "#E87DBA",
         
-        "surface": "#fcfbf8",
-        "surface-card": "#ffffff",
-        "surface-container-low": "#f5f4ef",
-        "surface-container": "#f0efe9",
-        "surface-container-high": "#ebeae4",
-        "surface-container-highest": "#e3e1da",
+        // Surface Tokens
+        "surface": "#F8F5F1",
+        "surface-card": "#FFFFFF",
+        "surface-container-low": "#FAF6F3",
+        "surface-container": "#F3ECE7",
+        "surface-container-high": "#EDE3DC",
+        "surface-container-highest": "#E6DAD8",
+        "canvas-bg": "#F8F5F1",
         
-        "on-background": "#1a1a19",
-        "on-surface": "#1a1a19",
-        "text-primary": "#1a1a19",
-        "text-secondary": "#5e5d5b",
-        "text-tertiary": "#8c8a87",
+        // Text Tokens on Light Surfaces
+        "on-background": "#292033",
+        "on-surface": "#292033",
+        "text-primary": "#292033",
+        "text-secondary": "#685F6B",
+        "text-tertiary": "#948B96",
 
-        "primary": "#252422",
-        "primary-foreground": "var(--primary-foreground)",
-        "on-primary": "#ffffff",
-        "primary-container": "#363431",
-        "on-primary-container": "#fcfbf8",
+        // Primary Brand / Deep Plum Action Tokens
+        "primary": "#24172A",
+        "primary-foreground": "#FFFFFF",
+        "on-primary": "#FFFFFF",
+        "primary-container": "#493047",
+        "on-primary-container": "#FFD28A",
 
-        "secondary": "#727d6d",
-        "secondary-foreground": "var(--secondary-foreground)",
-        "on-secondary": "#ffffff",
-        "secondary-container": "#e2e6de",
-        "on-secondary-container": "#282c26",
-        "secondary-fixed": "#e2e6de",
-        "on-secondary-fixed": "#1f241d",
+        // Secondary / Rose-Plum Tokens
+        "secondary": "#713A53",
+        "secondary-foreground": "#FFFFFF",
+        "on-secondary": "#FFFFFF",
+        "secondary-container": "#FFD28A",
+        "on-secondary-container": "#24172A",
+        "secondary-fixed": "#FF9B86",
+        "on-secondary-fixed": "#24172A",
 
-        "tertiary": "#8a7b6d",
-        "on-tertiary": "#ffffff",
-        "tertiary-container": "#f0eae3",
-        "on-tertiary-container": "#332b24",
+        // Tertiary / Peach Tokens
+        "tertiary": "#FF9B86",
+        "on-tertiary": "#24172A",
+        "tertiary-container": "#FFE5DC",
+        "on-tertiary-container": "#493047",
 
-        "error": "#a64242",
-        "on-error": "#ffffff",
-        "error-container": "#fae3e3",
-        "on-error-container": "#4d1a1a",
+        // Semantic & Error Tokens
+        "error": "#C53030",
+        "on-error": "#FFFFFF",
+        "error-container": "#FDE8E8",
+        "on-error-container": "#5C1D1E",
 
-        "border-subtle": "#e6e4de",
-        "border-strong": "#d1cec7",
-        "outline": "#a6a49f",
-        "outline-variant": "#d1cec7",
+        // Warm Border Tokens
+        "border-subtle": "#EFE7E5",
+        "border-strong": "#E6DAD8",
+        "outline": "#CFC2C0",
+        "outline-variant": "#E6DAD8",
+        "border-border-light": "#EFE7E5",
 
-        "border-border-light": "#e6e4de",
-        "inverse-surface": "#1a1a19",
-        "inverse-on-surface": "#fcfbf8",
-        "semantic-teal-light": "#e2e6de",
-        "semantic-teal-dark": "#474e44",
-        "semantic-amber-light": "#faf4eb",
-        "semantic-amber-dark": "#85693d",
-        "semantic-red-light": "#fae3e3",
-        "semantic-red-dark": "#7a2e2e",
-        "semantic-red": "#a64242",
+        // Explicit Accent Tokens
+        "accent-amber": "#FFD28A",
+        "accent-peach": "#FF9B86",
+        "accent-pink": "#E87DBA",
+
+        // Inverses & Legacy Compatibility
+        "inverse-surface": "#24172A",
+        "inverse-on-surface": "#F8F5F1",
+        "semantic-teal-light": "#F3ECE7",
+        "semantic-teal-dark": "#713A53",
+        "semantic-amber-light": "#FFF3E0",
+        "semantic-amber-dark": "#D9822B",
+        "semantic-red-light": "#FDE8E8",
+        "semantic-red-dark": "#9E2A2B",
+        "semantic-red": "#C53030",
       },
       "borderRadius": {
         "DEFAULT": "0.125rem",
@@ -126,6 +166,15 @@ export default {
         "headline-sm": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" } ],
         "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "400" } ],
         "label-sm": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" } ]
+      },
+      "animation": {
+        "marquee": "marquee 40s linear infinite"
+      },
+      "keyframes": {
+        "marquee": {
+          "0%": { "transform": "translateX(0%)" },
+          "100%": { "transform": "translateX(-50%)" }
+        }
       }
     }
   },

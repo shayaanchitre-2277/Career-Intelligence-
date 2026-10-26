@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from typing import List, Optional
 import re
+import concurrent.futures
 
 from app import schemas
 from app.routes.auth import get_current_student, oauth2_scheme
 from app.supabase_client import get_supabase_client
-from app.services.github_service import fetch_github_intelligence
 
 # Import static mappings from existing services
 from app.services.recommendation_service import CF_TAG_MAPPING
@@ -21,7 +21,9 @@ def _get_tech_stack_list(project: dict) -> list:
     tech = project.get("tech_stack")
     if not tech:
         return []
-    return [t.strip() for t in tech.split(",") if t.strip()]
+    if isinstance(tech, list):
+        return [str(t).strip() for t in tech if str(t).strip()]
+    return [t.strip() for t in str(tech).split(",") if t.strip()]
 
 def _get_skills_list(internship: dict) -> list:
     req_skills = internship.get("required_skills")
@@ -251,7 +253,13 @@ def calculate_career_readiness_score(student: dict, current_skills: list, skill_
     else:
         skill_score = (current_skills_len / (current_skills_len + skill_gaps_len)) * 40
 
-    project_count = len(projects)
+    # Count genuine technical/software projects (distinguishing pure certifications, hackathons, and achievements)
+    non_software_types = ("certification", "hackathon", "technical achievement", "achievement", "internship")
+    software_projects = [
+        p for p in projects
+        if (p.get("project_type") or "").strip().lower() not in non_software_types
+    ]
+    project_count = len(software_projects)
     if project_count == 0:
         project_score = 0
     elif project_count == 1:
@@ -293,17 +301,36 @@ def get_dashboard(
         raise HTTPException(status_code=403, detail="Not authorized")
 
     student = current_student
-    client = get_supabase_client(token)
+    # Fetch dependent data from Supabase concurrently using user-scoped clients (RLS applies)
+    internship_fields = "id, title, company, location, work_mode, duration, stipend, required_skills, description"
 
-    # Fetch dependent data from Supabase
-    internships_res = client.table("internships").select("*").execute()
-    internships = internships_res.data if internships_res.data else []
+    def fetch_internships():
+        c = get_supabase_client(token)
+        return c.table("internships").select(internship_fields).execute().data or []
 
-    skills_res = client.table("student_skills").select("skill_name").eq("student_id", student_id).execute()
-    skills = [s["skill_name"] for s in (skills_res.data or [])]
+    def fetch_skills():
+        c = get_supabase_client(token)
+        res = c.table("student_skills").select("skill_name").eq("student_id", student_id).execute()
+        return [s["skill_name"] for s in (res.data or [])]
 
-    projects_res = client.table("projects").select("*").eq("student_id", student_id).execute()
-    projects = projects_res.data if projects_res.data else []
+    def fetch_projects():
+        c = get_supabase_client(token)
+        return c.table("projects").select("*").eq("student_id", student_id).execute().data or []
+
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+            fut_internships = executor.submit(fetch_internships)
+            fut_skills = executor.submit(fetch_skills)
+            fut_projects = executor.submit(fetch_projects)
+
+            internships = fut_internships.result()
+            skills = fut_skills.result()
+            projects = fut_projects.result()
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to fetch dashboard data: {str(e)}"
+        )
 
     # Recommendations
     all_recommendations = calculate_recommendations_supa(student, skills, projects, internships)
@@ -319,21 +346,9 @@ def get_dashboard(
     career_readiness = readiness_data["score"]
     career_readiness_breakdown = readiness_data["breakdown"]
 
-    # GitHub Intelligence
+    # GitHub Intelligence - lightweight reference preserved; deep intelligence served via /api/github/{student_id}
     github_data = None
     gh_username = student.get("github_username")
-    if gh_username:
-        try:
-            gh_result = fetch_github_intelligence(gh_username)
-            if gh_result and "error" not in gh_result:
-                github_data = {
-                    "profile": gh_result.get("profile"),
-                    "languages": gh_result.get("languages"),
-                    "activity": gh_result.get("activity"),
-                    "detected_technologies": gh_result.get("detected_technologies")
-                }
-        except Exception:
-            pass
 
     # Career Roadmap
     career_roadmap = generate_career_roadmap_supa(skill_gaps)

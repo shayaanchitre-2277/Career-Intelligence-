@@ -23,6 +23,19 @@ class StudentCreate(StudentBase):
     """Schema used when creating a new student (POST /api/students)."""
     password: Optional[str] = None
 
+class StudentUpdate(BaseModel):
+    name: Optional[str] = Field(None, min_length=1, max_length=100)
+    email: Optional[EmailStr] = None
+    college: Optional[str] = None
+    degree: Optional[str] = None
+    year: Optional[int] = Field(default=None, ge=1, le=6)
+    career_goal: Optional[str] = None
+    location: Optional[str] = None
+    profile_completion: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    github_username: Optional[str] = None
+    codeforces_handle: Optional[str] = None
+
+
 class StudentRegister(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     email: EmailStr
@@ -69,6 +82,7 @@ class InternshipBase(BaseModel):
     apply_url: Optional[str] = None
     is_active: bool = True
     posted_at: Optional[str] = None
+    deadline: Optional[str] = None
 
 
 class InternshipCreate(InternshipBase):
@@ -138,7 +152,7 @@ class InternshipApplicationUpdate(BaseModel):
     notes: Optional[str] = None
 
 class InternshipApplicationResponse(BaseModel):
-    id: int
+    id: Union[int, str]
     internship_id: int
     status: str
     applied_at: Optional[datetime] = None

@@ -33,10 +33,35 @@ def get_current_student(token: str = Depends(oauth2_scheme)):
     student_res = client.table("students").select("*").eq("id", supabase_user_id).execute()
 
     if not student_res.data or len(student_res.data) == 0:
-        # Clear application error if they don't have a profile yet
+        # User is authenticated via Supabase Auth, but their public.students profile row is missing.
+        # Self-heal by provisioning a minimal valid profile using verified identity from Supabase Auth.
+        user_meta = getattr(user_response.user, "user_metadata", {}) or {}
+        derived_name = user_meta.get("name") or user_meta.get("full_name") or (user_response.user.email.split("@")[0] if user_response.user.email else "Student")
+        initial_profile_data = {
+            "id": supabase_user_id,
+            "name": str(derived_name).strip()[:100],
+            "email": str(user_response.user.email).strip().lower(),
+            "career_goal": "",
+            "profile_completion": 0.0
+        }
+
+        try:
+            insert_res = client.table("students").insert(initial_profile_data).execute()
+            if insert_res.data and len(insert_res.data) > 0:
+                return insert_res.data[0]
+        except Exception:
+            # Handle potential concurrency race condition if another request created the profile simultaneously
+            pass
+
+        # Re-query to confirm whether profile was created or if RLS blocked it
+        recheck_res = client.table("students").select("*").eq("id", supabase_user_id).execute()
+        if recheck_res.data and len(recheck_res.data) > 0:
+            return recheck_res.data[0]
+
+        # If still missing, RLS policy or database constraint prevented insert
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Student profile not found for authenticated user."
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Student profile not found and could not be provisioned under current permissions."
         )
 
     return student_res.data[0]
@@ -53,32 +78,39 @@ def register(student: schemas.StudentRegister, token: str = Depends(oauth2_schem
 
         verified_supabase_id = user_response.user.id
         verified_email = user_response.user.email
-    except Exception as e:
+    except HTTPException:
+        raise
+    except Exception:
         raise HTTPException(status_code=401, detail="Invalid token")
 
     if student.email.lower() != verified_email.lower():
         raise HTTPException(status_code=403, detail="Email mismatch")
 
-    # Check if student already exists
-    existing_res = client.table("students").select("id").eq("id", verified_supabase_id).execute()
+    # Check if student already exists — handle idempotently
+    existing_res = client.table("students").select("*").eq("id", verified_supabase_id).execute()
     if existing_res.data and len(existing_res.data) > 0:
-        raise HTTPException(status_code=400, detail="Student profile already registered")
+        return existing_res.data[0]
 
     # Insert new student profile using the scoped client (RLS applies)
     new_student_data = {
         "id": verified_supabase_id,
-        "name": student.name,
-        "email": student.email,
-        "career_goal": student.career_goal,
+        "name": student.name.strip()[:100],
+        "email": student.email.strip().lower(),
+        "career_goal": student.career_goal or "",
         "profile_completion": 0.0
     }
 
-    insert_res = client.table("students").insert(new_student_data).execute()
+    try:
+        insert_res = client.table("students").insert(new_student_data).execute()
+        if insert_res.data and len(insert_res.data) > 0:
+            return insert_res.data[0]
+    except Exception:
+        # In case of concurrency race condition
+        recheck_res = client.table("students").select("*").eq("id", verified_supabase_id).execute()
+        if recheck_res.data and len(recheck_res.data) > 0:
+            return recheck_res.data[0]
 
-    if not insert_res.data or len(insert_res.data) == 0:
-        raise HTTPException(status_code=500, detail="Failed to create student profile")
-
-    return insert_res.data[0]
+    raise HTTPException(status_code=500, detail="Failed to create student profile")
 
 @router.get("/me", response_model=schemas.Student)
 def read_users_me(current_student: dict = Depends(get_current_student)):

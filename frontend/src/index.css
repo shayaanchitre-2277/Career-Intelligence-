@@ -4,27 +4,37 @@
 
 @layer base {
   :root {
-    --background: oklch(0.965 0.014 85);
-    --foreground: oklch(0.24 0.06 250);
-    --card: oklch(0.99 0.006 85);
-    --card-foreground: oklch(0.24 0.06 250);
-    --popover: oklch(0.99 0.006 85);
-    --popover-foreground: oklch(0.24 0.06 250);
-    --primary: oklch(0.42 0.1 245);
-    --primary-foreground: oklch(0.97 0.014 85);
-    --secondary: oklch(0.92 0.02 85);
-    --secondary-foreground: oklch(0.24 0.06 250);
-    --muted: oklch(0.93 0.016 85);
-    --muted-foreground: oklch(0.45 0.035 250);
-    --accent: oklch(0.64 0.16 33);
-    --accent-foreground: oklch(0.99 0.006 85);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.86 0.022 85);
-    --input: oklch(0.86 0.022 85);
-    --ring: oklch(0.42 0.1 245);
-    --ink: oklch(0.27 0.07 248);
-    --ink-foreground: oklch(0.96 0.016 85);
-    --radius: 0.75rem;
+    --background: #F8F5F1;
+    --foreground: #292033;
+    --card: #FFFFFF;
+    --card-foreground: #292033;
+    --popover: #FFFFFF;
+    --popover-foreground: #292033;
+    --primary: #24172A;
+    --primary-foreground: #FFFFFF;
+    --secondary: #713A53;
+    --secondary-foreground: #FFFFFF;
+    --muted: #F3ECE7;
+    --muted-foreground: #685F6B;
+    --accent: #FF9B86;
+    --accent-foreground: #24172A;
+    --destructive: #C53030;
+    --border: #E6DAD8;
+    --input: #E6DAD8;
+    --ring: #E87DBA;
+    --ink: #24172A;
+    --ink-foreground: #F8F5F1;
+    --radius: 0.25rem;
+
+    /* Theme colors */
+    --color-amber: #FFD28A;
+    --color-peach: #FF9B86;
+    --color-pink: #E87DBA;
+    --color-plum-deep: #24172A;
+    --color-plum-dark: #493047;
+    --color-plum-rose: #713A53;
+    --color-light-ivory: #F8F5F1;
+    --color-warm-border: #E6DAD8;
   }
 
   html {
@@ -71,4 +81,124 @@
 
 ::-webkit-scrollbar {
   display: none;
+}
+
+@layer utilities {
+  /* Continuous Amber -> Peach -> Pink workspace gradient */
+  .bg-workspace-gradient {
+    background-color: #F8F5F1;
+    background-image:
+      /* 1. Warm amber glow toward upper-left (illuminates top-left workspace & status strip) */
+      radial-gradient(ellipse 70% 55% at 18% 2%, rgba(255, 210, 138, 0.75) 0%, rgba(255, 210, 138, 0.35) 45%, transparent 70%),
+      /* 2. Soft pink glow behind and around the greeting */
+      radial-gradient(ellipse 60% 50% at 32% 16%, rgba(232, 125, 186, 0.45) 0%, rgba(232, 125, 186, 0.20) 40%, transparent 68%),
+      /* 3. Visible peach transition through the upper and central workspace */
+      radial-gradient(ellipse 75% 60% at 56% 12%, rgba(255, 155, 134, 0.60) 0%, rgba(255, 155, 134, 0.28) 42%, transparent 72%),
+      /* 4. Ambient peach & warm amber flowing across central/right workspace */
+      radial-gradient(ellipse 65% 50% at 85% 20%, rgba(255, 155, 134, 0.38) 0%, transparent 62%),
+      /* 5. Continuing subtle amber & pink glows across lower workspace surrounding cards */
+      radial-gradient(ellipse 85% 65% at 80% 80%, rgba(232, 125, 186, 0.22) 0%, transparent 65%),
+      radial-gradient(ellipse 90% 70% at 20% 85%, rgba(255, 210, 138, 0.38) 0%, transparent 68%),
+      /* 6. Base warm ivory canvas */
+      linear-gradient(180deg, #FAF6F1 0%, #F5EDE6 50%, #F8F4F0 100%);
+    background-attachment: fixed;
+  }
+
+  /* Deep plum to dark plum feature card gradient */
+  .bg-plum-card {
+    background: linear-gradient(140deg, #24172A 0%, #3B243C 50%, #493047 80%, #713A53 100%);
+  }
+
+  .bg-amber-peach-gradient {
+    background: linear-gradient(135deg, #FFD28A 0%, #FF9B86 100%);
+  }
+
+  .bg-peach-pink-gradient {
+    background: linear-gradient(135deg, #FF9B86 0%, #E87DBA 100%);
+  }
+
+  /* Scoped Theme: Charcoal Gray + Moonlit Silver + Signal Red */
+  .theme-charcoal-silver {
+    --background: #E8EDF3;
+    --foreground: #25282D;
+    --card: #FFFFFF;
+    --card-foreground: #25282D;
+    --popover: #FFFFFF;
+    --popover-foreground: #25282D;
+    --primary: #25282D;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F4F6F9;
+    --secondary-foreground: #25282D;
+    --muted: #F4F6F9;
+    --muted-foreground: #606A78;
+    --accent: #F21D2F;
+    --accent-foreground: #FFFFFF;
+    --destructive: #F21D2F;
+    --border: #D5DCE5;
+    --input: #D5DCE5;
+    --ring: #F21D2F;
+    --ink: #25282D;
+    --ink-foreground: #FFFFFF;
+  }
+
+  .theme-charcoal-silver .bg-workspace-gradient,
+  .bg-workspace-silver {
+    background-color: #E8EDF3 !important;
+    background-image: none !important;
+  }
+
+  .theme-charcoal-silver .bg-plum-card,
+  .bg-charcoal-card {
+    background: #25282D !important;
+    background-image: none !important;
+    border-color: #3B4048 !important;
+  }
+
+  .theme-charcoal-silver .bg-surface-card {
+    background-color: #FFFFFF !important;
+  }
+
+  .theme-charcoal-silver .bg-surface-container-low {
+    background-color: #F4F6F9 !important;
+  }
+
+  .theme-charcoal-silver .bg-surface-container {
+    background-color: #E8EDF3 !important;
+  }
+
+  .theme-charcoal-silver .bg-surface {
+    background-color: #FFFFFF !important;
+  }
+
+  .theme-charcoal-silver .border-border-strong {
+    border-color: #D5DCE5 !important;
+  }
+
+  .theme-charcoal-silver .border-border-subtle {
+    border-color: #E2E7EE !important;
+  }
+
+  .theme-charcoal-silver .text-text-primary {
+    color: #25282D !important;
+  }
+
+  .theme-charcoal-silver .text-text-secondary {
+    color: #606A78 !important;
+  }
+
+  .theme-charcoal-silver .text-text-tertiary {
+    color: #8A94A2 !important;
+  }
+
+  .theme-charcoal-silver .bg-plum-deep {
+    background-color: #25282D !important;
+  }
+
+  .theme-charcoal-silver .text-plum-deep {
+    color: #25282D !important;
+  }
+
+  .theme-charcoal-silver .hover\:bg-plum-dark:hover {
+    background-color: #1D2024 !important;
+  }
 }

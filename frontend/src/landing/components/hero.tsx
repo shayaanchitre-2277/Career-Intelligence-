@@ -3,6 +3,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { MatchStack } from '@/components/match-stack'
 import { Link } from 'react-router-dom'
+import { Reveal, PreviewReveal } from '@/components/ui/reveal'
 
 const questions = [
   { label: 'Assess', question: 'Where am I right now?' },
@@ -26,7 +27,7 @@ export function Hero() {
       />
 
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 pt-16 pb-20 md:px-8 md:pt-24 md:pb-28 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div className="flex flex-col items-start">
+        <Reveal duration={0.6} yOffset={16} className="flex flex-col items-start">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 font-mono text-xs tracking-wide text-muted-foreground uppercase">
             <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
             Career Intelligence System
@@ -77,9 +78,11 @@ export function Hero() {
               </div>
             ))}
           </dl>
-        </div>
+        </Reveal>
 
-        <MatchStack />
+        <PreviewReveal delay={0.15}>
+          <MatchStack />
+        </PreviewReveal>
       </div>
     </section>
   )

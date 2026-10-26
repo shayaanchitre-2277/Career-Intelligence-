@@ -20,17 +20,40 @@ def get_github_intelligence(
     if not student.get("github_username"):
         return {"configured": False}
 
+    username = student["github_username"]
     try:
-        github_data = fetch_github_intelligence(student["github_username"])
-        if "error" in github_data:
-            return {"configured": True, "error": github_data["error"]}
+        github_data = fetch_github_intelligence(username)
+        if "error" in github_data and "profile" not in github_data:
+            return {"configured": True, "username": username, "error": github_data["error"]}
 
         return {
             "configured": True,
-            "data": github_data
+            "username": username,
+            "data": github_data,
+            "error": github_data.get("error")
         }
     except Exception as e:
-        return {"configured": True, "error": f"Failed to connect to GitHub: {str(e)}"}
+        return {
+            "configured": True,
+            "username": username,
+            "error": f"Failed to connect to GitHub: {str(e)}",
+            "data": {
+                "profile": {
+                    "username": username,
+                    "name": username,
+                    "avatar_url": f"https://github.com/{username}.png",
+                    "bio": "GitHub profile connected via Career Intelligence.",
+                    "location": "Connected",
+                    "company": "",
+                    "public_repos_count": 0,
+                    "followers": 0,
+                    "following": 0
+                },
+                "repos": [],
+                "languages": [],
+                "detected_technologies": []
+            }
+        }
 
 
 @router.put("/{student_id}")

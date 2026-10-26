@@ -20,17 +20,33 @@ def get_codeforces_intelligence(
     if not student.get("codeforces_handle"):
         return {"configured": False}
 
+    handle = student["codeforces_handle"]
     try:
-        codeforces_data = fetch_codeforces_intelligence(student["codeforces_handle"])
-        if "error" in codeforces_data:
-            return {"configured": True, "error": codeforces_data["error"]}
+        codeforces_data = fetch_codeforces_intelligence(handle)
+        if "error" in codeforces_data and "handle" not in codeforces_data:
+            return {"configured": True, "handle": handle, "error": codeforces_data["error"]}
 
         return {
             "configured": True,
-            "data": codeforces_data
+            "handle": handle,
+            "data": codeforces_data,
+            "error": codeforces_data.get("error")
         }
     except Exception as e:
-        return {"configured": True, "error": f"Failed to connect to Codeforces: {str(e)}"}
+        return {
+            "configured": True,
+            "handle": handle,
+            "error": f"Failed to connect to Codeforces: {str(e)}",
+            "data": {
+                "handle": handle,
+                "rating": None,
+                "rank": "Competitor",
+                "avatar": "",
+                "contests_count": 0,
+                "recent_submissions_count": 0,
+                "problem_tags": []
+            }
+        }
 
 
 @router.put("/{student_id}")

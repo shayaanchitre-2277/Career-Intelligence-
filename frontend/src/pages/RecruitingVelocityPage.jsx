@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Card from '../components/common/Card';
 import Chip from '../components/common/Chip';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
+import SkillGapRubricView from '../components/infographics/SkillGapRubricView';
 import { getInternships, getApplications } from '../services/api';
 
 /**
@@ -82,6 +84,21 @@ const RecruitingVelocityPage = () => {
   const [timeRange, setTimeRange] = useState('6m'); // '3m' | '6m' | '12m'
   const [selectedDay, setSelectedDay] = useState(null);
   const [tooltipState, setTooltipState] = useState({ visible: false, x: 0, y: 0, day: null });
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const currentTab = searchParams.get('tab') === 'rubric' ? 'rubric' : 'velocity';
+
+  const handleTabChange = (tab) => {
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      if (tab === 'rubric') {
+        next.set('tab', 'rubric');
+      } else {
+        next.delete('tab');
+      }
+      return next;
+    }, { replace: false });
+  };
 
   const containerRef = useRef(null);
 
@@ -408,66 +425,101 @@ const RecruitingVelocityPage = () => {
           <div className="flex items-center gap-2 font-label-sm uppercase tracking-widest text-[10px] text-slate-muted">
             <span>Infographics</span>
             <span>/</span>
-            <span className="text-signal-red font-mono font-semibold">Velocity Intelligence</span>
+            <span className="text-signal-red font-mono font-semibold">
+              {currentTab === 'rubric' ? 'Rubric Intelligence' : 'Velocity Intelligence'}
+            </span>
           </div>
           <h1 className="font-display-lg text-[36px] lg:text-[40px] text-charcoal leading-tight m-0 font-semibold tracking-tight">
-            Recruiting Velocity Heatmap
+            {currentTab === 'rubric' ? 'Skill Gap Rubric' : 'Recruiting Velocity Heatmap'}
           </h1>
           <p className="font-body-md text-slate-muted tracking-wide max-w-2xl">
-            Temporal calendar distribution of original posting dates for currently indexed internships. Reflects catalog activity rather than exhaustive market-wide hiring.
+            {currentTab === 'rubric'
+              ? 'Personalized technical requirement differential grounded strictly in your saved internships, comparing employer demand against your recorded skill inventory.'
+              : 'Temporal calendar distribution of original posting dates for currently indexed internships. Reflects catalog activity rather than exhaustive market-wide hiring.'}
           </p>
         </div>
 
-        {/* Time-range controls with exact UTC boundary caption */}
-        <div className="flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto">
-          <div className="flex items-center gap-1.5 bg-silver-light p-1 rounded-sm border border-silver-gray">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-slate-muted px-2 font-medium">Range</span>
-            {[
-              { id: '3m', label: '3 Months' },
-              { id: '6m', label: '6 Months' },
-              { id: '12m', label: '12 Months' }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setTimeRange(tab.id);
-                  setSelectedDay(null);
-                }}
-                className={`px-3 py-1.5 rounded-xs text-xs font-mono font-medium transition-all ${
-                  timeRange === tab.id
-                    ? 'bg-charcoal text-white shadow-xs'
-                    : 'text-slate-muted hover:text-charcoal hover:bg-white/60'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+        {/* Time-range controls with exact UTC boundary caption (Only on velocity tab) */}
+        {currentTab === 'velocity' && (
+          <div className="flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto">
+            <div className="flex items-center gap-1.5 bg-silver-light p-1 rounded-sm border border-silver-gray">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-slate-muted px-2 font-medium">Range</span>
+              {[
+                { id: '3m', label: '3 Months' },
+                { id: '6m', label: '6 Months' },
+                { id: '12m', label: '12 Months' }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setTimeRange(tab.id);
+                    setSelectedDay(null);
+                  }}
+                  className={`px-3 py-1.5 rounded-xs text-xs font-mono font-medium transition-all ${
+                    timeRange === tab.id
+                      ? 'bg-charcoal text-white shadow-xs'
+                      : 'text-slate-muted hover:text-charcoal hover:bg-white/60'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-[11px] font-mono text-slate-muted">
+              {formatDateLabel(dateRangeBounds.startKey)} – {formatDateLabel(dateRangeBounds.todayKey)} (UTC, inclusive)
+            </span>
           </div>
-          <span className="text-[11px] font-mono text-slate-muted">
-            {formatDateLabel(dateRangeBounds.startKey)} – {formatDateLabel(dateRangeBounds.todayKey)} (UTC, inclusive)
-          </span>
-        </div>
+        )}
       </div>
 
-      {/* Summary Telemetry Metrics: High-contrast, clean cards with guaranteed visibility */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Metric 1: Total Listings Indexed */}
-        <Card className="p-6 border-silver-gray rounded-sm bg-white shadow-xs flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label-sm uppercase tracking-widest text-slate-muted text-[10px] font-medium">
-              Listings Indexed
-            </span>
-            <span className="material-symbols-outlined text-[18px] text-slate-muted">database</span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="font-display-lg text-[42px] text-charcoal font-bold leading-none font-mono">
-              {loading ? '—' : totalEvaluated}
-            </span>
-            <span className="text-[11px] text-slate-muted font-body-sm tracking-wide">
-              Active catalog records evaluated
-            </span>
-          </div>
-        </Card>
+      {/* Internal Toggle Navigation matching GitHub / Codeforces Intelligence */}
+      <div className="flex gap-8 border-b border-silver-gray">
+        <button
+          onClick={() => handleTabChange('velocity')}
+          className={`font-label-md uppercase tracking-widest text-[12px] pb-4 px-2 border-b-2 transition-colors ${
+            currentTab === 'velocity'
+              ? 'border-signal-red text-charcoal font-semibold'
+              : 'border-transparent text-slate-muted hover:text-charcoal'
+          }`}
+        >
+          Recruiting Velocity
+        </button>
+        <button
+          onClick={() => handleTabChange('rubric')}
+          className={`font-label-md uppercase tracking-widest text-[12px] pb-4 px-2 border-b-2 transition-colors ${
+            currentTab === 'rubric'
+              ? 'border-signal-red text-charcoal font-semibold'
+              : 'border-transparent text-slate-muted hover:text-charcoal'
+          }`}
+        >
+          Skill Gap Rubric
+        </button>
+      </div>
+
+      {currentTab === 'rubric' ? (
+        <SkillGapRubricView />
+      ) : (
+        <>
+          {/* Summary Telemetry Metrics: High-contrast, clean cards with guaranteed visibility */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Metric 1: Total Listings Indexed */}
+            <Card className="p-6 border-silver-gray rounded-sm bg-white shadow-xs flex flex-col justify-between gap-3">
+              <div className="flex items-center justify-between">
+                <span className="font-label-sm uppercase tracking-widest text-slate-muted text-[10px] font-medium">
+                  Listings Indexed
+                </span>
+                <span className="material-symbols-outlined text-[18px] text-slate-muted">database</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="font-display-lg text-[42px] text-charcoal font-bold leading-none font-mono">
+                  {loading ? '—' : totalEvaluated}
+                </span>
+                <span className="text-[11px] text-slate-muted font-body-sm tracking-wide">
+                  Active catalog records evaluated
+                </span>
+              </div>
+            </Card>
+
 
         {/* Metric 2: Verified Posting Timestamps */}
         <Card className="p-6 border-silver-gray rounded-sm bg-white shadow-xs flex flex-col justify-between gap-3">
@@ -835,6 +887,8 @@ const RecruitingVelocityPage = () => {
           )}
         </Card>
       </div>
+        </>
+      )}
     </div>
   );
 };

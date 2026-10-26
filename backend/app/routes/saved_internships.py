@@ -3,8 +3,46 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from app import schemas
 from app.routes.auth import get_current_student, oauth2_scheme
 from app.supabase_client import get_supabase_client
+from app.services.saved_rubric_service import calculate_saved_internships_rubric
 
 router = APIRouter(prefix="/api/saved-internships", tags=["Saved Internships"])
+
+@router.get("/rubric")
+def get_saved_internships_rubric(
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
+):
+    """
+    Returns personalized skill gap rubric and 6-axis radar metrics
+    grounded strictly in the student's explicitly saved internships.
+    """
+    client = get_supabase_client(token)
+    student_id = current_student.get("id")
+
+    # 1. Fetch student skills
+    skills_res = client.table("student_skills").select("*").eq("student_id", student_id).execute()
+    student_skills = skills_res.data or []
+
+    # 2. Fetch student projects
+    projects_res = client.table("projects").select("*").eq("student_id", student_id).execute()
+    projects = projects_res.data or []
+
+    # Build student object
+    student_dict = {
+        "id": student_id,
+        "career_goal": current_student.get("career_goal"),
+        "location": current_student.get("location"),
+        "codeforces_handle": current_student.get("codeforces_handle"),
+        "student_skills": student_skills,
+        "projects": projects
+    }
+
+    # 3. Fetch saved internships with joined internship records
+    saved_res = client.table("saved_internships").select("*, internships(*)").eq("student_id", student_id).order("created_at", desc=True).execute()
+    saved_rows = saved_res.data or []
+
+    return calculate_saved_internships_rubric(student_dict, saved_rows)
+
 
 def _format_saved_internship(saved_row: dict) -> schemas.SavedInternship:
     internship_data = saved_row.get("internships", {})

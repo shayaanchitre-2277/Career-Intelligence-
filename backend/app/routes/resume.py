@@ -1,11 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from app.supabase_client import get_supabase_client
 from app.services.resume_service import extract_resume_text, detect_skills, merge_skills_to_student
-from app.routes.auth import get_current_student
+from app.routes.auth import get_current_student, oauth2_scheme
 import hashlib
 
 router = APIRouter(prefix="/api/resume", tags=["Resume Analysis"])
 
+
+MAX_RESUME_SIZE = 5 * 1024 * 1024  # 5 MB
 
 @router.post("/analyze/{student_id}")
 async def analyze_resume(
@@ -27,6 +29,18 @@ async def analyze_resume(
         file_bytes = await file.read()
     except Exception:
         raise HTTPException(status_code=400, detail="Failed to read file.")
+
+    if len(file_bytes) > MAX_RESUME_SIZE:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="File size exceeds the 5MB limit."
+        )
+
+    if not file_bytes.startswith(b"%PDF-"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid PDF file format. Missing PDF header."
+        )
 
     text = extract_resume_text(file_bytes)
 
@@ -51,11 +65,14 @@ async def analyze_and_update_resume(
     student_id: str,
     file: UploadFile = File(...),
     current_student: dict = Depends(get_current_student),
-    supabase = Depends(get_supabase_client)
+    token: str = Depends(oauth2_scheme)
 ):
     """Extract text, detect skills, merge them, and save resume to Supabase Storage."""
     if str(current_student.get("id")) != student_id:
         raise HTTPException(status_code=403, detail="Not authorized")
+
+    client = get_supabase_client(token)
+    supabase = client
 
     if not file.filename.lower().endswith('.pdf'):
         raise HTTPException(
@@ -67,6 +84,18 @@ async def analyze_and_update_resume(
         file_bytes = await file.read()
     except Exception:
         raise HTTPException(status_code=400, detail="Failed to read file.")
+
+    if len(file_bytes) > MAX_RESUME_SIZE:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="File size exceeds the 5MB limit."
+        )
+
+    if not file_bytes.startswith(b"%PDF-"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid PDF file format. Missing PDF header."
+        )
 
     text = extract_resume_text(file_bytes)
 
@@ -108,6 +137,7 @@ async def analyze_and_update_resume(
     except Exception:
         object_exists = False
 
+    uploaded_new_object = False
     # Upload to Supabase Storage only if it doesn't already exist
     if not object_exists:
         try:
@@ -116,6 +146,7 @@ async def analyze_and_update_resume(
                 file=file_bytes,
                 file_options={"content-type": "application/pdf"}
             )
+            uploaded_new_object = True
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Failed to upload to storage: {str(e)}")
 
@@ -149,6 +180,14 @@ async def analyze_and_update_resume(
                     }
             except Exception:
                 pass
+
+        # Cleanup newly uploaded storage object to prevent orphan on db failure
+        if uploaded_new_object:
+            try:
+                supabase.storage.from_("resumes").remove([storage_path])
+            except Exception:
+                pass
+
         raise HTTPException(status_code=500, detail=f"Failed to save resume metadata: {error_msg}")
 
     detected_skills = detect_skills(text)
@@ -163,3 +202,33 @@ async def analyze_and_update_resume(
         "detected_skills": detected_skills,
         "updated_skills": updated_skills
     }
+
+
+@router.get("/{student_id}")
+def get_resume_metadata(
+    student_id: str,
+    current_student: dict = Depends(get_current_student),
+    token: str = Depends(oauth2_scheme)
+):
+    """Retrieve the latest resume metadata for an authenticated student."""
+    if str(current_student.get("id")) != student_id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    client = get_supabase_client(token)
+    try:
+        res = client.table("resume_metadata").select("*").eq("student_id", student_id).order("id", desc=True).limit(1).execute()
+        if res.data and len(res.data) > 0:
+            meta = res.data[0]
+            detected = detect_skills(meta.get("extracted_text") or "")
+            return {
+                "id": meta.get("id"),
+                "student_id": meta.get("student_id"),
+                "filename": meta.get("filename"),
+                "storage_path": meta.get("storage_path"),
+                "upload_status": meta.get("upload_status"),
+                "detected_skills": detected,
+                "has_resume": True
+            }
+        return {"student_id": student_id, "has_resume": False}
+    except Exception:
+        return {"student_id": student_id, "has_resume": False}
